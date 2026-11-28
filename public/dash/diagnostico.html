@@ -240,7 +240,7 @@
 
             // resposta.reverse();
             lista_temperatura = []
-
+            lista_horarios = []
             for (let i = resposta.length - 1; i >= 0; i--) {
               lista_temperatura.push(resposta[i].temperatura)
               lista_horarios.push(resposta[i].Horario)
@@ -308,13 +308,10 @@
             // resposta.reverse();
 
             lista_alertas = resposta
-            if (plotou == false) {
+          
               plotarGrafico();
-            }
-            else {
-              atualizarGrafico()
-            }
-
+       
+       
 
           });
         } else {
@@ -333,7 +330,7 @@
   // A função *plotarGrafico* também invoca a função *atualizarGrafico*
 
 
-  function plotarGrafico(grafico1 = faixa_temp) {
+  function plotarGrafico(grafico1 = faixa_temp, grafico2 = historico_temp1) {
     plotou = true;
     let total = fora + dentro;
     let porcDentro = ((dentro * 100) / total).toFixed(0)
@@ -373,11 +370,17 @@
       TempKpi.style.color = "white"
     }
 
-    grafico1.data.datasets[0].labels = `Ideal - ${porcDentro}%`
-    grafico1.data.datasets[1].labels = [`Crítico - ${porcFora}%`]
+    grafico1.data.datasets[0].label = `Ideal - ${porcDentro}%`
+    grafico1.data.datasets[1].label = [`Crítico - ${porcFora}%`]
     grafico1.data.datasets[0].data = [porcDentro]
     grafico1.data.datasets[1].data = [porcFora]
     grafico1.update()
+
+
+    grafico2.data.datasets[0].data = lista_temperatura;
+  grafico2.data.labels = lista_horarios;
+    grafico2.update()
+
 
 
 
@@ -549,51 +552,15 @@ const faixa_temp = new Chart(
   );
 
 
-  function atualizarGrafico() {
-    alert('oi')
-    let total = fora + dentro;
-    let porcDentro = ((dentro * 100) / total).toFixed(0)
-    let porcFora = ((fora * 100) / total).toFixed(0)
-    let TempKpi = document.getElementById('TempAtual')
+ 
 
-    Ocorrencias.innerHTML = `${lista_alertas.length}`
-
-    let mensagem = `<div class="ocorrencia-titulo">
-                <span class="dash-select"> Últimas Ocorrências </span>
-              </div>`
-    for (let i = lista_alertas.length - 1; i >= 0; i--) {
-      mensagem += `<div class="card-alerta">
-                <div class="indicador-alerta"></div>
-                <span>${lista_alertas[i].Hora}</span> <span>${lista_alertas[i].Temperatura}</span> <span>${lista_alertas[i].Dia}/${lista_alertas[i].Mês}/${lista_alertas[i].Ano}</span> <span>Atenção</span>
-              </div>`
-    }
-
-    lista_ocorrencias.innerHTML = mensagem
+   
 
 
 
-    TempMinMax.innerHTML = `${TempMin} °C /${TempMax} °C`
-    if (TempMin == null || TempMax == null) {
-      TempMinMax.innerHTML = `Sem registro `
-    }
+  
 
-    TempAtual.innerHTML = lista_temperatura[lista_temperatura.length - 1]
-    if (lista_temperatura[lista_temperatura.length - 1] > 8) {
-
-      TempKpi.style.color = "red"
-    }
-    else if (lista_temperatura[lista_temperatura.length - 1] < 2) {
-      TempKpi.style.color = "red"
-    }
-    else {
-      TempKpi.style.color = "white"
-    }
-
-
-
-  }
-
-  const nome = setInterval(atualizarGrafico(), 5000)
+  const nome = setInterval(verificarUnidade, 10000)
 
 
 
