@@ -17,4 +17,8 @@ router.post("/ultimas-24", function ( req, res) {
     medidaController.buscarPermanencia( req,res);
 })
 
+router.post("/ultimosAlertas", function ( req, res) {
+    medidaController.buscarAlertas( req,res);
+})
+
 module.exports = router;
