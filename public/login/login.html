@@ -39,6 +39,7 @@
                     <a href="../cadastro/cad.html" class="link_header">Cadastro</a>
                 </div>
             </nav>
+        </div>
     </header>
 
     <section id="PaginaLogin" class="PaginaLogin">
@@ -67,7 +68,7 @@
             </div>
             <div id="msg_erro"></div><br>
             <div>
-                <button class="ButtonLogin" onclick="EntrarLogin()">Login</button>  
+                <button class="ButtonLogin" onclick="EntrarLogin()">Login</button>
             </div>
         </div>
 
@@ -123,64 +124,64 @@
             }
             else if (ax_Senha == '') {
                 alert('É necessario inserir uma senha válida para seguir com o Login')
-            } else{
+            } else {
 
-            fetch("/usuarios/autenticar", {
-        method: 'POST',
-        headers: {
-                "Content-Type": "application/json"
-            },
-        body: JSON.stringify({
-          
-          Email: ax_Email,
-          Senha: ax_Senha
-          
+                fetch("/usuarios/autenticar", {
+                    method: 'POST',
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
 
-        })
-        }).then(function(resposta){
-            if(resposta.ok){
-          console.log(resposta);
+                        Email: ax_Email,
+                        Senha: ax_Senha
 
-          resposta.json().then(json => {
-            console.log(json);
-            console.log(JSON.stringify(json));
-            sessionStorage.user_name = json.nome;
-            sessionStorage.user_email = json.email;
-            sessionStorage.user_id = json.id;
-            sessionStorage.empresa_id = json.unidades[0].fk_empresa;
-            
 
-            var listaNiveis = [];
-            var listaUnidades = [];
+                    })
+                }).then(function (resposta) {
+                    if (resposta.ok) {
+                        console.log(resposta);
 
-            for (var i = 0; i < json.unidades.length; i++) {
-             listaNiveis.push(json.unidades[i].nivel);
+                        resposta.json().then(json => {
+                            console.log(json);
+                            console.log(JSON.stringify(json));
+                            sessionStorage.user_name = json.nome;
+                            sessionStorage.user_email = json.email;
+                            sessionStorage.user_id = json.id;
+                            sessionStorage.empresa_id = json.unidades[0].fk_empresa;
+
+
+                            var listaNiveis = [];
+                            var listaUnidades = [];
+
+                            for (var i = 0; i < json.unidades.length; i++) {
+                                listaNiveis.push(json.unidades[i].nivel);
+                            }
+
+                            for (var i = 0; i < json.unidades.length; i++) {
+                                listaUnidades.push(json.unidades[i].fk_unidade);
+                            }
+
+                            sessionStorage.nivel_id = JSON.stringify(listaNiveis);
+                            sessionStorage.unidades = JSON.stringify(listaUnidades);
+
+
+                            setTimeout(function () {
+                                window.location = "../dash/dashboard.html"
+                            }, 1000)
+                        })
+                    }
+                    else {
+                        console.log("Houve um erro ao tentar realizar o login");
+                        resposta.text().then(texto => {
+                            console.error(texto);
+                        });
+                    }
+                })
+
             }
-
-            for (var i = 0; i < json.unidades.length; i++) {
-             listaUnidades.push(json.unidades[i].fk_unidade);
-            }
-
-            sessionStorage.nivel_id = JSON.stringify(listaNiveis);
-            sessionStorage.unidades = JSON.stringify(listaUnidades);
-            
-
-            setTimeout(function (){
-              window.location = "../dash/dashboard.html"
-            },1000)
-          })
         }
-        else {
-            console.log("Houve um erro ao tentar realizar o login");
-            resposta.text().then(texto =>{
-              console.error(texto);
-            });
-          }
-      })
-    
-        }
-}
-        
+
 
     </script>
 
