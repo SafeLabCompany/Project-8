@@ -1,4 +1,5 @@
 // const { buscarPermanencia } = require("../controllers/medidaController");
+const { buscarAlertasUnidade } = require("../controllers/medidaController");
 var database = require("../database/config");
 
 function buscarUltimasMedidas(idRefrigerador, limite_linhas) {
@@ -59,9 +60,30 @@ function buscarAlertas(fkSensor,fkUnidade){
     return database.executar(instrucaoSql);
 }
 
+function buscarAlertasUnidades(fkUnidade){
+     var instrucaoSql = `SELECT r.nome AS Refrigerador,
+                              a.tipo_alerta AS Alerta,
+                              m.temperatura AS Temperatura,
+                              TIME(m.dt_hora) AS Hora,
+                              DAY(m.dt_hora) AS Dia,
+                              MONTH(m.dt_hora) AS 'Mês',
+                              YEAR(m.dt_hora) AS Ano
+                       FROM alerta AS a
+                       JOIN medida_temperatura AS m ON a.fk_medida = m.id
+                       JOIN sensor AS s ON m.fk_sensor = s.id
+                       JOIN refrigerador AS r ON s.fk_refrigerador = r.id
+                       WHERE r.fk_unidade = ${fkUnidade}
+                       ORDER BY m.dt_hora DESC;`;
+
+                        console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+
+}
+
 module.exports = {
     buscarMedidasEmTempoReal,
     buscarRefrigerador,
     buscarPermanencia,
-    buscarAlertas
+    buscarAlertas,
+    buscarAlertasUnidades
 }

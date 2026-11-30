@@ -21,4 +21,8 @@ router.post("/ultimosAlertas", function ( req, res) {
     medidaController.buscarAlertas( req,res);
 })
 
+router.post("/alertasUnidade",function(req,res){
+    medidaController.buscarAlertasUnidade(req,res);
+});
+
 module.exports = router;

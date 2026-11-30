@@ -66,11 +66,29 @@ function buscarAlertas(req, res) {
     });
 }
 
+function buscarAlertasUnidade(req,res){
+    var unidade = req.body.idUnidade;
+
+    medidaModel.buscarAlertasUnidades(unidade).then(function(resultado){
+        if (resultado.length > 0) {
+      res.json(resultado);
+    } else {
+      res.json(resultado = []);
+    }
+  }).catch(function (erro) {
+    console.log(erro);
+    res.status(500).json(erro.sqlMessage);
+  });
+
+    }
+
+
 
 module.exports = {
    buscarPermanencia,
     buscarMedidasEmTempoReal,
-    buscarAlertas
+    buscarAlertas,
+    buscarAlertasUnidade
     
 
 }
