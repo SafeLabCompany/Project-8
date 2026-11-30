@@ -40,10 +40,11 @@
               <h2>Visão da unidade</h2>
             </a>
           </div>
-          
+
           <div class="btn-href-active">
             <a href="diagnostico.html" class="btn-row">
-              <img class="btn-img" style="margin-top: 0.5rem;" src="../assets/dash/user-area/refrigerador.svg" alt="Refrigeradores">
+              <img class="btn-img" style="margin-top: 0.5rem;" src="../assets/dash/user-area/refrigerador.svg"
+                alt="Refrigeradores">
               <h2>Diagnóstico do refrigerador</h2>
             </a>
           </div>
@@ -72,8 +73,8 @@
 
           <div id="user-logout" class="btn-href">
             <a href="../index.html" style="display: flex;">
-            <h2>Logout</h2>
-            <img class="btn-img" src="../assets/dash/user-area/log-out.svg" alt="">
+              <h2>Logout</h2>
+              <img class="btn-img" src="../assets/dash/user-area/log-out.svg" alt="">
             </a>
           </div>
         </div>
@@ -97,14 +98,14 @@
             </select>
           </div>
           <div id="header-dashboard">
-          <img id="img_alert" width="30px" height="30px" src="../assets/dash/notification.png" alt="user_icon.png" />
-          <img id="img_alert" width="30px" height="30px" src="../assets/dash/userIcon.png" alt="user_icon.png" />
-        </div>
+            <img id="img_alert" width="30px" height="30px" src="../assets/dash/notification.png" alt="user_icon.png" />
+            <img id="img_alert" width="30px" height="30px" src="../assets/dash/userIcon.png" alt="user_icon.png" />
+          </div>
         </div>
         <div id="area-kpi">
           <div class="card kpi1, card-kpi">
             <span class="card-title"> Temperatura atual </span>
-            <span class="card-body" >
+            <span class="card-body">
               4.0 °C
             </span>
             <span class="card-explain"> Há 1 min </span>
@@ -131,11 +132,11 @@
             <div id="graficos-esquerdo">
               <div class="dash-grafico">
                 <canvas id="historico-temp"></canvas>
-                  </div>
-                    <div id="container-faixa">
-                  <canvas id="faixa_temp"></canvas>
-            </div>
-              
+              </div>
+              <div id="container-faixa">
+                <canvas id="faixa_temp"></canvas>
+              </div>
+
             </div>
           </div>
 
@@ -174,6 +175,10 @@
       </div>
     </div>
   </div>
+
+  <script data-jsd-embedded data-key="bd591ff5-22ca-4553-ae22-7d6d8abd0e10"
+    data-base-url="https://jsd-widget.atlassian.com" src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
+
 </body>
 <script>
   var historico_temp = new Chart(
@@ -181,7 +186,7 @@
     {
       type: "line",
       data: {
-        labels: ["00:01", "00:02", "00:03", "00:04", "00:05", "00:06","00:07","00:08", "00:09", "00:10", "00:11", "00:12", "00:13","00:14", "00:15", "00:16","00:17"],
+        labels: ["00:01", "00:02", "00:03", "00:04", "00:05", "00:06", "00:07", "00:08", "00:09", "00:10", "00:11", "00:12", "00:13", "00:14", "00:15", "00:16", "00:17"],
         datasets: [
           {
             label: "temperatura",
@@ -258,7 +263,7 @@
           },
           {
             label: "Crítico - 6%",
-            backgroundColor: "#e61e28", 
+            backgroundColor: "#e61e28",
             data: [6],
           },
         ],
@@ -271,14 +276,14 @@
             display: true,
             text: "Permanência em cada faixa",
             align: "start",
-            font: {size: 20, weight: "bold"},
+            font: { size: 20, weight: "bold" },
 
           },
           subtitle: {
             display: true,
             text: "Últimas 24 horas",
             align: "start",
-            font: {size: 16},
+            font: { size: 16 },
           },
           legend: {
             position: "bottom",
