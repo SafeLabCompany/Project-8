@@ -90,6 +90,12 @@
   width: 80rem;
 }
 
+#ipt_senhaAntiga_config{
+  margin: 20px;
+  height: 3rem;
+  width: 80rem;
+}
+
 #ipt_senha_config {
   margin: 20px;
   height: 3rem;
@@ -138,4 +144,10 @@
   background-color: #2b3b92;
   color: white;
   border-radius: 5px;
+}
+
+#ipt_confirmar_config{
+  margin: 20px;
+  height: 3rem;
+  width: 80rem;
 }

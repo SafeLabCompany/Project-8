@@ -58,11 +58,20 @@ function AtivarCodigo(codigo_ativacao) {
 
 }
 
+function salvar(idFuncionario, senha) {
+     var instrucaoSql = `
+        UPDATE funcionario SET senha = '${senha}' WHERE id = ${idFuncionario};
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     autenticar,
     cadastrar,
     AtivarCodigo,
     correlacionar,
     autenticarUnidadesAcesso,
-    autenticarRefrigeradoresUnidades
+    autenticarRefrigeradoresUnidades,
+    salvar
 };

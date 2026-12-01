@@ -27,6 +27,7 @@ function autenticar(req, res) {
                     email: resultadoAutenticar[0].email,
                     nome: resultadoAutenticar[0].nome,
                     id: resultadoAutenticar[0].id,
+                    id_funcionario: resultadoAutenticar[0].id_funcionario,
                     unidades: resultadoUnidades,
                     refrigeradores: resultadoRefrigeradores,
                   });
@@ -117,7 +118,46 @@ function cadastrar(req, res) {
   }
 }
 
+  function salvar(req, res){
+  var nome = req.body.NomeCompleto;
+  var email = req.body.EmailAlterado;
+  var senha = req.body.SenhaAlterado;
+  var senhaAntiga = req.body.senhaAntigaAlterado
+  var confirmar = req.body.ConfirmarAlterado;
+  var idFuncionario = req.body.idUsuario;
+
+
+  // Faça as validações dos valores
+  if (nome == undefined) {
+    res.status(400).send("Seu nome está undefined!");
+  } else if (email == undefined) {
+    res.status(400).send("Seu email está undefined!");
+  } else if (senha == undefined) {
+    res.status(400).send("Sua senha está undefined!");
+  } else if (confirmar != senha){
+    res.status(400).send("As senhas não coincidem")
+  } else if(senha == senhaAntiga) {
+    res.status(400).send("A senha já foi utilizada")
+  } else{
+    // Passe os valores como parâmetro e vá para o arquivo usuarioModel.js
+    usuarioModel
+      .salvar(idFuncionario, senha)
+      .then(function (resultado) {
+        if (resultado.length == 1) {
+           res.json(resultado)
+            }})
+            .catch(function (erro) {
+              console.log(erro);
+              console.log(
+                "\nHouve um erro ao fazer alterações: ",
+                erro.sqlMessage,
+              );
+              res.status(500).json(erro.sqlMessage);
+  }
+  )}
+  }
 module.exports = {
   autenticar,
   cadastrar,
+  salvar
 };

@@ -117,16 +117,26 @@
                 </div>
               </div>
 
+               <div class="campo-object">
+                Senha Antiga:
+                <div class="area-editar">
+                  <input type="text" id="ipt_senhaAntiga_config" class="ipt-suporte" />
+                  <div id="img-lapis">
+                    <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
+                  </div>
+                </div>
+              </div>
+
               <div class="campo-object">
-                 <label for="ipt_senha_config">Senha: <br> Necessário caractere especial - letra maiúscula - número - mínimo 8 caracter </label>
+                 <label for="ipt_senha_config">Nova Senha: <br> Necessário caractere especial - letra maiúscula - número - mínimo 8 caracter </label>
                 <div class="area-editar">
                   <input type="text" id="ipt_senha_config" class="ipt-suporte" onkeyup="Validar()" /> 
                   <div id="img-lapis-senha">
                     <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
                   </div>
                   <div id="botoes-config">
-                    <button id="botao-salvar">Salvar Alterações</button>
-                    <button id="botao-descartar">Descartar Alterações</button><br>
+                    <button id="botao-salvar" onclick="salvar()">Salvar Alterações</button>
+                    <button id="botao-descartar" onclick="descartar()">Descartar Alterações</button><br>
                   </div>
 
                 </div>
@@ -134,7 +144,7 @@
                     <div class="campo-object">
                 Confirmar Senha:
                 <div class="area-editar">
-                  <input type="text" id="ipt_email_config" class="ipt-suporte" />
+                  <input type="text" id="ipt_confirmar_config" class="ipt-suporte" />
                   <div id="img-lapis">
                     <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
                   </div>
@@ -238,8 +248,58 @@
   }
 
 
+  function salvar(req, res){
+
+    let idFuncionario = sessionStorage.user_id;
+    let senhaAntiga = ipt_senhaAntiga_config.value;
+    let nomeCompleto = ipt_nome_config.value;
+    let email = ipt_email_config.value;
+    let senha = ipt_senha_config.value;
+    let confimarSenha = ipt_confirmar_config.value;
+
+    fetch("/usuarios/salvar",{
+      method: "POST",
+      headers:  {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            idUsuario: idFuncionario,
+            NomeCompleto: nomeCompleto,
+            EmailAlterado: email,
+            SenhaAntigaAlterado: senhaAntiga,
+            SenhaAlterado: senha,
+            ConfirmarAlterado: confimarSenha
+          })
+        }).then(function (resposta) {
+          if (resposta.ok) {
+            console.log(resposta);
+
+            resposta.json().then(json => {
+              console.log(json);
+              console.log(JSON.stringify(json));
+            })
+          }
+          else {
+            console.log("Houve um erro ao tentar realizar o login");
+            resposta.text().then(texto => {
+              console.error(texto);
+            });
+          }
+        })
+      }
    
+  function descartar(){
+
+  ipt_nome_config.value = ""
+  ipt_email.config.value = ""
+  ipt_senha_config.value = "";
+  ipt_confirmar_config.value = "";
+  Mensagem_forca_senha.innerHTML = "";
+  ValidarCadastro = 0;
+  }
+  
     </script>
+    
 
 
 </body>
