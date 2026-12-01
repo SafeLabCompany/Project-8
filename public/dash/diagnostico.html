@@ -159,6 +159,8 @@
 </body>
 <script>
 
+  let listaTemperatura = []
+
 
   // 
   let TempMin = 0
@@ -491,7 +493,7 @@ const faixa_temp = new Chart(
             borderColor: "#558acb",
             backgroundColor: "#558acb",
             borderWidth: 2,
-            data: 0,
+            data: listaTemperatura,
           },
           {
             label: "Limite mínimo (2°C)",
@@ -546,23 +548,7 @@ const faixa_temp = new Chart(
       }
     },
   );
-
-
- 
-
-   
-
-
-
-  
-
   const nome = setInterval(verificarUnidade, 10000)
-
-
-
-
-
-
 </script>
 
 </html>
