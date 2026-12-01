@@ -321,6 +321,32 @@
       });
   }
 
+   function atualizarRefrigeradores(unidadeEscolhida) {
+      let refrigeradores_unidade = [];
+      refrigeradores_unidade.push(sessionStorage.refrigeradores);
+      let refrigeradores = JSON.parse(refrigeradores_unidade);
+      let idUnidade = unidadeEscolhida
+
+      document.getElementById("div_exibir_grafico").innerHTML = "";
+      for (let i = 1; i <= refrigeradores[idUnidade - 1].length; i++) {
+        
+
+        document.getElementById("div_exibir_grafico").innerHTML +=
+          `<div class="refrigerador">
+        <div class='titulo-card'>
+          <div style='margin-left: 6px;'>
+            Refrigerador - ${i}
+          </div>
+          <div style='margin-right: 6px;'></div>
+        </div>
+          <canvas class="refrigerador" id="refrigerador-${refrigeradores[idUnidade-1][i-1]}"></canvas>
+        </div>`;
+
+       obterDadosGrafico(idUnidade, refrigeradores[idUnidade-1][i-1]);
+      }
+    }
+
+
 
 
   // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
