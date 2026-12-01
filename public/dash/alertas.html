@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="../assets/institucional/safelab_recortada.svg">
 </head>
 
-<body>
+<body onload="verificarUnidade()">
   <div id="page-container">
     <div id="main-dash">
       <div id="user-area">
@@ -86,6 +86,9 @@
           <img src="../assets/dash/notification.png" width="30px">
           <img src="../assets/dash/userIcon.png" width="30px">
         </div>
+        <select onchange="verificarUnidade()" id="slc_unidades" class="select-diagnostico">
+          <option value="unidade1">Unidade 1</option>
+        </select>
         <div id="table">
           <table>
             <thead>
@@ -128,6 +131,88 @@
     </div>
   </div>
 </body>
+<script>
+  let lista_refrigeradores = sessionStorage.refrigeradores;
+  lista_refrigeradores = JSON.parse(lista_refrigeradores)
+
+  let lista_unidades = sessionStorage.unidades
+  lista_unidades = JSON.parse(lista_unidades);
+
+  let conteudo1 = ''
+
+  let lista_alertas = [];
+
+  let lista_temperatura = []
+  let lista_horarios = []
+
+
+  for (let a = 0; a < lista_unidades.length; a++) {
+    conteudo1 += `<option value="${lista_unidades[a]}">Unidades ${a + 1}</option>`
+    // conteudo += `<option value="${lista_unidades[a]}">Refrigerador ${a+1}</option>`
+  }
+
+  slc_unidades.innerHTML = conteudo1
+  conteudo1 = ''
+  const select = document.getElementById('slc_unidades')
+
+  function verificarUnidade() {
+    let unidade_selecionada = slc_unidades.value
+    capturandoAlertas(unidade_selecionada);
+  }
+
+  
+
+  function capturandoAlertas(Unidade) {
+    fetch(`/medidas/alertasUnidade`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        idUnidade: Unidade,
+
+      })
+    })
+      .then(function (resposta) {
+        if (resposta.ok) {
+          resposta.json().then(function (resposta) {
+            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+            console.log(resposta)
+            // resposta.reverse();
+
+            lista_alertas = resposta
+            plotarAlertas()
+          });
+        } else {
+          console.error('Nenhum dado encontrado ou erro na API');
+        }
+      })
+      .catch(function (error) {
+        console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+      });
+  }
+
+  function plotarAlertas() {
+    let mensagem = '';
+    for (let i = 0; i < lista_alertas.length; i++) {
+      let alerta = lista_alertas[i];
+      let tipo = alerta.Alerta == 2 ? 'Temperatura Crítica' : 'Temperatura fora da faixa';
+      let classe = alerta.Alerta == 2 ? '--critical' : '--semReg';
+
+      mensagem += `<tr>
+      <th scope="row">${alerta.Refrigerador}</th>
+      <td><span class="critical">${alerta.Temperatura} °C</span></td>
+      <td><span class="badge ${classe}">${tipo}</span></td>
+      <td>${alerta.Dia}/${alerta.Mês}/${alerta.Ano} ${alerta.Hora}</td>
+    </tr>`;
+    }
+if (lista_alertas.length == 0) {
+    mensagem = `<tr><td colspan="4">Sem registro</td></tr>`;
+  }
+
+  document.querySelector('#table tbody').innerHTML = mensagem;
+  }
+  setInterval(verificarUnidade,10000)
+
+</script>
 
 <script data-jsd-embedded data-key="bd591ff5-22ca-4553-ae22-7d6d8abd0e10"
   data-base-url="https://jsd-widget.atlassian.com" src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
