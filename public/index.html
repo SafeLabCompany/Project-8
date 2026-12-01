@@ -344,10 +344,13 @@
             <div style="display: flex; align-items: center;">
                 <nav>
                     <div style="word-spacing: 1rem;">
-                        <a href="institucional/index.html#home"
+                        <a href="index.html#home"
                             style="display: inline-block; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">Início</a>
-                        <a onclick="contato_popup.showModal(); bloquear_body()"
-                            style="display: inline-block; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">Contato</a>
+                        <a style="display: inline-block; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">
+                            <script data-jsd-embedded data-key="bd591ff5-22ca-4553-ae22-7d6d8abd0e10"
+                                data-base-url="https://jsd-widget.atlassian.com"
+                                src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
+                        </a>
                     </div>
                 </nav>
             </div>
@@ -485,6 +488,7 @@
             <button id="enviar_popup">Enviar e-mail</button>
         </div>
     </dialog>
+
 </body>
 
 <script>
@@ -554,7 +558,7 @@
             nome = ipt_nome_vacina.value
         }
 
-        
+
 
         if (quantidade < 10) {
             div_exibir.innerHTML = `<div class="texto_resultado"><div id="div_resultado" style="text-align: center; color: red; font-weight: bold;">Insira um valor maior que 10 na quantidade.</div></div>`

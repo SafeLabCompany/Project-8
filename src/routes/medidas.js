@@ -3,12 +3,26 @@ var router = express.Router();
 
 var medidaController = require("../controllers/medidaController");
 
-router.get("/ultimas/:idRefrigeradores", function (req, res) {
+router.get("/ultimas/:idUnidade/:idRefrigerador", function (req, res) {
     medidaController.buscarUltimasMedidas(req, res);
 });
 
-router.post("/tempo-real", function (req, res) {
-    medidaController.buscarMedidasEmTempoReal(req, res);
+
+
+router.post("/tempo-real", function ( req, res) {
+    medidaController.buscarMedidasEmTempoReal( req,res);
 })
+
+router.post("/ultimas-24", function ( req, res) {
+    medidaController.buscarPermanencia( req,res);
+})
+
+router.post("/ultimosAlertas", function ( req, res) {
+    medidaController.buscarAlertas( req,res);
+})
+
+router.post("/alertasUnidade",function(req,res){
+    medidaController.buscarAlertasUnidade(req,res);
+});
 
 module.exports = router;

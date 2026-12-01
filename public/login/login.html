@@ -24,10 +24,9 @@
         <div class="section_header">
             <nav class="menu_navegacao">
                 <div style="word-spacing: 1rem;">
-                    <a style="color: #2b3b92;" href="../institucional/index.html#home" class="link_header">Inicio</a>
-                    <a style="color: #2b3b92;" href="../institucional/index.html#about" class="link_header">Sobre</a>
-                    <a style="color: #2b3b92;" href="../institucional/index.html#simulator"
-                        class="link_header">Simulador</a>
+                    <a style="color: #2b3b92;" href="../index.html#home" class="link_header">Inicio</a>
+                    <a style="color: #2b3b92;" href="../index.html#about" class="link_header">Sobre</a>
+                    <a style="color: #2b3b92;" href="../index.html#simulator" class="link_header">Simulador</a>
                 </div>
             </nav>
         </div>
@@ -39,6 +38,7 @@
                     <a href="../cadastro/cad.html" class="link_header">Cadastro</a>
                 </div>
             </nav>
+        </div>
     </header>
 
     <section id="PaginaLogin" class="PaginaLogin">
@@ -67,7 +67,7 @@
             </div>
             <div id="msg_erro"></div><br>
             <div>
-                <button class="ButtonLogin" onclick="EntrarLogin()">Login</button>  
+                <button class="ButtonLogin" onclick="EntrarLogin()">Login</button>
             </div>
         </div>
 
@@ -88,7 +88,7 @@
             <div style="display: flex; align-items: center;">
                 <nav>
                     <div style="word-spacing: 1rem;">
-                        <a href="../institucional/index.html#home"
+                        <a href="../index.html#home"
                             style="display: inline-block; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">Início</a>
                         <a onclick="contato_popup.showModal()"
                             style="display: inline-block; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">Contato</a>
@@ -108,6 +108,10 @@
         <div>
             <hr style="height: 0.2rem; background-color: #1c1c1c;">
 
+            <script data-jsd-embedded data-key="bd591ff5-22ca-4553-ae22-7d6d8abd0e10"
+                data-base-url="https://jsd-widget.atlassian.com"
+                src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
+
             <span style="margin-top: 1.5rem; display: flex; justify-content: center;"> © SafeLab - 2026 - Todos os
                 direitos reservados.</span>
         </div>
@@ -123,64 +127,85 @@
             }
             else if (ax_Senha == '') {
                 alert('É necessario inserir uma senha válida para seguir com o Login')
-            } else{
+            } else {
 
-            fetch("/usuarios/autenticar", {
-        method: 'POST',
-        headers: {
-                "Content-Type": "application/json"
-            },
-        body: JSON.stringify({
-          
-          Email: ax_Email,
-          Senha: ax_Senha
-          
+                fetch("/usuarios/autenticar", {
+                    method: 'POST',
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
 
-        })
-        }).then(function(resposta){
-            if(resposta.ok){
-          console.log(resposta);
+                        Email: ax_Email,
+                        Senha: ax_Senha
 
-          resposta.json().then(json => {
-            console.log(json);
-            console.log(JSON.stringify(json));
-            sessionStorage.user_name = json.nome;
-            sessionStorage.user_email = json.email;
-            sessionStorage.user_id = json.id;
-            sessionStorage.empresa_id = json.unidades[0].fk_empresa;
-            
 
-            var listaNiveis = [];
-            var listaUnidades = [];
+                    })
+                }).then(function (resposta) {
+                    if (resposta.ok) {
+                        console.log(resposta);
 
-            for (var i = 0; i < json.unidades.length; i++) {
-             listaNiveis.push(json.unidades[i].nivel);
+                        resposta.json().then(json => {
+                            console.log(json);
+                            console.log(JSON.stringify(json));
+                            sessionStorage.user_name = json.nome;
+                            sessionStorage.user_email = json.email;
+                            sessionStorage.user_id = json.id;
+                            sessionStorage.empresa_id = json.unidades[0].fk_empresa;
+
+
+                            var listaNiveis = [];
+                            var listaUnidades = [];
+                            var listaRefrigeradores = [];
+
+                            console.log(json.refrigeradores[0])
+
+                            for (var i = 0; i < json.refrigeradores.length; i++) {
+                                const atual = json.refrigeradores[i].fk_unidade;
+
+                                if (i === 0) {
+                                    listaRefrigeradores.push([json.refrigeradores[i].id]);
+                                    continue;
+                                }
+
+                                const anterior = json.refrigeradores[i - 1].fk_unidade;
+
+                                if (i === 0 || atual !== anterior) {
+                                    listaRefrigeradores.push([json.refrigeradores[i].id]);
+                                } else {
+                                    listaRefrigeradores[listaRefrigeradores.length - 1].push(json.refrigeradores[i].id);
+                                }
+                            }
+
+                            for (var i = 0; i < json.unidades.length; i++) {
+                                listaNiveis.push(json.unidades[i].nivel);
+                            }
+
+                            for (var i = 0; i < json.unidades.length; i++) {
+                                listaUnidades.push(json.unidades[i].fk_unidade);
+                            }
+
+                            sessionStorage.nivel_id = JSON.stringify(listaNiveis);
+                            sessionStorage.refrigeradores = JSON.stringify(listaRefrigeradores);
+                            sessionStorage.unidades = JSON.stringify(listaUnidades);
+
+
+                            setTimeout(function () {
+                                window.location = "../dash/dashboard.html"
+                            }, 1000)
+                        })
+                    }
+                    else {
+                        console.log("Houve um erro ao tentar realizar o login");
+                        resposta.text().then(texto => {
+                            console.error(texto);
+                        });
+                    }
+                })
+
             }
-
-            for (var i = 0; i < json.unidades.length; i++) {
-             listaUnidades.push(json.unidades[i].fk_unidade);
-            }
-
-            sessionStorage.nivel_id = JSON.stringify(listaNiveis);
-            sessionStorage.unidades = JSON.stringify(listaUnidades);
-            
-
-            setTimeout(function (){
-              window.location = "../dash/dashboard.html"
-            },1000)
-          })
         }
-        else {
-            console.log("Houve um erro ao tentar realizar o login");
-            resposta.text().then(texto =>{
-              console.error(texto);
-            });
-          }
-      })
-    
-        }
-}
-        
+
 
     </script>
 
