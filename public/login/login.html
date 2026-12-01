@@ -11,10 +11,6 @@
 
 <body>
 
-    <!-- -------- -->
-    <!--  HEADER  -->
-    <!-- -------- -->
-
     <header>
         <div class="section_header">
             <img style="width: 1.25rem; margin-left: 1rem; margin-right: 1rem;"
@@ -28,10 +24,9 @@
         <div class="section_header">
             <nav class="menu_navegacao">
                 <div style="word-spacing: 1rem;">
-                    <a style="color: #2b3b92;" href="../institucional/index.html#home" class="link_header">Inicio</a>
-                    <a style="color: #2b3b92;" href="../institucional/index.html#about" class="link_header">Sobre</a>
-                    <a style="color: #2b3b92;" href="../institucional/index.html#simulator"
-                        class="link_header">Simulador</a>
+                    <a style="color: #2b3b92;" href="../index.html#home" class="link_header">Inicio</a>
+                    <a style="color: #2b3b92;" href="../index.html#about" class="link_header">Sobre</a>
+                    <a style="color: #2b3b92;" href="../index.html#simulator" class="link_header">Simulador</a>
                 </div>
             </nav>
         </div>
@@ -44,10 +39,6 @@
                 </div>
             </nav>
     </header>
-
-    <!--  ----------  -->
-    <!--  Fim HEADER  -->
-    <!--  ----------  -->
 
     <section id="PaginaLogin" class="PaginaLogin">
 
@@ -64,32 +55,24 @@
             </div>
 
             <div class="DivLogin">
-                <label for="ipt_loginEmail">
+                <label>
                     <h3>Email:</h3>
                 </label>
                 <input class="LocalDeInsert" type="text" id="ipt_LoginEmail" style="text-align: center;">
-                <label for="ipt_loginEmail">
+                <label>
                     <h3>Senha:</h3>
                 </label>
                 <input class="LocalDeInsert" type="password" id="ipt_LoginSenha" style="text-align: center;">
             </div>
             <div id="msg_erro"></div><br>
             <div>
-                <button class="ButtonLogin" onclick="EntrarLogin()">Login</button>  
+                <button class="ButtonLogin" onclick="EntrarLogin()">Login</button>
             </div>
         </div>
 
     </section>
 
-    <!-- -------- -->
-    <!--  Footer  -->
-    <!-- -------- -->
-
     <footer style="padding: 1.5rem; background-color: #f8f9fa;">
-
-        <!-- ------------- -->
-        <!-- Parte de Cima -->
-        <!-- ------------- -->
 
         <div style="display: flex; justify-content: space-between;">
             <div style="display: flex; align-items: center;">
@@ -104,7 +87,7 @@
             <div style="display: flex; align-items: center;">
                 <nav>
                     <div style="word-spacing: 1rem;">
-                        <a href="../institucional/index.html#home"
+                        <a href="../index.html#home"
                             style="display: inline-block; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">Início</a>
                         <a onclick="contato_popup.showModal()"
                             style="display: inline-block; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">Contato</a>
@@ -113,9 +96,6 @@
             </div>
         </div>
 
-        <!-- ------ -->
-        <!-- POPUPS -->
-        <!-- ------ -->
 
         <dialog id="contato_popup">
             <h2>Olá!</h2>
@@ -123,9 +103,6 @@
             <button onclick="contato_popup.close()">Fechar</button>
         </dialog>
 
-        <!-- -------------- -->
-        <!-- Parte de Baixo -->
-        <!-- -------------- -->
 
         <div>
             <hr style="height: 0.2rem; background-color: #1c1c1c;">
@@ -135,29 +112,95 @@
         </div>
     </footer>
 
-    <!-- ------------ -->
-    <!--  Fim Footer  -->
-    <!-- ------------ -->
-
     <script>
         function EntrarLogin() {
-            let ax_Email = ipt_LoginEmail.value;
-            let ax_Senha = ipt_LoginSenha.value;
+            var ax_Email = ipt_LoginEmail.value;
+            var ax_Senha = ipt_LoginSenha.value;
 
             if (ax_Email == '') {
                 alert('É necessario informar o seu email para seguir com o Login')
             }
             else if (ax_Senha == '') {
                 alert('É necessario inserir uma senha válida para seguir com o Login')
-            }
+            } else {
 
-            if (ax_Email != "adm@safelab.com" || ax_Senha != "urubu100") {
-                msg_erro.innerHTML = `Sua senha ou email esta incorreto`
-                msg_erro.style.color = "red";
-            } else if (ax_Email == "adm@safelab.com" && ax_Senha == "urubu100") {
-                window.location.href = "../dash/dashboard.html"
+                fetch("/usuarios/autenticar", {
+                    method: 'POST',
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+
+                        Email: ax_Email,
+                        Senha: ax_Senha
+
+
+                    })
+                }).then(function (resposta) {
+                    if (resposta.ok) {
+                        console.log(resposta);
+
+                        resposta.json().then(json => {
+                            console.log(json);
+                            console.log(JSON.stringify(json));
+                            sessionStorage.user_name = json.nome;
+                            sessionStorage.user_email = json.email;
+                            sessionStorage.user_id = json.id;
+                            sessionStorage.empresa_id = json.unidades[0].fk_empresa;
+
+
+                            var listaNiveis = [];
+                            var listaUnidades = [];
+                            var listaRefrigeradores = [];
+
+                            console.log(json.refrigeradores[0])
+
+                            for (var i = 0; i < json.refrigeradores.length; i++) {
+                                const atual = json.refrigeradores[i].fk_unidade;
+
+                                if (i === 0) {
+                                    listaRefrigeradores.push([json.refrigeradores[i].id]);
+                                    continue;
+                                }
+
+                                const anterior = json.refrigeradores[i - 1].fk_unidade;
+
+                                if (i === 0 || atual !== anterior) {
+                                    listaRefrigeradores.push([json.refrigeradores[i].id]);
+                                } else {
+                                    listaRefrigeradores[listaRefrigeradores.length - 1].push(json.refrigeradores[i].id);
+                                }
+                            }
+
+                            for (var i = 0; i < json.unidades.length; i++) {
+                                listaNiveis.push(json.unidades[i].nivel);
+                            }
+
+                            for (var i = 0; i < json.unidades.length; i++) {
+                                listaUnidades.push(json.unidades[i].fk_unidade);
+                            }
+
+                            sessionStorage.nivel_id = JSON.stringify(listaNiveis);
+                            sessionStorage.refrigeradores = JSON.stringify(listaRefrigeradores);
+                            sessionStorage.unidades = JSON.stringify(listaUnidades);
+
+
+                            setTimeout(function () {
+                                window.location = "../dash/dashboard.html"
+                            }, 1000)
+                        })
+                    }
+                    else {
+                        console.log("Houve um erro ao tentar realizar o login");
+                        resposta.text().then(texto => {
+                            console.error(texto);
+                        });
+                    }
+                })
+
             }
         }
+
 
     </script>
 
