@@ -63,7 +63,14 @@
 
       <!--início Botão de Retorno-->
         <div id="DivBotaoVoltar">
-          <button onclick="Retornar()" id="BotaoVoltar" class="Oculto BotaoVoltar"><img src="../assets/cadastro/BotaoVoltar.svg" alt="Botao de Retorno"><b>Voltar</b></button>
+          <button onclick="Retornar()" id="BotaoVoltar" class="Oculto BotaoVoltar"><img src="../assets/cadastro/BotaoVoltar.svg" alt="Botao de Retorno">
+            <b>Voltar</b>
+          </button>
+          <div class="container-passos">
+          <div class="container-etapas" id="etapas">
+          <div id="step" class="etapas-text"><p id="step-frase">Passo 1/2</p></div>
+          </div>
+          </div>
         </div>
       <!--início Botão de Retorno-->
 
@@ -279,6 +286,9 @@
     document.getElementById(botaoCadastra.classList.remove('Oculto'))
 
     document.getElementById(BotaoVoltar.classList.remove('Oculto'))
+
+    document.getElementById("etapas").innerHTML = `Passo 2/2`
+  
   }
 
   function Retornar() {
@@ -295,6 +305,8 @@
     document.getElementById(BotaoVoltar.classList.add('Oculto'))
 
     document.getElementById(RequisitosDeSenha.classList.add('Oculto'))
+
+     document.getElementById("etapas").innerHTML = `Passo 1/2`
   }
 
     function Cadastrar() {
@@ -324,7 +336,6 @@
       else if (ax_ConfirmaSenha == '') {
         alert('É necessário inserir a senha novamente para seguir com o cadastro')
       }
-      }
       else if (ax_ConfirmaSenha != ax_Senha) {
         alert('Senhas não condizentes')
       }
@@ -332,8 +343,6 @@
         alert("Sua senha precisa ser no minimo média")
       }
       else {
-
-
         fetch('/usuarios/cadastrar', {
           method: 'POST',
           headers: {
@@ -368,14 +377,6 @@
         })
       }
     }
-
-
-
-    }
-
-
-
-
   </script>
 
 </body>

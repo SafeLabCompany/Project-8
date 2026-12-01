@@ -253,3 +253,29 @@ header {
         }
     }
 }
+
+.container-etapas{
+    display: flex;
+    width: 100%;
+    height: 2rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-passos{
+    width: 100%;
+    height: 2rem;
+    display: flex;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#etapas{
+    width: 50%;
+    border-bottom: 4px solid #2b3b92;
+    font-size: 1.2rem;
+    font-weight: 800;
+
+}
