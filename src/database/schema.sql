@@ -121,3 +121,45 @@ LEFT JOIN registro_funcionario AS r
 ON u.id = r.fk_unidade
 LEFT JOIN funcionario AS f
 ON r.fk_funcionario = f.id;
+
+
+CREATE VIEW vw_ultimos_registros AS 
+SELECT mt.temperatura, mt.dt_hora
+FROM medida_temperatura AS mt
+JOIN sensor AS s
+ON mt.fk_sensor = s.id
+JOIN refrigerador AS r
+ON s.fk_refrigerador = r.id
+JOIN unidade AS u
+ON r.fk_unidade = u.id;
+
+
+CREATE OR REPLACE VIEW vw_ultimos_registros AS 
+SELECT mt.temperatura AS temperatura, mt.dt_hora AS momento, DATE_FORMAT(mt.dt_hora,'%H:%i:%s') as momento_grafico, u.id AS id_unidade,
+       r.id AS id_refrigerador
+FROM medida_temperatura AS mt
+JOIN sensor AS s
+ON mt.fk_sensor = s.id
+JOIN refrigerador AS r
+ON s.fk_refrigerador = r.id
+JOIN unidade AS u
+ON r.fk_unidade = u.id;
+
+CREATE OR REPLACE VIEW vw_dados_tabela AS SELECT 
+                        u.id, r.nome, 
+                        mt.temperatura, 
+                        DATE_FORMAT(mt.dt_hora,'%H:%i:%s') Hora,
+                        CASE
+                            WHEN mt.temperatura < 2 OR mt.temperatura > 8 THEN 'ALERTA'
+                            ELSE 'OK'
+                        END AS status
+                    FROM refrigerador r
+                        JOIN sensor AS s ON s.fk_refrigerador = r.id
+                        JOIN medida_temperatura AS mt ON mt.fk_sensor = s.id
+                        join unidade AS u ON u.id = r.fk_unidade
+                    WHERE mt.dt_hora = (
+                        SELECT MAX(mt2.dt_hora)
+                        FROM medida_temperatura AS mt2
+                        JOIN sensor AS s2
+                            ON s2.id = mt2.fk_sensor
+                        WHERE s2.fk_refrigerador = r.id);
