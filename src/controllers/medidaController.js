@@ -50,6 +50,8 @@ function buscarAlertas(req, res) {
     var unidade = req.body.idUnidade;
     console.log(`Recuperando medidas em tempo real`);
 
+    var refrigerador= 1;
+    var unidade = 1;
     medidaModel.buscarAlertas(sensor,unidade).then(function (resultado) {
     
     medidaModel.buscarMedidasEmTempoReal(idUnidade, idRefrigerador).then(function (resultado) {
@@ -70,6 +72,8 @@ function buscarAlertas(req, res) {
 function buscarAlertasUnidade(req,res){
     var unidade = req.body.idUnidade;
 
+    medidaModel.buscarMedidasEmTempoReal(unidade, sensor).then(function (resultado) {
+        console.log(`${sensor}, ${unidade}`)
     medidaModel.buscarAlertasUnidades(unidade).then(function(resultado){
         if (resultado.length > 0) {
       res.json(resultado);
