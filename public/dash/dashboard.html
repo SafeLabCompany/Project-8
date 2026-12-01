@@ -169,6 +169,60 @@
             <canvas id="myChartCanvas1"></canvas>
           </div>
         </div>
+        <div class="areatabela_desativo" id="div_exibir_tabela">
+          <div id="table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Refrigeradores</th>
+                  <th scope="col">Registro Atual</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Data e Hora</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td scope="row">Refrigerador 1</td>
+                  <td scope="row"><span class="low">2.8</span></td>
+                  <td scope="row"><span class="badge">Ideal</span></td>
+                  <td scope="row">27/05/2026 9:41</td>
+                </tr>
+                <tr>
+                  <td>Refrigerador 2</td>
+                  <td><span class="low">2.5</span></td>
+                  <td><span class="badge">Ideal</span></td>
+                  <td>27/05/2026 9:40</td>
+                </tr>
+                <tr>
+                  <td>Refrigerador 3</td>
+                  <td><span class="low">2.8</span></td>
+                  <td><span class="badge">Ideal</span></td>
+                  <td>27/05/2026 9:39</td>
+                </tr>
+                <tr>
+                  <td>Refrigerador 4</td>
+                  <td><span class="low">6</span></td>
+                  <td><span class="badge">Ideal</span></td>
+                  <td>27/05/2026 9:38</td>
+                </tr>
+                <tr>
+                  <td>Refrigerador 5</td>
+                  <td><span class="critical">9.2</span></td>
+                  <td><span class="badge --critical">Crítico</span></td>
+                  <td>27/05/2026 9:37</td>
+                </tr>
+                <tr>
+                  <td>Refrigerador 6</td>
+                  <td>---</td>
+                  <td><span class="badge --desligado">Desligado</span></td>
+                  <td>27/05/2026 9:36</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="arearefrigerador" id="div_exibir_grafico"></div>
       </div>
     </div>
   </body>
@@ -240,6 +294,7 @@
         document.getElementById('botao_alternar').innerHTML = `<span>Alternar para visualização em tabela</span>`
       }
     }
+  }
 
     function atualizarRefrigeradores(unidadeEscolhida) {
       let refrigeradores = []

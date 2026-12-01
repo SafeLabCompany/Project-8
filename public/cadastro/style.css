@@ -80,8 +80,6 @@ header {
     height: 41rem;
     width: 100%;
 
-
-
     .CadImagem {
         flex: 1;
         display: flex;
@@ -100,26 +98,61 @@ header {
         width: 17rem;
         height: auto;
     }
-
-
-    .AreaDoCad {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        width: 20rem;
-        align-items: center;
-        height: 100%;
-
         .DivCad {
-            display: flex;
-            flex-direction: column;
-            align-items: left;
+            display: flex;         
+            flex-direction: column;   
+            align-items: center;
+            height: 100%;
+            width: 20rem;            
             padding-bottom: .2rem;
+
         }
+
+        .DivSenha {
+            flex-direction: column;
+        }
+
+        .DivCadastroCima {
+            flex-direction: row;
+
+        }
+
+            #RequisitosDeSenha {
+                align-items: left;
+            }
+
+            #DivBotaoVoltar {
+                align-items: left;
+                width: 20rem;
+            }
+
+            #CampoDeSenha {
+                margin-top: 2.5rem;
+            }
+
+            #DivBotaoDeCadastro{
+                margin-top: 3rem;
+            }
+
+            #BotaoVoltar {
+              background: none;
+              border: none;
+              gap: .3rem;
+              margin-left: 1.5rem;
+            }
+
+            .BotaoVoltar {
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+            }
+
+            .Oculto {
+              display: none
+            }
 
         h2 {
             font-size: 2rem;
-            margin-bottom: 0.2rem;
         }
 
         h3 {
@@ -160,11 +193,13 @@ header {
             
         }
 
-
+    .senhaNegada {
+        border-color: red;
     }
 
-
-
+    .senhaAceita {
+        border-color: green;
+    }
 }
 
 
@@ -202,6 +237,31 @@ header {
 
 
         }
-
     }
+}
+
+.container-etapas{
+    display: flex;
+    width: 100%;
+    height: 2rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-passos{
+    width: 100%;
+    height: 2rem;
+    display: flex;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#etapas{
+    width: 50%;
+    border-bottom: 4px solid #2b3b92;
+    font-size: 1.2rem;
+    font-weight: 800;
+
 }
