@@ -139,12 +139,6 @@
               <div class="dash-title">
                 <span>Histórico de Temperaturas do Refrigerador</span>
                 <select id="dash-select">
-                  <option>Refrigerador 1</option>
-                  <option>Refrigerador 2</option>
-                  <option>Refrigerador 3</option>
-                  <option>Refrigerador 4</option>
-                  <option>Refrigerador 5</option>
-                  <option>Refrigerador 6</option>
                 </select>
               </div>
               <canvas id="historico-temp" style="max-height: 280px;"></canvas>
@@ -287,6 +281,19 @@
 </body>
 <script>
 
+  function escopoFuncionario(){
+    let qtd_unidades = [];
+    qtd_unidades.push(sessionStorage.unidades);
+    unidades = JSON.parse(qtd_unidades)
+    let select = document.getElementById('dash-select')
+    for (let i = 0; i < unidades.length; i++) {
+      select.innerHTML += `<option value="${unidades[i]}">Unidade ${unidades[i]}</option>`
+    }
+  }
+
+  function temperaturaAtual(idUnidade) {
+    fetch('medida')
+  }
   var historico_temp = new Chart(
     document.getElementById("historico-temp").getContext("2d"),
     {
