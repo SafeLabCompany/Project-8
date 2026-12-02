@@ -7,16 +7,22 @@ router.get("/ultimas/:idUnidade/:idRefrigerador", function (req, res) {
     medidaController.buscarUltimasMedidas(req, res);
 });
 
-router.get("/tempo-real/:idUnidade/:idRefrigerador", function (req, res) {
-    medidaController.buscarMedidasEmTempoReal(req, res);
+
+
+router.post("/tempo-real", function ( req, res) {
+    medidaController.buscarMedidasEmTempoReal( req,res);
 })
 
-router.get("/ultima/tempo-real/:idUnidade/:idRefrigerador", function (req, res) {
-    medidaController.buscarUltimaMedida(req, res);
+router.post("/ultimas-24", function ( req, res) {
+    medidaController.buscarPermanencia( req,res);
 })
 
-router.get("/tabela/:idUnidade", function(req, res){
-    medidaController.buscarDadosTabela(req,res);
+router.post("/ultimosAlertas", function ( req, res) {
+    medidaController.buscarAlertas( req,res);
 })
+
+router.post("/alertasUnidade",function(req,res){
+    medidaController.buscarAlertasUnidade(req,res);
+});
 
 module.exports = router;

@@ -79,3 +79,8 @@
 .critical {
   color: #8b0015;
 }
+
+.select-diagnostico{
+  width: 10rem;
+  height: 3rem;
+}
