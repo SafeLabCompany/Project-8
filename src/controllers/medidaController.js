@@ -2,16 +2,16 @@ var medidaModel = require("../models/medidaModel");
 
 function buscarPermanencia(req, res) {
 
-  var sensor = req.body.idSensor;
+    var sensor = req.body.idSensor;
     var unidade = req.body.idUnidade;
     console.log(`Recuperando medidas em tempo real`);
 
-    medidaModel.buscarPermanencia(sensor,unidade).then(function (resultado) {
-    
+    medidaModel.buscarPermanencia(sensor, unidade).then(function (resultado) {
+
         if (resultado.length > 0) {
             res.json(
-            resultado
-           )
+                resultado
+            )
         } else {
             res.status(204).send("Nenhum resultado encontrado!")
         }
@@ -24,16 +24,16 @@ function buscarPermanencia(req, res) {
 
 function buscarMedidasEmTempoReal(req, res) {
 
-  var sensor = req.body.idSensor;
+    var sensor = req.body.idSensor;
     var unidade = req.body.idUnidade;
     console.log(`Recuperando medidas em tempo real`);
 
-    medidaModel.buscarMedidasEmTempoReal(sensor,unidade).then(function (resultado) {
-    
+    medidaModel.buscarMedidasEmTempoReal(sensor, unidade).then(function (resultado) {
+
         if (resultado.length > 0) {
             res.json(
-            resultado
-           )
+                resultado
+            )
         } else {
             res.status(204).send("Nenhum resultado encontrado!")
         }
@@ -62,26 +62,26 @@ function buscarAlertas(req, res) {
     });
 }
 
-function buscarAlertasUnidade(req,res){
+function buscarAlertasUnidade(req, res) {
     var unidade = req.body.idUnidade;
 
-    medidaModel.buscarAlertasUnidades(unidade).then(function(resultado){
+    medidaModel.buscarAlertasUnidades(unidade).then(function (resultado) {
         if (resultado.length > 0) {
-      res.json(resultado);
-    } else {
-      res.json(resultado = []);
-    }
-  }).catch(function (erro) {
-    console.log(erro);
-    res.status(500).json(erro.sqlMessage);
-  });
+            res.json(resultado);
+        } else {
+            res.json(resultado = []);
+        }
+    }).catch(function (erro) {
+        console.log(erro);
+        res.status(500).json(erro.sqlMessage);
+    });
 
-    }
+}
 
 
 
 module.exports = {
-   buscarPermanencia,
+    buscarPermanencia,
     buscarAlertas,
     buscarAlertasUnidade,
     buscarMedidasEmTempoReal
