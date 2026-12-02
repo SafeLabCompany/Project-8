@@ -91,11 +91,11 @@
             Ideal
           </div>
           <div id="container-select">
-            <select onchange="verificarSelect()" id="slc_refrigeradores" class="select-diagnostico">
+            <select onchange="verificarUnidade()" id="slc_refrigeradores" class="select-diagnostico">
 
 
             </select>
-            <select onchange="verificarUnidade()" id="slc_unidades" class="select-diagnostico">
+            <select onchange=" mudar_slc_refrigeradores()" id="slc_unidades" class="select-diagnostico">
               <!-- <option value="unidade1">Unidade 1</option> -->
             </select>
           </div>
@@ -159,6 +159,8 @@
 </body>
 <script>
 
+  let listaTemperatura = []
+
 
   // 
   let TempMin = 0
@@ -180,29 +182,42 @@
   let lista_unidades = sessionStorage.unidades
   lista_unidades = JSON.parse(lista_unidades);
 
+console.log(lista_refrigeradores)
 
-
-  let conteudo = ''
   let conteudo1 = ''
-
-
-  for (let i = 0; i < lista_refrigeradores.length; i++) {
-    conteudo += `<option value="${lista_refrigeradores[i]}">Refrigerador ${i + 1}</option>`
-    conteudo += `<span value="${lista_refrigeradores[i]}">Refrigerador ${i + 1}</span>`
-  }
 
   for (let a = 0; a < lista_unidades.length; a++) {
     conteudo1 += `<option value="${lista_unidades[a]}">Unidades ${a + 1}</option>`
     // conteudo += `<option value="${lista_unidades[a]}">Refrigerador ${a+1}</option>`
+
+    let conteudo = ''
+
+    for(let i = 0; i < lista_refrigeradores[0].length; i++){
+      conteudo += `<option value="${lista_refrigeradores[0][i]}">Refrigerador ${i + 1}</option>`
+    }
+
+    slc_refrigeradores.innerHTML = conteudo
   }
-
-
-
-  slc_refrigeradores.innerHTML = conteudo
-  conteudo = ''
 
   slc_unidades.innerHTML = conteudo1
   conteudo1 = ''
+
+  function mudar_slc_refrigeradores(){
+    let conteudo = ''
+    let opcao2 = Number(slc_unidades.value)
+   
+    
+    let unidade = lista_unidades.indexOf(opcao2)
+    
+    for(let i = 0; i < lista_refrigeradores[unidade].length; i++){
+      conteudo += `<option value="${lista_refrigeradores[unidade][i]}">Refrigeradores ${i + 1}</option>`
+      // no lugar do i + 1 podemos colocar o id do refrigerador
+    }
+   
+
+    slc_refrigeradores.innerHTML = conteudo
+     verificarUnidade();
+  } 
 
   const select = document.getElementById('slc_refrigeradores')
   const span = document.getElementById('refrigeradorSuperior')
@@ -216,11 +231,12 @@
   function verificarUnidade() {
     let unidade_selecionada = slc_unidades.value
 
-    verificarSelect(unidade_selecionada)
+    verificarSelect(unidade_selecionada)  
   }
 
   function verificarSelect(unidade_selecionada) {
     let opcao = slc_refrigeradores.value
+    
     obterDadosGrafico(opcao, unidade_selecionada);
   }
 
@@ -289,7 +305,7 @@
       .catch(function (error) {
         console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
       });
-      plotarGrafico();
+     
   }
 
   function ultimosAlertas(Sensor, Unidade) {
@@ -307,8 +323,9 @@
             console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
             console.log(resposta)
             // resposta.reverse();
-
+            console.log(resposta)
             lista_alertas = resposta
+             plotarGrafico();
           });
         } else {
           console.error('Nenhum dado encontrado ou erro na API');
@@ -319,11 +336,33 @@
       });
   }
 
+  //  function atualizarRefrigeradores(unidadeEscolhida) {
+  //     let refrigeradores_unidade = [];
+  //     refrigeradores_unidade.push(sessionStorage.refrigeradores);
+  //     let refrigeradores = JSON.parse(refrigeradores_unidade);
+  //     let idUnidade = unidadeEscolhida
+
+  //     document.getElementById("div_exibir_grafico").innerHTML = "";
+  //     for (let i = 1; i <= refrigeradores[idUnidade - 1].length; i++) {
+        
+
+  //       document.getElementById("div_exibir_grafico").innerHTML +=
+  //         `<div class="refrigerador">
+  //       <div class='titulo-card'>
+  //         <div style='margin-left: 6px;'>
+  //           Refrigerador - ${i}
+  //         </div>
+  //         <div style='margin-right: 6px;'></div>
+  //       </div>
+  //         <canvas class="refrigerador" id="refrigerador-${refrigeradores[idUnidade-1][i-1]}"></canvas>
+  //       </div>`;
+
+  //      obterDadosGrafico(idUnidade, refrigeradores[idUnidade-1][i-1]);
+  //     }
+  //   }
 
 
-  // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
-  // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
-  // A função *plotarGrafico* também invoca a função *atualizarGrafico*
+
 
 
   function plotarGrafico(grafico1 = faixa_temp, grafico2 = historico_temp1) {
@@ -380,39 +419,6 @@
 
 
 
-    // console.log('iniciando plotagem do gráfico...');
-
-    // // Criando estrutura para plotar gráfico - labels
-    // let labels = [];
-
-    // // Criando estrutura para plotar gráfico - dados
-    // let dados = {
-    //     labels: labels,
-    //     datasets: [
-    //     {
-    //         label: 'Temperatura',
-    //         data: lista_temperatura,
-    //         fill: false,
-    //         borderColor: 'rgb(199, 52, 52)',
-    //         tension: 0.1
-    //     }]
-    // };
-
-
-
-    // // Criando estrutura para plotar gráfico - config
-    // const config = {
-    //     type: 'line',
-    //     data: dados,
-    // };
-
-    // // Adicionando gráfico criado em div na tela
-    // let myChart = new Chart(
-    //     document.getElementById(`myChartCanvas${historico_temp}`),
-    //     config
-    // );
-
-    // setTimeout(() => atualizarGrafico(), 2000);
   }
 
 const faixa_temp = new Chart(
@@ -491,7 +497,7 @@ const faixa_temp = new Chart(
             borderColor: "#558acb",
             backgroundColor: "#558acb",
             borderWidth: 2,
-            data: 0,
+            data: listaTemperatura,
           },
           {
             label: "Limite mínimo (2°C)",
@@ -546,23 +552,7 @@ const faixa_temp = new Chart(
       }
     },
   );
-
-
- 
-
-   
-
-
-
-  
-
-  const nome = setInterval(verificarUnidade, 10000)
-
-
-
-
-
-
+  const nome = setInterval(verificarUnidade, 100000)
 </script>
 
 </html>
