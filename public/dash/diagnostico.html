@@ -87,7 +87,7 @@
             <br>
             <p class="refrigerator-unit">Unidade 1 - Últimas 24 horas</p>
           </div>
-          <div id="status-refrigerador">
+          <div id="status_refrigerador">
             Ideal
           </div>
           <div id="container-select">
@@ -222,10 +222,6 @@ console.log(lista_refrigeradores)
   const select = document.getElementById('slc_refrigeradores')
   const span = document.getElementById('refrigeradorSuperior')
 
-  select.addEventListener('change', function () {
-    span.textContent = this.value;
-  });
-
   let unidade_selecionada = 0
 
   function verificarUnidade() {
@@ -236,6 +232,7 @@ console.log(lista_refrigeradores)
 
   function verificarSelect(unidade_selecionada) {
     let opcao = slc_refrigeradores.value
+    refrigeradorSuperior.innerHTML = Number(slc_refrigeradores.selectedIndex) + 1
     
     obterDadosGrafico(opcao, unidade_selecionada);
   }
@@ -336,40 +333,11 @@ console.log(lista_refrigeradores)
       });
   }
 
-  //  function atualizarRefrigeradores(unidadeEscolhida) {
-  //     let refrigeradores_unidade = [];
-  //     refrigeradores_unidade.push(sessionStorage.refrigeradores);
-  //     let refrigeradores = JSON.parse(refrigeradores_unidade);
-  //     let idUnidade = unidadeEscolhida
-
-  //     document.getElementById("div_exibir_grafico").innerHTML = "";
-  //     for (let i = 1; i <= refrigeradores[idUnidade - 1].length; i++) {
-        
-
-  //       document.getElementById("div_exibir_grafico").innerHTML +=
-  //         `<div class="refrigerador">
-  //       <div class='titulo-card'>
-  //         <div style='margin-left: 6px;'>
-  //           Refrigerador - ${i}
-  //         </div>
-  //         <div style='margin-right: 6px;'></div>
-  //       </div>
-  //         <canvas class="refrigerador" id="refrigerador-${refrigeradores[idUnidade-1][i-1]}"></canvas>
-  //       </div>`;
-
-  //      obterDadosGrafico(idUnidade, refrigeradores[idUnidade-1][i-1]);
-  //     }
-  //   }
-
-
-
-
-
   function plotarGrafico(grafico1 = faixa_temp, grafico2 = historico_temp1) {
     plotou = true;
     let total = fora + dentro;
-    let porcDentro = ((dentro * 100) / total).toFixed(0)
-    let porcFora = ((fora * 100) / total).toFixed(0)
+    let porcDentro = ((dentro * 100) / total).toFixed(2)
+    let porcFora = ((fora * 100) / total).toFixed(2)
     let TempKpi = document.getElementById('TempAtual')
 
     Ocorrencias.innerHTML = `${lista_alertas.length}`
@@ -386,23 +354,22 @@ console.log(lista_refrigeradores)
 
     lista_ocorrencias.innerHTML = mensagem
 
-
-
     TempMinMax.innerHTML = `${TempMin} °C /${TempMax} °C`
     if (TempMin == null || TempMax == null) {
       TempMinMax.innerHTML = `Sem registro `
     }
 
     TempAtual.innerHTML = lista_temperatura[lista_temperatura.length - 1]
-    if (lista_temperatura[lista_temperatura.length - 1] > 8) {
+    if (lista_temperatura[lista_temperatura.length - 1] > 8 || lista_temperatura[lista_temperatura.length - 1] < 2) {
 
       TempKpi.style.color = "red"
-    }
-    else if (lista_temperatura[lista_temperatura.length - 1] < 2) {
-      TempKpi.style.color = "red"
+      status_refrigerador.innerHTML = 'Crítico'
+      status_refrigerador.style.backgroundColor = '#db4f4f'
     }
     else {
       TempKpi.style.color = "white"
+      status_refrigerador.innerHTML = 'Ideal'
+      status_refrigerador.style.backgroundColor = '#9cff9d'
     }
 
     grafico1.data.datasets[0].label = `Ideal - ${porcDentro}%`
@@ -411,14 +378,17 @@ console.log(lista_refrigeradores)
     grafico1.data.datasets[1].data = [porcFora]
     grafico1.update()
 
-
-    grafico2.data.datasets[0].data = lista_temperatura;
-  grafico2.data.labels = lista_horarios;
-    grafico2.update()
-
-
-
-
+    if (grafico2.data.datasets[0].data.length == 7){
+      grafico2.data.datasets[0].data.shift()
+      grafico2.data.datasets[0].data.push(lista_temperatura[6])
+      grafico2.data.labels.shift()
+      grafico2.data.labels.push(lista_horarios[6])
+      grafico2.update()
+    } else{
+      grafico2.data.datasets[0].data = lista_temperatura;
+      grafico2.data.labels = lista_horarios;
+      grafico2.update()  
+    }
   }
 
 const faixa_temp = new Chart(
@@ -552,7 +522,7 @@ const faixa_temp = new Chart(
       }
     },
   );
-  const nome = setInterval(verificarUnidade, 100000)
+  const nome = setInterval(verificarUnidade, 2000)
 </script>
 
 </html>
