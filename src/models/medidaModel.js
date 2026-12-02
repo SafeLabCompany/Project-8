@@ -1,5 +1,3 @@
-// const { buscarPermanencia } = require("../controllers/medidaController");
-const { buscarAlertasUnidade } = require("../controllers/medidaController");
 var database = require("../database/config");
 
 function buscarTemperaturaAtual(fkRefrigeradores, fkUnidade) {

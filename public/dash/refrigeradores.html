@@ -289,11 +289,15 @@
     for (let i = 0; i < unidades.length; i++) {
       select.innerHTML += `<option value="${unidades[i]}">Unidade ${unidades[i]}</option>`
     }
+    temperaturaAtual(select.value)
   }
 
   function temperaturaAtual(idUnidade) {
-    fetch('medida')
+    fetch('/medidas/')
+    
   }
+
+
   var historico_temp = new Chart(
     document.getElementById("historico-temp").getContext("2d"),
     {
