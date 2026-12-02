@@ -283,6 +283,7 @@
     let unidades = JSON.parse(qtd_unidades);
     let indices_refrigeradores = [];
     let temperaturas_refrigeradores = []; 
+    let horario_refrigeradores = [];
 
   function escopoFuncionario(){
     let select = document.getElementById('slc_unidades')
@@ -308,6 +309,7 @@
                 if(resposta[j].id == idRefrigeradores[i]){
                   let indice_refrigerador = j;
                   temperaturas_refrigeradores.push(resposta[indice_refrigerador])
+                  horario_refrigeradores.push(resposta[indice_refrigerador].Horario)
                   break;
                 }
               }
@@ -386,7 +388,55 @@
     },
   );
 
-  //setTimeout(() => atualizarGrafico(idUnidade, idRefrigerador, valoresTemperatura, media_refrigeradores), 2000);
+  setTimeout(() => atualizarGrafico(idUnidade, labels, valoresTemperatura, media_refrigeradores), 2000);
+    }
+    
+    function atualizarGrafico(idUnidade, idRefrigeradores, dados, myChart) {
+      for(let i = 0; i <= idRefrigeradores -1; dados, myChart){
+
+      
+      fetch(`/medidas/tempo-real/${idUnidade}/${idRefrigeradores[i]}`, { cache: "no-store" })
+        .then(function (response) {
+          if (response.ok) {
+            response.json().then(function (novoRegistro) {
+              obterDados(idRefrigerador);
+              console.log(`Dados atuais do gráfico:`);
+              console.log(`${dados.labels}`);
+              console.log(`${novoRegistro}`);
+
+              if (
+                novoRegistro[0].Horario ==
+                //dados.labels[(dados.labels).length - 1]
+                horario_refrigeradores[i]
+              ) {
+                
+              } else {
+
+                dados.datasets[0].data = novoRegistro.temperatura;
+                dados.datasets[0].data.push(novoRegistro[0].temperatura);
+
+                myChart.update();
+              }
+
+              proximaAtualizacao = setTimeout(
+                () => atualizarGrafico(idUnidade, idRefrigeradores, dados, myChart),
+                2000,
+              );
+            });
+          } else {
+            console.error("Nenhum dado encontrado ou erro na API");
+            proximaAtualizacao = setTimeout(
+              () => atualizarGrafico(idUnidade, idRefrigeradores, dados, myChart),
+              2000,
+            );
+          }
+        })
+        .catch(function (error) {
+          console.error(
+            `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
+          );
+        });
+        }
     }
 
 
