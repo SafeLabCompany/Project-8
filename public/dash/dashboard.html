@@ -16,7 +16,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
 
-  <body onload="adicionarUnidades()">
+  <body onload="atualizarRefrigeradores(slc_unidade.value)">
     <div id="page-container">
       <div id="main-dash">
         <div id="user-area">
@@ -126,6 +126,11 @@
             </div>
             <div>
               <select name="" id="slc_unidade" onchange="atualizarRefrigeradores(slc_unidade.value)">
+                <option value="1">Unidade 1</option>
+                <option value="2">Unidade 2</option>
+                <option value="3">Unidade 3</option>
+                <option value="4">Unidade 4</option>
+                <option value="5">Unidade 5</option>
               </select>
             </div>
             <div>
@@ -225,7 +230,6 @@
     let tabela = false;
     let grafico = true;
     let proximaAtualizacao;
-    let unidades = []
 
     function gerarItem(idUnidade){
       fetch(`/medidas/tabela/${idUnidade}`).then(function(response){
@@ -253,6 +257,8 @@
     }
 
     function obterDados(idUnidade, idRefrigerador) {
+      idUnidade = 1;
+      idRefrigerador = 1;
       fetch(`/medidas/ultima/tempo-real/${idUnidade}/${idRefrigerador}`)
         .then(function (response) {
           if (response.ok) {
@@ -289,43 +295,29 @@
       }
     }
   
-    function adicionarUnidades() {
-      let qtd_unidades = [];
-      qtd_unidades.push(sessionStorage.unidades);
-      unidades = JSON.parse(qtd_unidades)
-      let select = document.getElementById('slc_unidade')
-      for (let i = 0; i < unidades.length; i++) {
-        select.innerHTML += 
-        `
-          <option value="${unidades[i]}">Unidade ${unidades[i]}</option>
-        `
-      }
-      atualizarRefrigeradores(slc_unidade.value)
-    }
 
     function atualizarRefrigeradores(unidadeEscolhida) {
       let refrigeradores_unidade = [];
       refrigeradores_unidade.push(sessionStorage.refrigeradores);
       let refrigeradores = JSON.parse(refrigeradores_unidade);
-      let idUnidade = parseInt(unidadeEscolhida)
-      let numId = unidades.indexOf(idUnidade)
+      let idUnidade = unidadeEscolhida
 
       document.getElementById("div_exibir_grafico").innerHTML = "";
-      for (let i = 1; i <= refrigeradores[numId].length; i++) {
+      for (let i = 1; i <= refrigeradores[idUnidade - 1].length; i++) {
         
 
         document.getElementById("div_exibir_grafico").innerHTML +=
           `<div class="refrigerador">
         <div class='titulo-card'>
           <div style='margin-left: 6px;'>
-            Refrigerador - ${refrigeradores[numId][i-1]}
+            Refrigerador - ${i}
           </div>
           <div style='margin-right: 6px;'></div>
         </div>
-          <canvas class="refrigerador" id="refrigerador-${refrigeradores[numId][i-1]}"></canvas>
+          <canvas class="refrigerador" id="refrigerador-${refrigeradores[idUnidade-1][i-1]}"></canvas>
         </div>`;
 
-       obterDadosGrafico(idUnidade, refrigeradores[numId][i-1]);
+       obterDadosGrafico(idUnidade, refrigeradores[idUnidade-1][i-1]);
       }
     }
 

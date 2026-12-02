@@ -277,10 +277,14 @@
 
 </body>
 <script>
-  function escopoFuncionario(){
+
     let qtd_unidades = [];
     qtd_unidades.push(sessionStorage.unidades);
-    let unidades = JSON.parse(qtd_unidades)
+    let unidades = JSON.parse(qtd_unidades);
+    let indices_refrigeradores = [];
+    let temperaturas_refrigeradores = []; 
+
+  function escopoFuncionario(){
     let select = document.getElementById('slc_unidades')
     for (let i = 0; i < unidades.length; i++) {
       select.innerHTML += `<option value="${unidades[i]}">Unidade ${unidades[i]}</option>`
@@ -291,11 +295,99 @@
   function temperaturaAtual(idUnidade) {
     fetch(`/medidas/temperaturaUnidade/${idUnidade}`, { cache: "no-store" })
       .then((resultado) => {
-        console.log(resultado)
-        console.log('chegou papito')
+        if(resultado.ok){
+          resultado.json().then(function(resposta){
+            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+            let qtd_refrigeradores = [];
+            let indice_refrigerador = 0;
+            qtd_refrigeradores.push(sessionStorage.refrigeradores);
+            let refrigeradores = JSON.parse(qtd_refrigeradores);
+            let idRefrigeradores = refrigeradores[idUnidade - 1]
+            for(let i = 0; i <= idRefrigeradores.length -1; i++){
+              for(let j = 0; j <= resposta.length -1; j++){
+                if(resposta[j].id == idRefrigeradores[i]){
+                  let indice_refrigerador = j;
+                  temperaturas_refrigeradores.push(resposta[indice_refrigerador])
+                  break;
+                }
+              }
+              indices_refrigeradores.push(indice_refrigerador);
+            }
+
+            plotarGrafico(temperaturas_refrigeradores, idUnidade)
+          })
+        }
       })
     
   }
+
+    function plotarGrafico(resposta, idUnidade) {
+
+      // Criando estrutura para plotar gráfico - labels
+      let labels = [];
+      let valoresTemperatura = [];
+
+      
+
+      // Criando estrutura para plotar gráfico - dados
+    
+      // Inserindo valores recebidos em estrutura para plotar o gráfico
+      for (i = 0; i < resposta.length; i++) {
+        var registro = resposta[i].id
+        labels.push(`Refrigerador ${resposta[i].id}`);
+        valoresTemperatura.push(resposta[i].temperatura);
+      }
+
+      
+
+      
+
+       var media_refrigeradores = new Chart(
+    document.getElementById("media_refrigeradores").getContext("2d"),
+    {
+      type: "bar",
+      data: {
+        labels: labels,
+          
+        datasets: [
+          {
+            label: "temperatura",
+            borderColor: ["#558acb", "#558acb", "#558acb", "#558acb", "red", "#558acb"],
+            backgroundColor: ["#558acb", "#558acb", "#558acb", "#558acb", "red", "#558acb"],
+            borderWidth: 2,
+            data: valoresTemperatura,
+          },
+        ],
+      },
+      options: {
+        plugins: {
+          legend: {
+            position: "bottom",
+            align: "center",
+          },
+        },
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: "Refrigeradores",
+            },
+          },
+          y: {
+            min: 0,
+            max: 10,
+            title: {
+              display: true,
+              text: "Temperatura(°C)",
+            },
+          },
+        },
+      },
+    },
+  );
+
+  //setTimeout(() => atualizarGrafico(idUnidade, idRefrigerador, valoresTemperatura, media_refrigeradores), 2000);
+    }
 
 
   var historico_temp = new Chart(
@@ -365,55 +457,7 @@
     },
   );
 
-  var media_refrigeradores = new Chart(
-    document.getElementById("media_refrigeradores").getContext("2d"),
-    {
-      type: "bar",
-      data: {
-        labels: [
-          "Refrigerador 1",
-          "Refrigerador 2",
-          "Refrigerador 3",
-          "Refrigerador 4",
-          "Refrigerador 5",
-          "Refrigerador 6",
-        ],
-        datasets: [
-          {
-            label: "temperatura",
-            borderColor: ["#558acb", "#558acb", "#558acb", "#558acb", "red", "#558acb"],
-            backgroundColor: ["#558acb", "#558acb", "#558acb", "#558acb", "red", "#558acb"],
-            borderWidth: 2,
-            data: [6, 4, 4, 5, 1, 6],
-          },
-        ],
-      },
-      options: {
-        plugins: {
-          legend: {
-            position: "bottom",
-            align: "center",
-          },
-        },
-        scales: {
-          x: {
-            title: {
-              display: true,
-              text: "Refrigeradores",
-            },
-          },
-          y: {
-            min: 0,
-            max: 10,
-            title: {
-              display: true,
-              text: "Temperatura(°C)",
-            },
-          },
-        },
-      },
-    },
-  );
+ 
 </script>
 
 </html>
