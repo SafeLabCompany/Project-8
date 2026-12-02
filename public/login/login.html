@@ -190,7 +190,17 @@
                             sessionStorage.refrigeradores = JSON.stringify(listaRefrigeradores);
                             sessionStorage.unidades = JSON.stringify(listaUnidades);
 
+                            let acessosUnidades = [];
 
+                            for (let i = 0; i < json.unidades.length; i++) {
+                                acessosUnidades.push({
+                                    idUnidade: json.unidades[i].fk_unidade,
+                                    nivel: json.unidades[i].nivel
+                                });
+                            }
+
+                            sessionStorage.acessos_unidades = JSON.stringify(acessosUnidades);
+                            sessionStorage.unidade_ativa = json.unidades[0].fk_unidade;
                             setTimeout(function () {
                                 window.location = "../dash/dashboard.html"
                             }, 1000)

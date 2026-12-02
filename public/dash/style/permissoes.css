@@ -1,0 +1,36 @@
+
+#bloqueio-permissao {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(70, 70, 70, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+#mensagem-bloqueio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 40px;
+    text-align: center;
+    color: #333;
+}
+
+#icone-cadeado {
+    font-size: 75px;
+}
+
+#mensagem-bloqueio h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+#mensagem-bloqueio p {
+    margin: 0;
+    font-size: 17px;
+}

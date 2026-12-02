@@ -66,6 +66,29 @@ function salvar(idFuncionario, senha) {
     return database.executar(instrucaoSql);
 }
 
+function verificar(CPFF){
+     var instrucaoSql = `
+        SELECT cpf FROM funcionario
+        WHERE cpf = '${CPFF}';
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function salvarAdm(cpf, senha, permissao){
+   var instrucaoSql = `
+        UPDATE funcionario AS f
+        JOIN registro_funcionario AS r
+            ON r.fk_funcionario = f.id
+        SET 
+            f.senha = '${senha}',
+            r.nivel = ${permissao}
+        WHERE f.cpf = '${cpf}';
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     autenticar,
     cadastrar,
@@ -73,5 +96,8 @@ module.exports = {
     correlacionar,
     autenticarUnidadesAcesso,
     autenticarRefrigeradoresUnidades,
-    salvar
+    salvar,
+    verificar,
+    salvarAdm
+
 };

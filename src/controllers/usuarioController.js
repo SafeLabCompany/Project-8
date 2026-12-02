@@ -118,7 +118,31 @@ function cadastrar(req, res) {
   }
 }
 
-  function salvar(req, res){
+  function verificar(req, res){
+
+    let CPFF = req.body.Cpff;
+
+    if(CPFF == undefined){
+      res.status(400).send("CPF não encontrado");
+    }else {
+      usuarioModel
+      .verificar(CPFF)
+      .then(function (resultado) {
+        if (resultado.length == 1) {
+           res.json(resultado)
+            }})
+            .catch(function (erro) {
+              console.log(erro);
+              console.log(
+                "\nHouve um erro ao fazer alterações: ",
+                erro.sqlMessage,
+              );
+              res.status(500).json(erro.sqlMessage);
+  }
+  )}
+    }
+
+    function salvar(req, res){
   var nome = req.body.NomeCompleto;
   var email = req.body.EmailAlterado;
   var senha = req.body.SenhaAlterado;
@@ -156,8 +180,51 @@ function cadastrar(req, res) {
   }
   )}
   }
+  function salvarAdm(req, res){
+  var nome = req.body.NomeCompleto;
+  var email = req.body.EmailAlterado;
+  var senhanova = req.body.SenhaAlterado;
+  var senhaAntiga = req.body.senhaAntigaAlterado;
+  var cpf = req.body.Cpf;
+  var permissao = req.body.Permissao;
+
+
+  // Faça as validações dos valores
+  if (nome == undefined) {
+    res.status(400).send("Seu nome está undefined!");
+  } else if (email == undefined) {
+    res.status(400).send("Seu email está undefined!");
+  } else if (senhanova == undefined) {
+    res.status(400).send("Sua senha está undefined!");
+  } else if(senhanova == senhaAntiga) {
+    res.status(400).send("A senha já foi utilizada")
+  } else if(cpf == undefined){
+    res.status(400).send("Cpf inválido")
+  } else if (permissao == undefined) {
+  res.status(400).send("Permissão não informada!");
+  } else {
+
+    usuarioModel
+      .salvarAdm(cpf, senhanova, permissao)
+      .then(function (resultado) {
+        if (resultado.length == 1) {
+           res.json(resultado)
+            }})
+            .catch(function (erro) {
+              console.log(erro);
+              console.log(
+                "\nHouve um erro ao fazer alterações: ",
+                erro.sqlMessage,
+              );
+              res.status(500).json(erro.sqlMessage);
+  }
+  )}
+    }
+  
 module.exports = {
   autenticar,
   cadastrar,
-  salvar
+  salvar,
+  verificar,
+  salvarAdm
 };

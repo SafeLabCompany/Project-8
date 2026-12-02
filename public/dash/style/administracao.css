@@ -7,7 +7,7 @@
 
 #area-config {
   width: 90rem;
-  height: 60rem;
+  height: 70rem;
   border-radius: 5px;
   border: solid 1px;
   background-color: whitesmoke;
@@ -68,13 +68,15 @@
   height: 45rem;
 }
 
-.campo-object span {
+.campo-object span,
+.campo-object label {
   font-size: x-large;
 }
 
 .area-editar {
   display: flex;
   flex-direction: row;
+  position: relative;
 }
 
 #ipt_email_user_config {
@@ -91,6 +93,12 @@
   position: relative;
 }
 
+#ipt_cpf_user_config {
+  margin: 20px;
+  height: 3rem;
+  width: 80rem;
+}
+
 #ipt_email_config {
   margin: 20px;
   height: 3rem;
@@ -103,46 +111,159 @@
   width: 80rem;
 }
 
-#img-lapis {
+
+
+#ipt_email_user_config,
+#ipt_nome_config,
+#ipt_cpf_user_config,
+#ipt_email_config,
+#ipt_senha_config,
+#ipt_nova_senha_config {
+  font-family: Arial, sans-serif !important;
+  font-size: x-large !important;
+  font-weight: normal !important;
+}
+.icone-lapis {
   display: flex;
-  flex-direction: row;
-  margin-bottom: 1.7rem;
+  align-items: center;
   position: absolute;
-  align-self: flex-end;
-  margin-left: 76.5rem;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
-#img-lapis-senha-admin {
-  display: flex;
-  flex-direction: row;
-  margin-bottom: 1.7rem;
-  position: absolute;
-  align-self: flex-end;
-  margin-left: 80rem;
+#botoes-verificar {
+  margin-left: 3rem;
+  align-self: center;
 }
 
 #botoes-config-user {
-  margin-left: 3rem;
-  width: 30rem;
-  align-self: flex-start;
   display: flex;
-  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: auto;
 }
 
-#botao-salvar {
-  width: 200px;
-  font-size: x-large;
-  height: 3.7rem;
-  background-color: #2b3b92;
-  color: white;
-  border-radius: 5px;
-}
-
+#botao-salvar,
 #botao-descartar {
   width: 200px;
-  height: 3.7rem;
-  font-size: x-large;
+  height: 2.5rem;
+  font-size: 1rem;
   background-color: #2b3b92;
   color: white;
   border-radius: 5px;
+}
+
+.container-bottom {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 12rem;
+  box-sizing: border-box;
+}
+
+.container-direito {
+  display: flex;
+  flex-direction: column;
+  width: 60%;
+  padding: 0.3rem;
+  box-sizing: border-box;
+}
+
+.campo-senha-inferior {
+  display: flex;
+  position: relative;
+  align-items: center;
+  width: 100%;
+}
+
+.campo-senha-inferior .icone-lapis {
+  right: 1rem;
+}
+
+.container-esquerdo {
+  display: flex;
+  flex-direction: column;
+  width: 30%;
+  border-left: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.container-esquerdo strong {
+  margin-bottom: 0.3rem;
+}
+
+.permissao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2rem;
+  padding: 0.2rem;
+  border-bottom: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.permissao label {
+  font-size: 1rem;
+}
+
+.opcoes-unidades {
+  display: flex;
+  justify-content: space-around;
+  flex: 1;
+  margin-left: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.opcoes-unidades label {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+#Mensagem_forca_senha {
+  margin-top: 0.5rem;
+}
+
+.opcoes-permissao {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 0.5rem;
+}
+
+.opcoes-permissao label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+#descricao-permissao {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  font-size: 1rem;
+  color: #1c1c1c;
+  background-color: #f0f0f0;
+  border-radius: 5px;
+  min-height: 4rem;
+}
+
+#ipt_nova_senha_config {
+  all: unset;
+  box-sizing: border-box;
+  height: 3rem;
+  width: 90%;
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid #767676;
+  border-radius: 2px;
+  background-color: white;
+  font: inherit;
+  font-size: x-large;
 }
