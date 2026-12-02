@@ -339,7 +339,7 @@
           if (response.status == 200) {
             response.json().then(function (resposta) {
               console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-              
+              resposta.reverse()
 
               plotarGrafico(resposta, idUnidade, idRefrigerador);
               gerarItem(idUnidade);
@@ -433,24 +433,20 @@
         .then(function (response) {
           if (response.ok) {
             response.json().then(function (novoRegistro) {
-              obterDados(idRefrigerador);
-              console.log(`Dados atuais do gráfico:`);
-              console.log(`${dados.labels}`);
-              console.log(`${novoRegistro[0].momento_grafico}`);
+              console.log(`Dado novo: ${novoRegistro[0].Horario}`);
 
               if (
-                novoRegistro[0].momento_grafico ==
-                dados.labels[(dados.labels).length - 1]
-              ) {
+                !(novoRegistro[0].Horario 
+                == 
+                dados.labels[(dados.labels).length - 1])) {
                 
-              } else {
-                dados.labels.shift();
-                dados.labels.push(novoRegistro[0].momento_grafico);
+                  dados.labels.shift();
+                  dados.labels.push(novoRegistro[0].Horario);
 
-                dados.datasets[0].data.shift();
-                dados.datasets[0].data.push(novoRegistro[0].temperatura);
+                  dados.datasets[0].data.shift();
+                  dados.datasets[0].data.push(novoRegistro[0].temperatura);
 
-                myChart.update();
+                  myChart.update();
               }
 
               proximaAtualizacao = setTimeout(
