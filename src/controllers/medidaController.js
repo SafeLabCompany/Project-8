@@ -105,12 +105,27 @@ function buscarDadosTabela(req, res){
     });
 }
 
+function buscarTemperaturaUnidade(req, res){
+  const idUnidade = req.params.id_unidade;
+  medidaModel.buscarTemperatura(idUnidade).then(function(resultado){
+    if (resultado.length > 0) {
+      res.status(200).json(resultado)
+    } else(
+      res.status(204).send("Nenhum resultado encontrado")
+    )
+  }).catch((erro)=>{
+    console.log(erro);
+    console.log("Erro ao procurar a temperatura da unidade");
+    res.status(500).json(erro.sqlMessage);
+  })
+}
+
 module.exports = {
   buscarPermanencia,
   buscarAlertas,
   buscarAlertasUnidade,
-  buscarUltimasMedidas,
   buscarMedidasEmTempoReal,
   buscarUltimaMedida,
-  buscarDadosTabela
+  buscarDadosTabela,
+  buscarTemperaturaUnidade
 }

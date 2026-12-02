@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
-<body>
+<body onload="escopoFuncionario()">
   <div id="page-container">
     <div id="main-dash">
       <div id="user-area">
@@ -147,11 +147,8 @@
 
           <div id="container-direito">
             <select
+              id="slc_unidades"
               style="width: 100%; padding: 10px; background-color: #558acb; color: white; border: none; border-radius: 10px; font-size: 1.5rem; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-              <option value="">Unidade 1</option>
-              <option value="">Unidade 2</option>
-              <option value="">Unidade 3</option>
-              <option value="">Unidade 4</option>
             </select>
 
             <div class="dash-alertas">
@@ -280,12 +277,11 @@
 
 </body>
 <script>
-
   function escopoFuncionario(){
     let qtd_unidades = [];
     qtd_unidades.push(sessionStorage.unidades);
-    unidades = JSON.parse(qtd_unidades)
-    let select = document.getElementById('dash-select')
+    let unidades = JSON.parse(qtd_unidades)
+    let select = document.getElementById('slc_unidades')
     for (let i = 0; i < unidades.length; i++) {
       select.innerHTML += `<option value="${unidades[i]}">Unidade ${unidades[i]}</option>`
     }
@@ -293,7 +289,11 @@
   }
 
   function temperaturaAtual(idUnidade) {
-    fetch('/medidas/')
+    fetch(`/medidas/temperaturaUnidade/${idUnidade}`, { cache: "no-store" })
+      .then((resultado) => {
+        console.log(resultado)
+        console.log('chegou papito')
+      })
     
   }
 
