@@ -38,7 +38,7 @@ FROM refrigerador AS r
         ON s.fk_refrigerador = r.id
     JOIN medida_temperatura AS m
         ON m.fk_sensor = s.id
-WHERE m.fk_sensor = ${fkSensor} AND r.fk_unidade = ${fkUnidade} AND (day(m.dt_hora) = day(now()) and month(m.dt_hora) = month(now()) and  year(m.dt_hora) = year(now()))  ;`;
+WHERE m.fk_sensor = ${fkSensor} AND r.fk_unidade = ${fkUnidade} AND (day(m.dt_hora) = day(now()) and month(m.dt_hora) = month(now()) and  year(m.dt_hora) = year(now()));`;
 
    
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
