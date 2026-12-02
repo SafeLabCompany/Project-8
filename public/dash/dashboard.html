@@ -16,90 +16,121 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
 
-  <body>
+  <body onload="atualizarRefrigeradores(slc_unidade.value)">
     <div id="page-container">
       <div id="main-dash">
-
         <div id="user-area">
-        <div id="user-img">
-          <img src="../assets/dash/userIcon.svg">
-        </div>
-        <div class="button-user">
-          <div class="btn-title">Monitoramento</div>
-          <div class="btn-href-active">
-            <a href="dashboard.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/casa.svg" alt="Casa">
-              <h2>Home</h2>
-            </a>
+          <div id="user-img">
+            <img src="../assets/dash/userIcon.svg" />
           </div>
+          <div class="button-user">
+            <div class="btn-title">Monitoramento</div>
+            <div class="btn-href-active">
+              <a href="dashboard.html" class="btn-row">
+                <img
+                  class="btn-img"
+                  src="../assets/dash/user-area/casa.svg"
+                  alt="Casa"
+                />
+                <h2>Home</h2>
+              </a>
+            </div>
 
-          <div class="btn-href">
-            <a href="alertas.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/alerta.svg" alt="Alerta">
-              <h2>Alertas</h2>
-            </a>
-          </div>
+            <div class="btn-href">
+              <a href="alertas.html" class="btn-row">
+                <img
+                  class="btn-img"
+                  src="../assets/dash/user-area/alerta.svg"
+                  alt="Alerta"
+                />
+                <h2>Alertas</h2>
+              </a>
+            </div>
 
-          <div class="btn-href">
-            <a href="refrigeradores.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/complexo.svg" alt="Undiades">
-              <h2>Visão da unidade</h2>
-            </a>
-          </div>
+            <div class="btn-href">
+              <a href="refrigeradores.html" class="btn-row">
+                <img
+                  class="btn-img"
+                  src="../assets/dash/user-area/complexo.svg"
+                  alt="Undiades"
+                />
+                <h2>Visão da unidade</h2>
+              </a>
+            </div>
 
-          <div class="btn-href">
-            <a href="diagnostico.html" class="btn-row">
-              <img class="btn-img" style="margin-top: 0.5rem;" src="../assets/dash/user-area/refrigerador.svg"
-                alt="Refrigeradores">
-              <h2>Diagnóstico do refrigerador</h2>
-            </a>
-          </div>
+            <div class="btn-href">
+              <a href="diagnostico.html" class="btn-row">
+                <img
+                  class="btn-img"
+                  style="margin-top: 0.5rem"
+                  src="../assets/dash/user-area/refrigerador.svg"
+                  alt="Refrigeradores"
+                />
+                <h2>Diagnóstico do refrigerador</h2>
+              </a>
+            </div>
 
-          <div class="btn-title">Configurações & Cadastros</div>
-          <div class="btn-href">
-            <a href="config.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/config1.svg" alt="Casa">
-              <h2>Configurações</h2>
-            </a>
-          </div>
+            <div class="btn-title">Configurações & Cadastros</div>
+            <div class="btn-href">
+              <a href="config.html" class="btn-row">
+                <img
+                  class="btn-img"
+                  src="../assets/dash/user-area/config1.svg"
+                  alt="Casa"
+                />
+                <h2>Configurações</h2>
+              </a>
+            </div>
 
-          <div class="btn-href">
-            <a href="unidades.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/hospital.svg" alt="Casa">
-              <h2>Unidades</h2>
-            </a>
-          </div>
+            <div class="btn-href">
+              <a href="unidades.html" class="btn-row">
+                <img
+                  class="btn-img"
+                  src="../assets/dash/user-area/hospital.svg"
+                  alt="Casa"
+                />
+                <h2>Unidades</h2>
+              </a>
+            </div>
 
-          <div class="btn-href">
-            <a href="suporte.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/info.svg" alt="Badge-info">
-              <h2>Suporte</h2>
-            </a>
-          </div>
+            <div class="btn-href">
+              <a href="suporte.html" class="btn-row">
+                <img
+                  class="btn-img"
+                  src="../assets/dash/user-area/info.svg"
+                  alt="Badge-info"
+                />
+                <h2>Suporte</h2>
+              </a>
+            </div>
 
-          <div id="user-logout" class="btn-href">
-            <a href="../index.html" style="display: flex;">
-            <h2>Logout</h2>
-            <img class="btn-img" src="../assets/dash/user-area/log-out.svg" alt="">
-            </a>
+            <div id="user-logout" class="btn-href">
+              <a href="../index.html" style="display: flex">
+                <h2>Logout</h2>
+                <img
+                  class="btn-img"
+                  src="../assets/dash/user-area/log-out.svg"
+                  alt=""
+                />
+              </a>
+            </div>
           </div>
-        </div>
         </div>
 
         <div id="area-dashboard">
           <div id="header-dashboard">
             <div id="button-vizualizacao">
-              <button onclick="alternar_vizualizacao()">
-                Visualização em Tabela
+              <button id="botao_alternar" onclick="alternar_vizualizacao()">
+                <span>Visualização em Tabela</span>
               </button>
             </div>
             <div>
-              <select name="" id="slc_unidade" onchange="gerar_graficos()">
-                <option value="unidade_1">Unidade 1</option>
-                <option value="unidade_2">Unidade 2</option>
-                <option value="unidade_3">Unidade 3</option>
-                <option value="unidade_4">Unidade 4</option>
-                <option value="unidade_5">Unidade 5</option>
+              <select name="" id="slc_unidade" onchange="atualizarRefrigeradores(slc_unidade.value)">
+                <option value="1">Unidade 1</option>
+                <option value="2">Unidade 2</option>
+                <option value="3">Unidade 3</option>
+                <option value="4">Unidade 4</option>
+                <option value="5">Unidade 5</option>
               </select>
             </div>
             <div>
@@ -128,56 +159,125 @@
                     <th scope="col">Data e Hora</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td scope="row">Refrigerador 1</td>
-                    <td scope="row"><span class="low">2.8</span></td>
-                    <td scope="row"><span class="badge">Ideal</span></td>
-                    <td scope="row">27/05/2026 9:41</td>
-                  </tr>
-                  <tr>
-                    <td>Refrigerador 2</td>
-                    <td><span class="low">2.5</span></td>
-                    <td><span class="badge">Ideal</span></td>
-                    <td>27/05/2026 9:40</td>
-                  </tr>
-                  <tr>
-                    <td>Refrigerador 3</td>
-                    <td><span class="low">2.8</span></td>
-                    <td><span class="badge">Ideal</span></td>
-                    <td>27/05/2026 9:39</td>
-                  </tr>
-                  <tr>
-                    <td>Refrigerador 4</td>
-                    <td><span class="low">6</span></td>
-                    <td><span class="badge">Ideal</span></td>
-                    <td>27/05/2026 9:38</td>
-                  </tr>
-                  <tr>
-                    <td>Refrigerador 5</td>
-                    <td><span class="critical">9.2</span></td>
-                    <td><span class="badge --critical">Crítico</span></td>
-                    <td>27/05/2026 9:37</td>
-                  </tr>
-                  <tr>
-                    <td>Refrigerador 6</td>
-                    <td>---</td>
-                    <td><span class="badge --desligado">Desligado</span></td>
-                    <td>27/05/2026 9:36</td>
-                  </tr>
+                <tbody id="dados_tabela">
                 </tbody>
               </table>
             </div>
           </div>
 
-          <div class="arearefrigerador" id="div_exibir_grafico"></div>
+          <div class="arearefrigerador" id="div_exibir_grafico">
+            <canvas id="myChartCanvas1"></canvas>
+          </div>
         </div>
+        <div class="areatabela_desativo" id="div_exibir_tabela">
+          <div id="table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Refrigeradores</th>
+                  <th scope="col">Registro Atual</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Data e Hora</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td scope="row">Refrigerador 1</td>
+                  <td scope="row"><span class="low">2.8</span></td>
+                  <td scope="row"><span class="badge">Ideal</span></td>
+                  <td scope="row">27/05/2026 9:41</td>
+                </tr>
+                <tr>
+                  <td>Refrigerador 2</td>
+                  <td><span class="low">2.5</span></td>
+                  <td><span class="badge">Ideal</span></td>
+                  <td>27/05/2026 9:40</td>
+                </tr>
+                <tr>
+                  <td>Refrigerador 3</td>
+                  <td><span class="low">2.8</span></td>
+                  <td><span class="badge">Ideal</span></td>
+                  <td>27/05/2026 9:39</td>
+                </tr>
+                <tr>
+                  <td>Refrigerador 4</td>
+                  <td><span class="low">6</span></td>
+                  <td><span class="badge">Ideal</span></td>
+                  <td>27/05/2026 9:38</td>
+                </tr>
+                <tr>
+                  <td>Refrigerador 5</td>
+                  <td><span class="critical">9.2</span></td>
+                  <td><span class="badge --critical">Crítico</span></td>
+                  <td>27/05/2026 9:37</td>
+                </tr>
+                <tr>
+                  <td>Refrigerador 6</td>
+                  <td>---</td>
+                  <td><span class="badge --desligado">Desligado</span></td>
+                  <td>27/05/2026 9:36</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="arearefrigerador" id="div_exibir_grafico"></div>
       </div>
     </div>
   </body>
   <script>
     let tabela = false;
     let grafico = true;
+    let proximaAtualizacao;
+
+    function gerarItem(idUnidade){
+      fetch(`/medidas/tabela/${idUnidade}`).then(function(response){
+        if(response.ok){
+          response.json().then(function(resposta){
+            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+
+            document.getElementById('dados_tabela').innerHTML = "";
+            
+            for(let i = 0; i <= resposta.length-1; i++){
+            document.getElementById('dados_tabela').innerHTML += `
+            <tr>
+                    <td scope="row">Refrigerador ${resposta[i].nome}</td>
+                    <td scope="row"><span class="low">${resposta[i].temperatura}</span></td>
+                    <td scope="row"><span class="badge">${resposta[i].status}</span></td>
+                    <td scope="row">${resposta[i].Hora}</td>
+            </tr>
+            `
+            }
+            
+            
+          })
+        }
+      })
+    }
+
+    function obterDados(idUnidade, idRefrigerador) {
+      idUnidade = 1;
+      idRefrigerador = 1;
+      fetch(`/medidas/ultima/tempo-real/${idUnidade}/${idRefrigerador}`)
+        .then(function (response) {
+          if (response.ok) {
+            response.json().then(function (resposta) {
+              console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+              return Math.random() * 6 + 2
+            });
+          } else {
+            console.error(
+              `Nenhum dado encontrado para o id ${idUnidade} ou erro na API`,
+            );
+          }
+        })
+        .catch(function (error) {
+          console.error(
+            `Erro na obtenção dos dados do refrigerador p/ gráfico: ${error.message}`,
+          );
+        });
+    }
 
     function alternar_vizualizacao() {
       if (grafico == true) {
@@ -185,209 +285,187 @@
         div_exibir_tabela.className = "areatabela";
         grafico = false;
         tabela = true;
+        document.getElementById('botao_alternar').innerHTML = `<span>Alternar para visualização em gráfico</span>`
       } else {
         div_exibir_grafico.className = "arearefrigerador";
         div_exibir_tabela.className = "areatabela_desativo";
         grafico = true;
         tabela = false;
+        document.getElementById('botao_alternar').innerHTML = `<span>Alternar para visualização em tabela</span>`
       }
     }
+  }
 
-    let message = "";
-    let ultimo_valor = 0;
+    function atualizarRefrigeradores(unidadeEscolhida) {
+      let refrigeradores = []
+      refrigeradores = [
+        [1, 2],
+        [3],
+        [5, 6]
+      ];
+      let idUnidade = unidadeEscolhida
 
-    for(let i = 1; i <= lista_unidade.length; i++){
-     message += `<option value="${i}"> Unidade ${i}</option>`; 
-    }
-    slc_unidade.innerHTML = message;
-
-    let graficos = [];
-
-    function gerar_graficos() {
-      for (let i = 0; i < graficos.length; i++) {
-        graficos[i].destroy();
-      }
-
-      graficos = [];
-
-      message = "";
-
-      let unidade = slc_unidade.value;
-      let sensores = [];
-
-      if (unidade == "1") {
-         sensores = [unidade_1_sensor_1, unidade_1_sensor_2, unidade_1_sensor_3, unidade_1_sensor_4, unidade_1_sensor_5, unidade_1_sensor_6];
-
-        for (let i = 0; i < unidade_1.length; i++) {
-          if (i == 0) {
-            ultimo_valor = unidade_1_sensor_1[unidade_1_sensor_1.length - 1];
-          } else if (i == 1) {
-            ultimo_valor = unidade_1_sensor_2[unidade_1_sensor_2.length - 1];
-          } else if (i == 2) {
-            ultimo_valor = unidade_1_sensor_3[unidade_1_sensor_3.length - 1];
-          } else if (i == 3) {
-            ultimo_valor = unidade_1_sensor_4[unidade_1_sensor_4.length - 1];
-          } else if (i == 4) {
-            ultimo_valor = unidade_1_sensor_5[unidade_1_sensor_5.length - 1];
-          } else if (i == 5) {
-            ultimo_valor = unidade_1_sensor_6[unidade_1_sensor_6.length - 1];
-          }
-
-          message += `
-      <div class="refrigerador">
-        <div class='titulo-card'>
-          <div style='margin-left: 6px;'>
-            Refrigerador - ${i + 1}
-          </div>
-          <div style='margin-right: 6px;' class="badge --${ultimo_valor < 8 && ultimo_valor > 2 && ultimo_valor != null ? "ideal" : ultimo_valor == null ? "semReg" : "critical"}">
-            ${ultimo_valor < 8 && ultimo_valor > 2 && ultimo_valor != null ? "Ideal" : ultimo_valor == null ? "Sem Registro" : "Crítico"}
-          </div>
-        </div>
-          <canvas class="refrigerador" id="refrigerador-${i}"></canvas>
-          </div>
+      document.getElementById("div_exibir_grafico").innerHTML = "";
+      for (let i = 1; i <= refrigeradores[idUnidade - 1].length; i++) {
         
-    `
-        }
-      } else if (unidade == "3") {
 
-        sensores = [unidade_3_sensor_1, unidade_3_sensor_2, unidade_3_sensor_3, unidade_3_sensor_4];
-
-        for (let i = 0; i < unidade_3.length; i++) {
-          if (i == 0) {
-            ultimo_valor = unidade_3_sensor_1[unidade_3_sensor_1.length - 1];
-          } else if (i == 1) {
-            ultimo_valor = unidade_3_sensor_2[unidade_3_sensor_2.length - 1];
-          } else if (i == 2) {
-            ultimo_valor = unidade_3_sensor_3[unidade_3_sensor_3.length - 1];
-          } else if (i == 3) {
-            ultimo_valor = unidade_3_sensor_4[unidade_3_sensor_4.length - 1];
-          }
-
-          message += `
-      <div class="refrigerador">
+        document.getElementById("div_exibir_grafico").innerHTML +=
+          `<div class="refrigerador">
         <div class='titulo-card'>
           <div style='margin-left: 6px;'>
-            Refrigerador - ${i + 1}
+            Refrigerador - ${i}
           </div>
-          <div style='margin-right: 6px;' class="badge --${ultimo_valor < 8 && ultimo_valor > 2 && ultimo_valor != null ? "ideal" : ultimo_valor == null ? "semReg" : "critical"}">
-            ${ultimo_valor < 8 && ultimo_valor > 2 && ultimo_valor != null ? "Ideal" : ultimo_valor == null ? "Sem Registro" : "Crítico"}
-          </div>
+          <div style='margin-right: 6px;'></div>
         </div>
-          <canvas class="refrigerador" id="refrigerador-${i}"></canvas>
-        </div>
-    `;
-        }
-      } else if (unidade == "4") {
+          <canvas class="refrigerador" id="refrigerador-${refrigeradores[idUnidade-1][i-1]}"></canvas>
+        </div>`;
 
-        sensores = [unidade_4_sensor_1, unidade_4_sensor_2, unidade_4_sensor_3];
+       obterDadosGrafico(idUnidade, refrigeradores[idUnidade-1][i-1]);
+      }
+    }
 
-        for (let i = 0; i < unidade_4.length; i++) {
-          if (i == 0) {
-            ultimo_valor = unidade_4_sensor_1[unidade_4_sensor_1.length - 1];
-          } else if (i == 1) {
-            ultimo_valor = unidade_4_sensor_2[unidade_4_sensor_2.length - 1];
-          } else if (i == 2) {
-            ultimo_valor = unidade_4_sensor_3[unidade_4_sensor_3.length - 1];
+    function obterDadosGrafico(idUnidade, idRefrigerador) {
+      if (proximaAtualizacao != undefined) {
+        clearTimeout(proximaAtualizacao);
+      }
+
+      fetch(`/medidas/ultimas/${idUnidade}/${idRefrigerador}`, { cache: "no-store" })
+        .then(function (response) {
+          if (response.status == 200) {
+            response.json().then(function (resposta) {
+              console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+              
+
+              plotarGrafico(resposta, idUnidade, idRefrigerador);
+              gerarItem(idUnidade);
+            });
+          } else {
+            console.error("Nenhum dado encontrado ou erro na API");
           }
+        })
+        .catch(function (error) {
+          console.error(
+            `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
+          );
+        });
+    }
 
-          message += `
-      <div class="refrigerador">
-        <div class='titulo-card'>
-          <div style='margin-left: 6px;'>
-            Refrigerador - ${i + 1}
-          </div>
-          <div style='margin-right: 6px;' class="badge --${ultimo_valor < 8 && ultimo_valor > 2 && ultimo_valor != null ? "ideal" : ultimo_valor == null ? "semReg" : "critical"}">
-            ${ultimo_valor < 8 && ultimo_valor > 2 && ultimo_valor != null ? "Ideal" : ultimo_valor == null ? "Sem Registro" : "Crítico"}
-          </div>
-        </div>
-          <canvas class="refrigerador" id="refrigerador-${i}"></canvas>
-        </div>
-    `;
-        }
-      } else if (unidade == "2") {
+    function plotarGrafico(resposta, idUnidade, idRefrigerador) {
 
-        sensores = [unidade_2_sensor_1, unidade_2_sensor_2, unidade_2_sensor_3, unidade_2_sensor_4, unidade_2_sensor_5];
+      // Criando estrutura para plotar gráfico - labels
+      let labels = [];
+      let valoresTemperatura = [];
 
-        for (let i = 0; i < unidade_2.length; i++) {
-          if (i == 0) {
-            ultimo_valor = unidade_2_sensor_1[unidade_2_sensor_1.length - 1];
-          } else if (i == 1) {
-            ultimo_valor = unidade_2_sensor_2[unidade_2_sensor_2.length - 1];
-          } else if (i == 2) {
-            ultimo_valor = unidade_2_sensor_3[unidade_2_sensor_3.length - 1];
-          } else if (i == 3) {
-            ultimo_valor = unidade_2_sensor_4[unidade_2_sensor_4.length - 1];
-          } else if (i == 4) {
-            ultimo_valor = unidade_2_sensor_5[unidade_2_sensor_5.length - 1];
-          }
+      // Criando estrutura para plotar gráfico - dados
+    
+      // Inserindo valores recebidos em estrutura para plotar o gráfico
+      for (i = 0; i < resposta.length; i++) {
+        var registro = resposta[i];
+        labels.push(registro.momento_grafico);
+        valoresTemperatura.push(registro.temperatura);
+      }
 
-          message += `
-      <div class="refrigerador">
-        <div class='titulo-card'>
-          <div style='margin-left: 6px;'>
-            Refrigerador - ${i + 1}
-          </div>
-          <div style='margin-right: 6px;' class="badge --${ultimo_valor < 8 && ultimo_valor > 2 && ultimo_valor != null ? "ideal" : ultimo_valor == null ? "semReg" : "critical"}">
-            ${ultimo_valor < 8 && ultimo_valor > 2 && ultimo_valor != null ? "Ideal" : ultimo_valor == null ? "Sem Registro" : "Crítico"}
-          </div>
-        </div>
-          <canvas class="refrigerador" id="refrigerador-${i}"></canvas>
-        </div>
-    `;
-        }
-      } 
-
-      div_exibir_grafico.innerHTML = message;
-
-      for(let i = 0; i < sensores.length; i++){
-        var historico_temp = new Chart(
-        document.getElementById(`refrigerador-${i}`).getContext("2d"),
-        {
-          type: "line",
-          data: {
-            labels: horas,
-            datasets: [
-              {
-                label: "temperatura",
-                borderColor: "#558acb",
-                backgroundColor: "cyan",
-                borderWidth: 2,
-                data: sensores[i],
-              },
-              {
-                label: "Limite mínimo (2°C)",
-                borderColor: "red",
-                borderWidth: 2,
-                borderDash: [5, 5],
-                pointRadius: 0,
-                data: [
-                  2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-                ],
-              },
-              {
-                label: "Limite máximo (8°C)",
-                borderColor: "red",
-                borderWidth: 2,
-                borderDash: [5, 5],
-                pointRadius: 0,
-                data: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
-              },
+      let dados = {
+        labels: labels,
+        datasets: [
+          {
+            label: "temperatura",
+            borderColor: "#558acb",
+            backgroundColor: "cyan",
+            borderWidth: 2,
+            data: valoresTemperatura,
+          },
+          {
+            label: "Limite mínimo (2°C)",
+            borderColor: "red",
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            data: [
+              2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
             ],
           },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
+          {
+            label: "Limite máximo (8°C)",
+            borderColor: "red",
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            data: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
           },
-        },
-      );
-      graficos.push(historico_temp)
-      }
+        ],
+      };
 
-      
+      console.log("----------------------------------------------");
+      console.log(labels);
+      console.log(dados.datasets);
+      console.log("----------------------------------------------");
+
+      // Criando estrutura para plotar gráfico - config
+      const config = {
+        type: "line",
+        data: dados,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+        },
+      };
+
+      console.log(`${JSON.stringify(dados.labels.length - 1)}`)
+      console.log(`${JSON.stringify([dados.labels[dados.labels.length - 1]])}`)
+
+      // Adicionando gráfico criado em div na tela
+      let myChart = new Chart(
+        document.getElementById(`refrigerador-${idRefrigerador}`),
+        config,
+      );
+
+      setTimeout(() => atualizarGrafico(idUnidade, idRefrigerador, dados, myChart), 2000);
     }
 
-    gerar_graficos();
+    function atualizarGrafico(idUnidade, idRefrigerador, dados, myChart) {
+      fetch(`/medidas/tempo-real/${idUnidade}/${idRefrigerador}`, { cache: "no-store" })
+        .then(function (response) {
+          if (response.ok) {
+            response.json().then(function (novoRegistro) {
+              obterDados(idRefrigerador);
+              console.log(`Dados atuais do gráfico:`);
+              console.log(`${dados.labels}`);
+              console.log(`${novoRegistro[0].momento_grafico}`);
 
-    
+              if (
+                novoRegistro[0].momento_grafico ==
+                dados.labels[(dados.labels).length - 1]
+              ) {
+                
+              } else {
+                dados.labels.shift();
+                dados.labels.push(novoRegistro[0].momento_grafico);
+
+                dados.datasets[0].data.shift();
+                dados.datasets[0].data.push(novoRegistro[0].temperatura);
+
+                myChart.update();
+              }
+
+              proximaAtualizacao = setTimeout(
+                () => atualizarGrafico(idUnidade, idRefrigerador, dados, myChart),
+                2000,
+              );
+            });
+          } else {
+            console.error("Nenhum dado encontrado ou erro na API");
+            proximaAtualizacao = setTimeout(
+              () => atualizarGrafico(idUnidade, idRefrigerador, dados, myChart),
+              2000,
+            );
+          }
+        })
+        .catch(function (error) {
+          console.error(
+            `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
+          );
+        });
+    }
   </script>
 </html>

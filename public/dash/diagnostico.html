@@ -237,7 +237,7 @@
         if (resposta.ok) {
           resposta.json().then(function (resposta) {
             console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-
+            console.log(resposta)
             // resposta.reverse();
             lista_temperatura = []
             lista_horarios = []
@@ -289,6 +289,7 @@
       .catch(function (error) {
         console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
       });
+      plotarGrafico();
   }
 
   function ultimosAlertas(Sensor, Unidade) {
@@ -308,11 +309,6 @@
             // resposta.reverse();
 
             lista_alertas = resposta
-          
-              plotarGrafico();
-       
-       
-
           });
         } else {
           console.error('Nenhum dado encontrado ou erro na API');
