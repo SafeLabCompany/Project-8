@@ -284,12 +284,26 @@
     let indices_refrigeradores = [];
     let temperaturas_refrigeradores = []; 
     let horario_refrigeradores = [];
+    let qtd_refrigeradores = [];
+    let indice_refrigerador = 0;
+    qtd_refrigeradores.push(sessionStorage.refrigeradores);
+    let refrigeradores = JSON.parse(qtd_refrigeradores);
 
   function escopoFuncionario(){
     let select = document.getElementById('slc_unidades')
+    let select_refrigerador = document.getElementById('dash-select')
     for (let i = 0; i < unidades.length; i++) {
       select.innerHTML += `<option value="${unidades[i]}">Unidade ${unidades[i]}</option>`
+      
     }
+
+    for(let i = 0; i <= refrigeradores[select.value - 1].length -1; i++){
+      alert(refrigeradores[select.value -1])
+      alert(refrigeradores[select.value - 1][0])
+      alert(refrigeradores[select.value - 1][1])
+      select_refrigerador.innerHTML += `<option value="${refrigeradores[select.value - 1][i]}">Refrigerador ${refrigeradores[select.value - 1][i]}</option>`
+    }
+
     temperaturaAtual(select.value)
   }
 
@@ -299,10 +313,7 @@
         if(resultado.ok){
           resultado.json().then(function(resposta){
             console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-            let qtd_refrigeradores = [];
-            let indice_refrigerador = 0;
-            qtd_refrigeradores.push(sessionStorage.refrigeradores);
-            let refrigeradores = JSON.parse(qtd_refrigeradores);
+            
             let idRefrigeradores = refrigeradores[idUnidade - 1]
             for(let i = 0; i <= idRefrigeradores.length -1; i++){
               for(let j = 0; j <= resposta.length -1; j++){
