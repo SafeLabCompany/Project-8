@@ -2,26 +2,19 @@ var database = require("../database/config")
 
 function autenticar(email, senha) {
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function entrar(): ", email, senha)
-    var instrucaoSql = `
-        SELECT * FROM dados_funcionario AS d WHERE d.email = '${email}' AND d.senha = '${senha}';
-    `;
+    var instrucaoSql = `SELECT * FROM vw_dados_usuario WHERE email = ${email} AND senha = ${senha};`;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
 function autenticarUnidadesAcesso(fkEmpresa, id_funcionario) {
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function entrar(): ", fkEmpresa)
-    var instrucaoSql = `SELECT * FROM unidades_acesso AS d WHERE d.fk_empresa = ${fkEmpresa} AND d.fk_funcionario = ${id_funcionario};`
+    var instrucaoSql = `SELECT * FROM vw_funcionario_empresa WHERE fk_empresa = ${fkEmpresa} AND fk_funcionario = ${id_funcionario};`
     return database.executar(instrucaoSql);
 }
 
 function autenticarRefrigeradoresUnidades(fkEmpresa) {
-    var instrucaoSql = `SELECT r.id, r.fk_unidade FROM empresa AS e
-                        JOIN unidade AS u
-                        ON u.fk_empresa = e.id
-                        JOIN refrigerador AS r
-                        ON r.fk_unidade = u.id
-                        WHERE e.id = ${fkEmpresa} ORDER BY r.fk_unidade;`
+    var instrucaoSql = `SELECT * FROM vw_ WHERE id = ${fkEmpresa} ORDER BY fk_unidade;`
     return database.executar(instrucaoSql);
 }
 
@@ -49,8 +42,7 @@ var instrucaoSql = `INSERT INTO registro_funcionario (fk_unidade, fk_funcionario
 function AtivarCodigo(codigo_ativacao) {
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function codig_ativacao(): ", codigo_ativacao);
 
-    var instrucaoSql = `
-        SELECT u.id as 'unidadeId', e.id as 'empresaId' FROM unidade u join empresa e on u.fk_empresa = e.id WHERE e.codigo_ativacao = '${codigo_ativacao}';`;
+    var instrucaoSql = `SELECT * FROM vw_empresa_unidade WHERE codigo_ativacao = '${codigo_ativacao};`;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
