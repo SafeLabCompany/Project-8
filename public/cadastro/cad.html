@@ -354,8 +354,6 @@
         ipt_CadastroConfirmarSenha.classList.add('senhaAceita')
       }
     }
-
-
     function Ocultar() {
       document.getElementById(codEmpresa_ocultavel.classList.add('Oculto'))
       document.getElementById(email_ocultavel.classList.add('Oculto'))
@@ -396,7 +394,7 @@
     function Cadastrar() {
       let ax_Nome = ipt_CadastroNome.value;
       let ax_Email = ipt_CadastroEmail.value;
-      let ax_Cpf = ipt_CadastroCpf.value;
+      let ax_Cpf = ipt_CadastroCpf.value.replace(/\D/g, "");
       let ax_Senha = ipt_CadastroSenha.value;
       let ax_ConfirmaSenha = ipt_CadastroConfirmarSenha.value;
       let ax_CodEmpresa = ipt_CadastroCodEmpresa.value;

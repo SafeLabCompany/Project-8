@@ -164,12 +164,11 @@
                     if (resposta.ok) {
                         console.log(resposta);
 
-          resposta.json().then(json => {
+        resposta.json().then(json => {
             console.log(json);
             console.log(JSON.stringify(json));
             sessionStorage.user_name = json.nome;
             sessionStorage.user_email = json.email;
-            sessionStorage.user_id = json.id;
             sessionStorage.id_funcionario = json.id_funcionario;
             sessionStorage.empresa_id = json.unidades[0].fk_empresa;
             

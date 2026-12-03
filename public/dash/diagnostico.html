@@ -270,12 +270,8 @@ console.log(lista_refrigeradores)
       .then(function (resposta) {
         if (resposta.ok) {
           resposta.json().then(function (resposta) {
-            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-            console.log(resposta)
-            // resposta.reverse();
-
-            TempMax = resposta[0].Max
-            TempMin = resposta[0].Min
+            TempMax = resposta[0].MAX
+            TempMin = resposta[0].MIN
             fora = resposta[0].fora
             dentro = resposta[0].dentro
 
@@ -308,7 +304,7 @@ console.log(lista_refrigeradores)
             // resposta.reverse();
             console.log(resposta)
             lista_alertas = resposta
-             plotarGrafico();
+            plotarGrafico();
           });
         } else {
           console.error('Nenhum dado encontrado ou erro na API');
@@ -387,12 +383,14 @@ const faixa_temp = new Chart(
           {
             label: '',
             backgroundColor: "#00bf63",
-            data:0
+            data:0,
+            spanGaps: true
           },
           {
             label: '',
             backgroundColor: "#e61e28",
-            data:0
+            data:0,
+            spanGaps: true
           },
         ],
       },
@@ -454,6 +452,7 @@ const faixa_temp = new Chart(
             backgroundColor: "#558acb",
             borderWidth: 2,
             data: listaTemperatura,
+            spanGaps: true
           },
           {
             label: "Limite mínimo (2°C)",
@@ -462,6 +461,7 @@ const faixa_temp = new Chart(
             borderDash: [5, 5],
             pointRadius: 0,
             data: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+            spanGaps: true
           },
           {
             label: "Limite máximo (8°C)",
@@ -470,6 +470,7 @@ const faixa_temp = new Chart(
             borderDash: [5, 5],
             pointRadius: 0,
             data: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+            spanGaps: true
           },
         ],
       },

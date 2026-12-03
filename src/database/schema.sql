@@ -1,15 +1,6 @@
 CREATE DATABASE safelab;
 USE safelab;
 
-SELECT * FROM funcionario;
-SELECT * FROM vw_dados_usuario WHERE email = 'carlos.lima@biovida.com' AND senha = 'senha123';
-SELECT * FROM vw_refrigerador_unidade;
-SELECT * FROM registro_funcionario;
-
-UPDATE FROM registro_funcionario SET nivel
-
-SELECT * FROM vw_refrigerador_unidade WHERE id = 1 ORDER BY id;
-
 -- Tabela da Empresa
 CREATE TABLE empresa (
 id INT PRIMARY KEY AUTO_INCREMENT,
@@ -267,9 +258,6 @@ CREATE VIEW vw_captura_horario AS
 		    JOIN medida_temperatura AS m
 			    ON m.fk_sensor = s.id;
 
-
-
--- COLUNA REFRIGERADOR ESTAVA COMO REFRIGERADORES... TA CERTO ISSO?
 CREATE OR REPLACE VIEW vw_refrigerador_unidade AS
 SELECT
     u.id,
@@ -306,13 +294,6 @@ CREATE OR REPLACE VIEW vw_refrigerador AS
 		ON r.fk_unidade = u.id
 		ORDER BY r.fk_unidade;
 
-SELECT * from vw_refrigerador_unidade;
-
-SELECT * FROM vw_refrigerador_unidade 
-    WHERE fk_unidade = ${fkUnidade};
-
-
-
 CREATE VIEW vw_temperatura_alerta AS
 	SELECT MAX(m.temperatura) AS MAX, 
 		MIN(m.temperatura) AS MIN, 
@@ -329,11 +310,6 @@ CREATE VIEW vw_temperatura_alerta AS
                     AND MONTH(m.dt_hora) = MONTH(NOW())
                     AND YEAR(m.dt_hora) = YEAR(NOW()))
 					    GROUP BY r.fk_unidade, m.fk_sensor;
-
-SELECT * FROM vw_temperatura_alerta
-	WHERE fk_sensor = ${fkSensor}
-        AND fk_unidade = ${fkUnidade};
-
 
 
 CREATE VIEW vw_alertas AS
@@ -356,9 +332,6 @@ CREATE VIEW vw_alertas AS
                     AND MONTH(m.dt_hora) = MONTH(now()) 
                     AND  YEAR(m.dt_hora) = YEAR(now()));
 
-SELECT * FROM vw_alertas
-	WHERE fk_sensor = ${fkSensor} AND fk_unidade = ${fkUnidade};
-
 
 
 CREATE VIEW vw_refrigerador_alerta AS
@@ -378,8 +351,6 @@ CREATE VIEW vw_refrigerador_alerta AS
 			JOIN refrigerador r
 				ON s.fk_refrigerador = r.id
 					ORDER BY m.dt_hora DESC;
-
-SELECT * FROM vw_refrigerador_alerta WHERE fk_unidade = ${fkUnidade};
 
 -- usuarioeModel ====================================================================================================================================================================
 
@@ -402,6 +373,3 @@ CREATE VIEW vw_empresa_unidade AS
             FROM unidade u 
             JOIN empresa e 
                 ON u.fk_empresa = e.id;
-
- 
-SELECT * FROM vw_empresa_unidade WHERE codigo_ativacao = '${codigo_ativacao}';

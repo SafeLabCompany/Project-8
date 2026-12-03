@@ -88,18 +88,16 @@
               <div class="campo-object">
                 Nome completo:
                 <div class="area-editar">
-                  <input type="text" id="ipt_nome_config" class="ipt-suporte" maxlength="50" />
+                  <input type="text" id="ipt_nome_config" class="ipt-suporte" maxlength="50" disabled/>
                   <div id="img-lapis">
-                    <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
                   </div>
                 </div>
               </div>
               <div class="campo-object">
                 E-mail:
                 <div class="area-editar">
-                  <input type="text" id="ipt_email_config" class="ipt-suporte" maxlength="58" />
+                  <input type="text" id="ipt_email_config" class="ipt-suporte" maxlength="58" disabled/>
                   <div id="img-lapis">
-                    <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
                   </div>
                 </div>
               </div>
@@ -151,6 +149,9 @@
 <script src="../sessao.js"></script>
   <script>
     let ValidarCadastro = 0;
+
+    document.getElementById('ipt_nome_config').value = sessionStorage.user_name
+    document.getElementById('ipt_email_config').value = sessionStorage.user_email
 
     if(sessionStorage.nivel_id.includes(3)){
       nav_config.innerHTML += `
@@ -247,7 +248,7 @@
 
   function salvar(req, res){
 
-    let idFuncionario = sessionStorage.user_id;
+    let idFuncionario = sessionStorage.id_funcionario;
     let senhaAntiga = ipt_senhaAntiga_config.value;
     let nomeCompleto = ipt_nome_config.value;
     let email = ipt_email_config.value;
@@ -270,13 +271,12 @@
         }).then(function (resposta) {
           if (resposta.ok) {
             console.log(resposta);
-
             resposta.json().then(json => {
-              console.log(json);
-              console.log(JSON.stringify(json));
+              
             })
           }
           else {
+            alert('Erro ao modificar sua senha!')
             console.log("Houve um erro ao tentar modificar sua senha");
             resposta.text().then(texto => {
               console.error(texto);
@@ -295,7 +295,7 @@
   ValidarCadastro = 0;
   }
   
-    </script>
+  </script>
     
 
 
