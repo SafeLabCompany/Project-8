@@ -122,6 +122,10 @@
   color: red;
 }
 
+.text-alertas-resolvido{
+  font-weight: bolder;
+}
+
 .kpi_popup{
   background-color: #2b3b92;
   border-color: #061157;

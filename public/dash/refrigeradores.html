@@ -90,8 +90,8 @@
         <div id="area-kpi">
           <div class="card kpi1">
             <div style="font-weight: bold;">Último registro crítico:</div>
-            <div style="font-size: 1.8rem; font-weight: bold;">Há 5 minutos!</div>
-            <div style="font-size: 0.9rem;">No refrigerador 5<br><b>Status: Pendente!</b></div>
+            <div id="ultimoAlerta" style="font-size: 1.8rem; font-weight: bold;">Há 5 minutos!</div>
+            <div id="refAfetado" style="font-size: 0.9rem;">No refrigerador 5<br><b>Status: Pendente!</b></div>
 
             <a onclick="kpi1_popup.showModal(); bloquear_body()"
               style="display: inline-block; align-self: flex-start; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">
@@ -290,9 +290,29 @@
     fetch(`/medidas/listaUltimosAlertas/${idUnidade}`, { cache: "no-store"}).then(function(response){
       if(response.status == 200){
         response.json().then(function(resposta){
-
+          document.getElementById('lista-alertas').innerHTML = "";
           for(let i = 0; i <= resposta.length -1; i++){
-            document.getElementById("lista-alertas").innerHTML +=
+            if(resposta[i].status == "Resolvido"){
+              document.getElementById("lista-alertas").innerHTML +=
+            `<div class="container-alerta">
+                <div>
+                  <img class="img-perigo" src="../assets/dash/alerta_vermelho-removebg-preview.png" alt="">
+                </div>
+
+                <div>
+                  <div>
+                    Temperatura de Risco!
+                  </div>
+                  <div>
+                    ${resposta[i].nome}
+                  </div>
+                  <div class="text-alertas-resolvido">
+                    ${resposta[i].status}
+                  </div>
+                </div>
+              </div>`
+            } else{
+              document.getElementById("lista-alertas").innerHTML +=
             `<div class="container-alerta">
                 <div>
                   <img class="img-perigo" src="../assets/dash/alerta_vermelho-removebg-preview.png" alt="">
@@ -310,6 +330,8 @@
                   </div>
                 </div>
               </div>`
+            }
+            
           }
 
         })
