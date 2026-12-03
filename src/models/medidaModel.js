@@ -90,6 +90,17 @@ function buscarAlertasUnidades(fkUnidade){
 
 }
 
+function buscarUltimosAlertas(fkUnidade, limite_linhas){
+        var instrucaoSql = `SELECT *
+                            FROM vw_ultimos_alertas
+                            WHERE fk_unidade = ${fkUnidade}
+                            ORDER BY status = 'Pendente' DESC, minutos_atras ASC
+                            LIMIT ${limite_linhas};
+                        `
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);                        
+}
+
 module.exports = {
     buscarMedidasEmTempoReal,
     buscarRefrigerador,
@@ -97,5 +108,6 @@ module.exports = {
     buscarAlertas,
     buscarAlertasUnidades,
     buscarTemperatura,
-    buscarUltimasMedidas
+    buscarUltimasMedidas,
+    buscarUltimosAlertas
 }

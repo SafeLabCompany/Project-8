@@ -142,6 +142,25 @@ function buscarUltimasMedidas(req, res) {
     });
 }
 
+function buscarUltimosAlertas(req, res){
+    const limite_linhas = 5;
+    const fk_unidade = req.params.id_unidade;
+
+    console.log(`Recuperando ultimos ${limite_linhas} alertas`);
+
+    medidaModel.buscarUltimosAlertas(fk_unidade, limite_linhas).then(function (resultado) {
+        if (resultado.length > 0) {
+            res.status(200).json(resultado);
+        } else {
+            res.status(204).send("Nenhum resultado encontrado!")
+        }
+    }).catch(function (erro) {
+        console.log(erro);
+        console.log("Houve um erro ao buscar as ultimas medidas.", erro.sqlMessage);
+        res.status(500).json(erro.sqlMessage);
+    });
+}
+
 
 module.exports = {
   buscarPermanencia,
@@ -151,5 +170,6 @@ module.exports = {
   buscarUltimaMedida,
   buscarDadosTabela,
   buscarTemperaturaUnidade,
-  buscarUltimasMedidas
+  buscarUltimasMedidas,
+  buscarUltimosAlertas
 }

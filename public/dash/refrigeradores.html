@@ -90,8 +90,8 @@
         <div id="area-kpi">
           <div class="card kpi1">
             <div style="font-weight: bold;">Último registro crítico:</div>
-            <div id="ultimoAlerta" style="font-size: 1.8rem; font-weight: bold;">Há 5 minutos!</div>
-            <div id="refAfetado" style="font-size: 0.9rem;">No refrigerador 5<br><b>Status: Pendente!</b></div>
+            <div style="font-size: 1.8rem; font-weight: bold;">Há 5 minutos!</div>
+            <div style="font-size: 0.9rem;">No refrigerador 5<br><b>Status: Pendente!</b></div>
 
             <a onclick="kpi1_popup.showModal(); bloquear_body()"
               style="display: inline-block; align-self: flex-start; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">
@@ -146,9 +146,11 @@
           </div>
 
           <div id="container-direito">
-            <select id="slc_unidades"
+            <select
+              id="slc_unidades"
               style="width: 100%; padding: 10px; background-color: #558acb; color: white; border: none; border-radius: 10px; font-size: 1.5rem; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center;"
-              onchange="escopoFuncionario()">
+              onchange="escopoFuncionario()"
+              >
             </select>
 
             <div class="dash-alertas">
@@ -156,91 +158,13 @@
                 style="text-align: center; font-size: 1.5rem; font-weight: bold; padding: 15px; background-color: #a9a9a9; border-bottom: 1px solid #ccc;">
                 Ultimos alertas
               </div>
-              <div class="container-alerta">
-                <div>
-                  <img class="img-perigo" src="../assets/dash/alerta_vermelho-removebg-preview.png" alt="">
-                </div>
+              <div id="lista-alertas">
 
-                <div>
-                  <div>
-                    Temperatura de Risco!
-                  </div>
-                  <div>
-                    Refrigerador 5
-                  </div>
-                  <div class="text-alertas">
-                    PENDENTE
-                  </div>
-                </div>
               </div>
-              <div class="container-alerta">
-                <div>
-                  <img class="img-perigo" src="../assets/dash/alerta-amarelo.svg" alt="">
-                </div>
 
-                <div>
-                  <div>
-                    Temperatura acima da faixa!
-                  </div>
-                  <div>
-                    Refrigerador 5
-                  </div>
-                  <div class="text-alertas">
-                    PENDENTE
-                  </div>
-                </div>
-              </div>
-              <div class="container-alerta">
-                <div>
-                  <img class="img-perigo" src="../assets/dash/alerta-amarelo.svg" alt="">
-                </div>
-
-                <div>
-                  <div>
-                    Temperatura acima da faixa
-                  </div>
-                  <div>
-                    Refrigerador 4
-                  </div>
-                  <div style="font-weight: bolder;">
-                    RESOLVIDO
-                  </div>
-                </div>
-              </div>
-              <div class="container-alerta">
-                <div>
-                  <img class="img-perigo" src="../assets/dash/alerta-amarelo.svg" alt="">
-                </div>
-
-                <div>
-                  <div>
-                    Temperatura acima da faixa
-                  </div>
-                  <div>
-                    Refrigerador 4
-                  </div>
-                  <div style="font-weight: bolder;">
-                    RESOLVIDO
-                  </div>
-                </div>
-              </div>
-              <div class="container-alerta">
-                <div>
-                  <img class="img-perigo" src="../assets/dash/alerta-amarelo.svg" alt="">
-                </div>
-
-                <div>
-                  <div>
-                    Temperatura acima da faixa
-                  </div>
-                  <div>
-                    Refrigerador 3
-                  </div>
-                  <div style="font-weight: bolder;">
-                    RESOLVIDO
-                  </div>
-                </div>
-              </div>
+              
+              
+        
               <div style="text-align: center; padding: 15px;">
                 <a href="alertas.html" style="color: #558acb; text-decoration: none;">Ver todos os registros →</a>
               </div>
@@ -278,21 +202,21 @@
 </body>
 <script>
 
-  let qtd_unidades = [];
-  qtd_unidades.push(sessionStorage.unidades);
-  let unidades = JSON.parse(qtd_unidades);
-  let indices_refrigeradores = [];
-  let temperaturas_refrigeradores = [];
-  let horario_refrigeradores = [];
-  let qtd_refrigeradores = [];
-  let indice_refrigerador = 0;
-  qtd_refrigeradores.push(sessionStorage.refrigeradores);
-  let refrigeradores = JSON.parse(qtd_refrigeradores);
-  var media_refrigeradores = null;
-  let historico_temp = null;
+    let qtd_unidades = [];
+    qtd_unidades.push(sessionStorage.unidades);
+    let unidades = JSON.parse(qtd_unidades);
+    let indices_refrigeradores = [];
+    let temperaturas_refrigeradores = []; 
+    let horario_refrigeradores = [];
+    let qtd_refrigeradores = [];
+    let indice_refrigerador = 0;
+    qtd_refrigeradores.push(sessionStorage.refrigeradores);
+    let refrigeradores = JSON.parse(qtd_refrigeradores);
+    var media_refrigeradores = null;
+    let historico_temp = null;
 
-  function escopoFuncionario() {
-
+  function escopoFuncionario(){
+    
 
     let select = document.getElementById('slc_unidades')
     let select_refrigerador = document.getElementById('dash_select')
@@ -300,37 +224,37 @@
 
     select_refrigerador.innerHTML = "";
 
-    if (select.options.length == 0) {
-      for (let i = 0; i < unidades.length; i++) {
-        select.innerHTML += `<option value="${unidades[i]}">Unidade ${unidades[i]}</option>`
-
-      }
+    if(select.options.length == 0){
+    for (let i = 0; i < unidades.length; i++) {
+      select.innerHTML += `<option value="${unidades[i]}">Unidade ${unidades[i]}</option>`
+      
+    }
     }
 
-    for (let i = 0; i <= refrigeradores[select.value - 1].length - 1; i++) {
+    for(let i = 0; i <= refrigeradores[select.value - 1].length -1; i++){
       select_refrigerador.innerHTML += `<option value="${refrigeradores[select.value - 1][i]}">Refrigerador ${refrigeradores[select.value - 1][i]}</option>`
     }
 
-    plotKPI(select.value)
     temperaturaAtual(select.value)
     obterDadosGrafico(select.value, select_refrigerador.value)
+    obterUltimosAlertas(select.value)
   }
 
   function temperaturaAtual(idUnidade) {
     fetch(`/medidas/temperaturaUnidade/${idUnidade}`, { cache: "no-store" })
       .then((resultado) => {
-        if (resultado.ok) {
-          resultado.json().then(function (resposta) {
+        if(resultado.ok){
+          resultado.json().then(function(resposta){
             console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
 
             temperaturas_refrigeradores = [];
             horario_refrigeradores = [];
             indices_refrigeradores = [];
-
+                      
             let idRefrigeradores = refrigeradores[idUnidade - 1]
-            for (let i = 0; i <= idRefrigeradores.length - 1; i++) {
-              for (let j = 0; j <= resposta.length - 1; j++) {
-                if (resposta[j].id == idRefrigeradores[i]) {
+            for(let i = 0; i <= idRefrigeradores.length -1; i++){
+              for(let j = 0; j <= resposta.length -1; j++){
+                if(resposta[j].id == idRefrigeradores[i]){
                   let indice_refrigerador = j;
                   temperaturas_refrigeradores.push(resposta[indice_refrigerador])
                   horario_refrigeradores.push(resposta[indice_refrigerador].Horario)
@@ -340,228 +264,266 @@
               indices_refrigeradores.push(indice_refrigerador);
             }
 
-
+            
 
             plotarGraficoBarras(temperaturas_refrigeradores, idUnidade)
           })
         }
       })
+    
+  }
 
+   function obterUltimosAlertas(idUnidade){
+    fetch(`/medidas/listaUltimosAlertas/${idUnidade}`, { cache: "no-store"}).then(function(response){
+      if(response.status == 200){
+        response.json().then(function(resposta){
+
+          for(let i = 0; i <= resposta.length -1; i++){
+            document.getElementById("lista-alertas").innerHTML +=
+            `<div class="container-alerta">
+                <div>
+                  <img class="img-perigo" src="../assets/dash/alerta_vermelho-removebg-preview.png" alt="">
+                </div>
+
+                <div>
+                  <div>
+                    Temperatura de Risco!
+                  </div>
+                  <div>
+                    ${resposta[i].nome}
+                  </div>
+                  <div class="text-alertas">
+                    ${resposta[i].status}
+                  </div>
+                </div>
+              </div>`
+          }
+
+        })
+      }
+    })
   }
 
   function obterDadosGrafico(idUnidade, idRefrigerador) {
+      
 
-
-    fetch(`/medidas/ultimas/${idUnidade}/${idRefrigerador}`, { cache: "no-store" })
-      .then(function (response) {
-        if (response.status == 200) {
-          response.json().then(function (resposta) {
-            console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-
-
-            plotarGraficoLinha(resposta, idUnidade, idRefrigerador);
-          });
-        } else {
-          console.error("Nenhum dado encontrado ou erro na API");
-        }
-      })
-      .catch(function (error) {
-        console.error(
-          `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
-        );
-      });
-  }
+      fetch(`/medidas/ultimas/${idUnidade}/${idRefrigerador}`, { cache: "no-store" })
+        .then(function (response) {
+          if (response.status == 200) {
+            response.json().then(function (resposta) {
+              console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+              
+              resposta.reverse()
+              plotarGraficoLinha(resposta, idUnidade, idRefrigerador);
+            });
+          } else {
+            console.error("Nenhum dado encontrado ou erro na API");
+          }
+        })
+        .catch(function (error) {
+          console.error(
+            `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
+          );
+        });
+    }
 
   function plotarGraficoLinha(resposta, idUnidade, refrigerador) {
 
+    
 
+      // Criando estrutura para plotar gráfico - labels
+      let labels = [];
+      let valoresTemperatura = [];
 
-    // Criando estrutura para plotar gráfico - labels
-    let labels = [];
-    let valoresTemperatura = [];
+    
+      // Inserindo valores recebidos em estrutura para plotar o gráfico
+      for (i = 0; i < resposta.length; i++) {
+        var registro = resposta[i];
+        labels.push(registro.momento_grafico);
+        valoresTemperatura.push(registro.temperatura);
+      }
 
+      let dados = {
+        labels: labels,
+        datasets: [
+          {
+            label: "temperatura",
+            borderColor: "#558acb",
+            backgroundColor: "cyan",
+            borderWidth: 2,
+            data: valoresTemperatura,
+          },
+          {
+            label: "Limite mínimo (2°C)",
+            borderColor: "red",
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            data: [
+              2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+            ],
+          },
+          {
+            label: "Limite máximo (8°C)",
+            borderColor: "red",
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            data: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+          },
+        ],
+      };
 
-    // Inserindo valores recebidos em estrutura para plotar o gráfico
-    for (i = 0; i < resposta.length; i++) {
-      var registro = resposta[i];
-      labels.push(registro.momento_grafico);
-      valoresTemperatura.push(registro.temperatura);
+      console.log("----------------------------------------------");
+      console.log(labels);
+      console.log(dados.datasets);
+      console.log("----------------------------------------------");
+
+      // Criando estrutura para plotar gráfico - config
+      const config = {
+        type: "line",
+        data: dados,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+        },
+      };
+
+      console.log(`${JSON.stringify(dados.labels.length - 1)}`)
+      console.log(`${JSON.stringify([dados.labels[dados.labels.length - 1]])}`)
+
+      // Adicionando gráfico criado em div na tela
+
+      if(historico_temp){
+        historico_temp.destroy();
+      }
+
+      historico_temp = new Chart(
+        document.getElementById(`historico-temp`),
+        config,
+      );
+
+      setTimeout(() => atualizarGraficoLinha(idUnidade, refrigerador, dados, historico_temp), 2000);
+
     }
 
-    let dados = {
-      labels: labels,
-      datasets: [
-        {
-          label: "temperatura",
-          borderColor: "#558acb",
-          backgroundColor: "cyan",
-          borderWidth: 2,
-          data: valoresTemperatura,
-        },
-        {
-          label: "Limite mínimo (2°C)",
-          borderColor: "red",
-          borderWidth: 2,
-          borderDash: [5, 5],
-          pointRadius: 0,
-          data: [
-            2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-          ],
-        },
-        {
-          label: "Limite máximo (8°C)",
-          borderColor: "red",
-          borderWidth: 2,
-          borderDash: [5, 5],
-          pointRadius: 0,
-          data: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
-        },
-      ],
-    };
+    function atualizarGraficoLinha(idUnidade, idRefrigerador, dados, historico_temp) {
+      fetch(`/medidas/ultima/${idUnidade}/${idRefrigerador}`, { cache: "no-store" })
+        .then(function (response) {
+          if (response.ok) {
+            response.json().then(function (novoRegistro) {
+              console.log(`Dados atuais do gráfico:`);
+              console.log(`${novoRegistro[0].momento_grafico}`);
 
-    console.log("----------------------------------------------");
-    console.log(labels);
-    console.log(dados.datasets);
-    console.log("----------------------------------------------");
+              if (
+                novoRegistro[0].momento_grafico ==
+                dados.labels[(dados.labels).length - 1]
+              ) {
+                
+              } else {
+                dados.labels.shift();
+                dados.labels.push(novoRegistro[0].momento_grafico);
 
-    // Criando estrutura para plotar gráfico - config
-    const config = {
-      type: "line",
-      data: dados,
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-      },
-    };
+                dados.datasets[0].data.shift();
+                dados.datasets[0].data.push(novoRegistro[0].temperatura);
 
-    console.log(`${JSON.stringify(dados.labels.length - 1)}`)
-    console.log(`${JSON.stringify([dados.labels[dados.labels.length - 1]])}`)
+                historico_temp.update();
+              }
 
-    // Adicionando gráfico criado em div na tela
-
-    if (historico_temp) {
-      historico_temp.destroy();
-    }
-
-    historico_temp = new Chart(
-      document.getElementById(`historico-temp`),
-      config,
-    );
-
-    setTimeout(() => atualizarGraficoLinha(idUnidade, refrigerador, dados, historico_temp), 2000);
-
-  }
-
-  function atualizarGraficoLinha(idUnidade, idRefrigerador, dados, historico_temp) {
-    fetch(`/medidas/ultima/${idUnidade}/${idRefrigerador}`, { cache: "no-store" })
-      .then(function (response) {
-        if (response.ok) {
-          response.json().then(function (novoRegistro) {
-            console.log(`Dados atuais do gráfico:`);
-            console.log(`${novoRegistro[0].momento_grafico}`);
-
-            if (
-              novoRegistro[0].momento_grafico ==
-              dados.labels[(dados.labels).length - 1]
-            ) {
-
-            } else {
-              dados.labels.shift();
-              dados.labels.push(novoRegistro[0].momento_grafico);
-
-              dados.datasets[0].data.shift();
-              dados.datasets[0].data.push(novoRegistro[0].temperatura);
-
-              historico_temp.update();
-            }
-
+              proximaAtualizacao = setTimeout(
+                () => atualizarGraficoLinha(idUnidade, idRefrigerador, dados, historico_temp),
+                2000,
+              );
+            });
+          } else {
+            console.error("Nenhum dado encontrado ou erro na API");
             proximaAtualizacao = setTimeout(
               () => atualizarGraficoLinha(idUnidade, idRefrigerador, dados, historico_temp),
               2000,
             );
-          });
-        } else {
-          console.error("Nenhum dado encontrado ou erro na API");
-          proximaAtualizacao = setTimeout(
-            () => atualizarGraficoLinha(idUnidade, idRefrigerador, dados, historico_temp),
-            2000,
+          }
+        })
+        .catch(function (error) {
+          console.error(
+            `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
           );
-        }
-      })
-      .catch(function (error) {
-        console.error(
-          `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
-        );
-      });
-  }
-
-  function plotarGraficoBarras(resposta, idUnidade) {
-    // Criando estrutura para plotar gráfico - labels
-    let labels = [];
-    let valoresTemperatura = [];
-
-    // Inserindo valores recebidos em estrutura para plotar o gráfico
-    for (i = 0; i < resposta.length; i++) {
-      var registro = resposta[i].id
-      labels.push(`Refrigerador ${resposta[i].id}`);
-      valoresTemperatura.push(resposta[i].temperatura);
+        });
     }
 
 
+    function plotarGraficoBarras(resposta, idUnidade) {
 
-    if (media_refrigeradores) {
-      media_refrigeradores.destroy();
-    }
+      
+      
 
-    media_refrigeradores = new Chart(
-      document.getElementById("media_refrigeradores").getContext("2d"),
-      {
-        type: "bar",
-        data: {
-          labels: labels,
+      // Criando estrutura para plotar gráfico - labels
+      let labels = [];
+      let valoresTemperatura = [];
+    
+      // Inserindo valores recebidos em estrutura para plotar o gráfico
+      for (i = 0; i < resposta.length; i++) {
+        var registro = resposta[i].id
+        labels.push(`Refrigerador ${resposta[i].id}`);
+        valoresTemperatura.push(resposta[i].temperatura);
+      }
 
-          datasets: [
-            {
-              label: "temperatura",
-              borderColor: ["#558acb", "#558acb", "#558acb", "#558acb", "red", "#558acb"],
-              backgroundColor: ["#558acb", "#558acb", "#558acb", "#558acb", "red", "#558acb"],
-              borderWidth: 2,
-              data: valoresTemperatura,
-            },
-          ],
+      
+
+      if(media_refrigeradores){
+        media_refrigeradores.destroy();
+      }
+
+       media_refrigeradores = new Chart(
+    document.getElementById("media_refrigeradores").getContext("2d"),
+    {
+      type: "bar",
+      data: {
+        labels: labels,
+          
+        datasets: [
+          {
+            label: "temperatura",
+            borderColor: ["#558acb", "#558acb", "#558acb", "#558acb", "red", "#558acb"],
+            backgroundColor: ["#558acb", "#558acb", "#558acb", "#558acb", "red", "#558acb"],
+            borderWidth: 2,
+            data: valoresTemperatura,
+          },
+        ],
+      },
+      options: {
+        plugins: {
+          legend: {
+            position: "bottom",
+            align: "center",
+          },
         },
-        options: {
-          plugins: {
-            legend: {
-              position: "bottom",
-              align: "center",
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: "Refrigeradores",
             },
           },
-          scales: {
-            x: {
-              title: {
-                display: true,
-                text: "Refrigeradores",
-              },
-            },
-            y: {
-              min: 0,
-              max: 10,
-              title: {
-                display: true,
-                text: "Temperatura(°C)",
-              },
+          y: {
+            min: 0,
+            max: 10,
+            title: {
+              display: true,
+              text: "Temperatura(°C)",
             },
           },
         },
       },
-    );
+    },
+  );
 
-    setTimeout(() => atualizarGraficoBarra(idUnidade, labels, valoresTemperatura, media_refrigeradores), 2000);
-  }
+  setTimeout(() => atualizarGraficoBarra(idUnidade, labels, valoresTemperatura, media_refrigeradores), 2000);
+    }
+    
+    function atualizarGraficoBarra(idUnidade, idRefrigeradores, dados, myChart) {
+      for(let i = 0; i <= idRefrigeradores -1; dados, myChart){
 
-  function atualizarGraficoBarra(idUnidade, idRefrigeradores, dados, myChart) {
-    for (let i = 0; i <= idRefrigeradores - 1; dados, myChart) {
+      
       fetch(`/medidas/tempo-real/${idUnidade}/${idRefrigeradores[i]}`, { cache: "no-store" })
         .then(function (response) {
           if (response.ok) {
@@ -576,7 +538,7 @@
                 //dados.labels[(dados.labels).length - 1]
                 horario_refrigeradores[i]
               ) {
-
+                
               } else {
 
                 dados.datasets[0].data = novoRegistro.temperatura;
@@ -603,50 +565,12 @@
             `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
           );
         });
+        }
     }
-  }
 
-  function plotKPI(fkUnidade) {
-    fetch(`/alertas/buscarKPI/${fkUnidade}`).then((res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`)
-      res.json().then((ultimoAlerta) => {
-        const tempo = document.getElementById('ultimoAlerta')
-        const refAfetado = document.getElementById('refAfetado')
-        const kpi = document.getElementsByClassName('kpi1')
 
-        let nTempo = ultimoAlerta[0].minutos_atras
-
-        if (nTempo > 1440) {
-          nTempo /= 1440
-          tempo.innerHTML = `
-          Há ${nTempo.toFixed(0)} dias
-          `
-        } else if(nTempo > 60){
-          nTempo /= 60
-          tempo.innerHTML = `
-          Há ${nTempo.toFixed(0)} horas!
-          `
-        } else{
-          tempo.innerHTML = `
-          Há ${ultimoAlerta[0].minutos_atras}   minutos!
-          `
-        }
-
-        if (ultimoAlerta[0].status == 'Resolvido') {
-          kpi[0].style.backgroundColor = 'green'
-        } else{
-          kpi[0].style.backgroundColor = '#dc3545'
-        }
-
-        refAfetado.innerHTML = `
-          No refrigerador ${ultimoAlerta[0].nome}<br><b>Status: ${ultimoAlerta[0].status}!</b>
-        `
-      })
-    }).catch((error) => {
-      console.log('Erro no fetch')
-      console.error(error.message)
-    })
-  }
+  
+ 
 </script>
 
 </html>

@@ -31,4 +31,8 @@ router.get("/temperaturaUnidade/:id_unidade", function(req, res){
 medidaController.buscarTemperaturaUnidade(req, res)
 })
 
+router.get("/listaUltimosAlertas/:id_unidade", function(req, res){
+    medidaController.buscarUltimosAlertas(req,res);
+})
+
 module.exports = router;
