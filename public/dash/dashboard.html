@@ -17,7 +17,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
 
-  <body onload="atualizarRefrigeradores(slc_unidade.value)">
+  <body onload="adicionarUnidades()">
     <div id="page-container">
       <div id="main-dash">
         <div id="user-area">
@@ -274,6 +274,20 @@
         tabela = false;
         document.getElementById('botao_alternar').innerHTML = `<span>Alternar para visualização em tabela</span>`
       }
+    }
+
+    function adicionarUnidades() {
+      let qtd_unidades = [];
+      qtd_unidades.push(sessionStorage.unidades);
+      unidades = JSON.parse(qtd_unidades)
+      let select = document.getElementById('slc_unidade')
+      for (let i = 0; i < unidades.length; i++) {
+        select.innerHTML += 
+        `
+          <option value="${unidades[i]}">Unidade ${unidades[i]}</option>
+        `
+      }
+      atualizarRefrigeradores(slc_unidade.value)
     }
   
 

@@ -18,7 +18,6 @@ function buscarUltimasMedidas(idUnidade, idRefrigerador, limite_linhas) {
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
-}
 
 function buscarMedidasEmTempoReal(fkSensor, fkUnidade) {
 
