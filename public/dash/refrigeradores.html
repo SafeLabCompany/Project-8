@@ -305,12 +305,13 @@
     if (select.options.length == 0) {
       for (let i = 0; i < unidades.length; i++) {
         select.innerHTML += `<option value="${unidades[i]}">Unidade ${unidades[i]}</option>`
-
       }
     }
 
-    for (let i = 0; i <= refrigeradores[select.value - 1].length - 1; i++) {
-      select_refrigerador.innerHTML += `<option value="${refrigeradores[select.value - 1][i]}">Refrigerador ${refrigeradores[select.value - 1][i]}</option>`
+    let numId = unidades.indexOf(parseInt(select.value))
+
+    for (let i = 0; i <= refrigeradores[numId].length - 1; i++) {
+      select_refrigerador.innerHTML += `<option value="${refrigeradores[numId][i]}">Refrigerador ${refrigeradores[numId][i]}</option>`
     }
 
     plotKPICritico(select.value)
@@ -318,6 +319,11 @@
     plotKPITempo(select.value)
     temperaturaAtual(select.value)
     obterDadosGrafico(select.value, select_refrigerador.value)
+    kpiInterval = setTimeout(() => {
+      plotKPICritico(select.value)
+      plotKPIUnidade(select.value)
+      plotKPITempo(select.value)
+    }, 5000);
   }
 
   function temperaturaAtual(idUnidade) {
@@ -330,8 +336,9 @@
             temperaturas_refrigeradores = [];
             horario_refrigeradores = [];
             indices_refrigeradores = [];
+            let numId = unidades.indexOf(parseInt(idUnidade))
 
-            let idRefrigeradores = refrigeradores[idUnidade - 1]
+            let idRefrigeradores = refrigeradores[numId]
             for (let i = 0; i <= idRefrigeradores.length - 1; i++) {
               for (let j = 0; j <= resposta.length - 1; j++) {
                 if (resposta[j].id == idRefrigeradores[i]) {
@@ -361,7 +368,7 @@
         if (response.status == 200) {
           response.json().then(function (resposta) {
             console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-
+            resposta.reverse()
 
             plotarGraficoLinha(resposta, idUnidade, idRefrigerador);
           });
@@ -711,7 +718,7 @@
           if(dados[0].minutos > 60){
             const horas = dados[0].minutos/60
             const minutos = dados[0].minutos%60
-            tempo = `${horas}H ${minutos}min`
+            tempo = `${horas.toFixed(0)}H ${minutos}min`
           }
 
           kpi[1].style.backgroundColor = '#dc3545'
@@ -727,6 +734,7 @@
       console.error(error.message)
     })
   }
+
 </script>
 
 </html>
