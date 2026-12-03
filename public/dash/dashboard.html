@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="style/style.css" />
     <link rel="stylesheet" href="style/refri.css" />
     <link rel="stylesheet" href="style/alertas.css" />
+    <link rel="stylesheet" href="style/dashboard.css">
     <title>Safelab | Dashboard</title>
     <link
       rel="icon"
@@ -93,17 +94,6 @@
               </a>
             </div>
 
-            <div class="btn-href">
-              <a href="suporte.html" class="btn-row">
-                <img
-                  class="btn-img"
-                  src="../assets/dash/user-area/info.svg"
-                  alt="Badge-info"
-                />
-                <h2>Suporte</h2>
-              </a>
-            </div>
-
             <div id="user-logout" class="btn-href">
               <a href="../index.html" style="display: flex">
                 <h2>Logout</h2>
@@ -120,32 +110,13 @@
         <div id="area-dashboard">
           <div id="header-dashboard">
             <div id="button-vizualizacao">
-              <button id="botao_alternar" onclick="alternar_vizualizacao()">
+              <button id="botao_alternar" class="btn-style" onclick="alternar_vizualizacao()">
                 <span>Visualização em Tabela</span>
               </button>
             </div>
             <div>
-              <select name="" id="slc_unidade" onchange="atualizarRefrigeradores(slc_unidade.value)">
-                <option value="1">Unidade 1</option>
-                <option value="2">Unidade 2</option>
-                <option value="3">Unidade 3</option>
-                <option value="4">Unidade 4</option>
-                <option value="5">Unidade 5</option>
+              <select class="btn-style" id="slc_unidade" onchange="atualizarRefrigeradores(slc_unidade.value)">
               </select>
-            </div>
-            <div>
-              <img
-                id="img_alert"
-                width="25px"
-                src="../assets/dash/notification.png"
-                alt="user_icon.png"
-              />
-              <img
-                id="img_alert"
-                width="25px"
-                src="../assets/dash/userIcon.png"
-                alt="user_icon.png"
-              />
             </div>
           </div>
           <div class="areatabela_desativo" id="div_exibir_tabela">
@@ -240,11 +211,21 @@
             document.getElementById('dados_tabela').innerHTML = "";
             
             for(let i = 0; i <= resposta.length-1; i++){
-            document.getElementById('dados_tabela').innerHTML += `
+              let badge = ''
+              let span = ''
+              if (resposta[i].temperatura > 8 || resposta[i].temperatura < 2) {
+                badge='--critical'
+                span = 'critical'
+              } else if(resposta[i].temperatura == null) {
+                badge = '--desligado'
+                span = 'critical'
+              }
+
+              document.getElementById('dados_tabela').innerHTML += `
             <tr>
                     <td scope="row">Refrigerador ${resposta[i].nome}</td>
-                    <td scope="row"><span class="low">${resposta[i].temperatura}</span></td>
-                    <td scope="row"><span class="badge">${resposta[i].status}</span></td>
+                    <td scope="row"><span class="low ${span}">${resposta[i].temperatura}</span></td>
+                    <td scope="row"><span class="badge ${badge}">${resposta[i].status}</span></td>
                     <td scope="row">${resposta[i].Hora}</td>
             </tr>
             `
@@ -331,7 +312,7 @@
           if (response.status == 200) {
             response.json().then(function (resposta) {
               console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-              
+              resposta.reverse()
 
               plotarGrafico(resposta, idUnidade, idRefrigerador);
               gerarItem(idUnidade);
@@ -425,24 +406,20 @@
         .then(function (response) {
           if (response.ok) {
             response.json().then(function (novoRegistro) {
-              obterDados(idRefrigerador);
-              console.log(`Dados atuais do gráfico:`);
-              console.log(`${dados.labels}`);
-              console.log(`${novoRegistro[0].momento_grafico}`);
+              console.log(`Dado novo: ${novoRegistro[0].Horario}`);
 
               if (
-                novoRegistro[0].momento_grafico ==
-                dados.labels[(dados.labels).length - 1]
-              ) {
+                !(novoRegistro[0].Horario 
+                == 
+                dados.labels[(dados.labels).length - 1])) {
                 
-              } else {
-                dados.labels.shift();
-                dados.labels.push(novoRegistro[0].momento_grafico);
+                  dados.labels.shift();
+                  dados.labels.push(novoRegistro[0].Horario);
 
-                dados.datasets[0].data.shift();
-                dados.datasets[0].data.push(novoRegistro[0].temperatura);
+                  dados.datasets[0].data.shift();
+                  dados.datasets[0].data.push(novoRegistro[0].temperatura);
 
-                myChart.update();
+                  myChart.update();
               }
 
               proximaAtualizacao = setTimeout(

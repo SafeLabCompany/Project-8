@@ -102,6 +102,9 @@ fk_historico_refrigerador INT NOT NULL,
 CONSTRAINT ConstFkHist_sensorHist_refrigerador FOREIGN KEY (fk_historico_refrigerador) REFERENCES historico_status_refrigerador(id)
 );
 
+-- Views -------------------------------------------------------------------------------------------------------------------------------------
+
+-- usuárioModel
 CREATE VIEW dados_funcionario AS
 SELECT DISTINCT e.id, f.id AS id_funcionario, f.nome, f.email, f.senha FROM funcionario AS f
 JOIN registro_funcionario AS r
@@ -113,6 +116,7 @@ ON u.fk_empresa = e.id;
 
 SELECT * FROM dados_funcionario AS d WHERE d.email = '${email}' AND d.senha = '${senha}';
 
+-- usuárioModel
 CREATE VIEW unidades_acesso AS
 SELECT u.fk_empresa, r.* FROM empresa AS e
 RIGHT JOIN unidade AS u
@@ -122,7 +126,7 @@ ON u.id = r.fk_unidade
 LEFT JOIN funcionario AS f
 ON r.fk_funcionario = f.id;
 
-
+-- medidaModel
 CREATE VIEW vw_ultimos_registros AS 
 SELECT mt.temperatura, mt.dt_hora
 FROM medida_temperatura AS mt
@@ -132,7 +136,6 @@ JOIN refrigerador AS r
 ON s.fk_refrigerador = r.id
 JOIN unidade AS u
 ON r.fk_unidade = u.id;
-
 
 CREATE OR REPLACE VIEW vw_ultimos_registros AS 
 SELECT mt.temperatura AS temperatura, mt.dt_hora AS momento, DATE_FORMAT(mt.dt_hora,'%H:%i:%s') as momento_grafico, u.id AS id_unidade,
@@ -244,3 +247,149 @@ WHERE m.id = (
     ORDER BY x.dt_hora DESC, x.id DESC
     LIMIT 1
 );
+
+
+
+-- medidaModel ======================================================================================================================================================================
+CREATE VIEW vw_captura_horario AS
+	SELECT m.temperatura, TIME(m.dt_hora) AS Horario, m.fk_sensor, r.fk_unidade
+		FROM refrigerador AS r
+		    JOIN sensor AS s
+			    ON s.fk_refrigerador = r.id
+		    JOIN medida_temperatura AS m
+			    ON m.fk_sensor = s.id;
+
+SELECT * FROM vw_captura_horario 
+    WHERE fk_sensor = ${fkSensor}
+        AND fk_unidade = ${fkUnidade}
+			ORDER BY Horario DESC LIMIT 7;
+
+
+
+-- COLUNA REFRIGERADOR ESTAVA COMO REFRIGERADORES... TA CERTO ISSO?
+CREATE VIEW vw_refrigerador_unidade AS
+    SELECT id, fk_unidade FROM refrigerador; 
+
+SELECT * FROM vw_refrigerador_unidade 
+    WHERE fk_unidade = ${fkUnidade};
+
+
+
+CREATE VIEW vw_temperatura_alerta AS
+	SELECT MAX(m.temperatura) AS MAX, 
+		MIN(m.temperatura) AS MIN, 
+		COUNT(CASE WHEN m.temperatura > 8 OR m.temperatura < 2 THEN 1 END) AS fora, 
+        COUNT(CASE WHEN m.temperatura <= 8 AND m.temperatura >=2 THEN 1 END) AS dentro,
+        r.fk_unidade,
+        m.fk_sensor
+        FROM refrigerador AS r
+		    JOIN sensor AS s
+			    ON s.fk_refrigerador = r.id
+		    JOIN medida_temperatura AS m
+			    ON m.fk_sensor = s.id
+                    WHERE (DAY(m.dt_hora) = DAY(NOW()) 
+                    AND MONTH(m.dt_hora) = MONTH(NOW())
+                    AND YEAR(m.dt_hora) = YEAR(NOW()))
+					    GROUP BY r.fk_unidade, m.fk_sensor;
+
+SELECT * FROM vw_temperatura_alerta
+	WHERE fk_sensor = ${fkSensor}
+        AND fk_unidade = ${fkUnidade};
+
+
+
+CREATE VIEW vw_alertas AS
+	SELECT a.tipo_alerta AS 'Alerta', 
+		m.temperatura AS 'Temperatura', 
+        TIME(m.dt_hora) AS 'Hora',
+        DAY(m.dt_hora) AS 'Dia', 
+        MONTH(m.dt_hora) AS 'Mês', 
+        YEAR(m.dt_hora) AS 'Ano',
+        fk_sensor,
+        fk_unidade
+	    FROM alerta a  
+            JOIN medida_temperatura m 
+	        	ON a.fk_medida = m.id 
+            JOIN sensor s 
+                ON m.fk_sensor = s.id
+            JOIN refrigerador r
+                ON s.fk_refrigerador = r.id
+                    WHERE (DAY(m.dt_hora) = DAY(now()) 
+                    AND MONTH(m.dt_hora) = MONTH(now()) 
+                    AND  YEAR(m.dt_hora) = YEAR(now()));
+
+SELECT * FROM vw_alertas
+	WHERE fk_sensor = ${fkSensor} AND fk_unidade = ${fkUnidade};
+
+
+
+CREATE VIEW vw_refrigerador_alerta AS
+	SELECT r.nome AS 'Refrigerador',
+		a.tipo_alerta AS 'Alerta',
+		m.temperatura As 'Temperatura',
+		TIME(m.dt_hora) AS 'Hora',
+		DAY(m.dt_hora) AS 'Dia',
+		MONTH(m.dt_hora) AS 'Mês',
+		YEAR(m.dt_hora) AS 'Ano',
+        r.fk_unidade
+		FROM alerta a 
+			JOIN medida_temperatura m 
+				ON a.fk_medida = m.id
+			JOIN sensor s 
+				ON m.fk_sensor = s.id
+			JOIN refrigerador r
+				ON s.fk_refrigerador = r.id
+					ORDER BY m.dt_hora DESC;
+
+SELECT * FROM vw_refrigerador_alerta WHERE fk_unidade = ${fkUnidade};
+
+-- unidadeModel =====================================================================================================================================================================
+
+CREATE VIEW vw_refrigerador_unidade AS
+    SELECT u.id,
+            u.titulo,
+            COUNT(r.id) AS 'qtd_refrigeradores',
+            u.fk_unidade
+            FROM unidade u
+                LEFT JOIN refrigerador r
+                    ON r.fk_unidade = u.id
+                        GROUP BY u.id, u.titulo;
+
+SELECT * FROM vw_refrigerador_unidade WHERE fk_empresa = ${fk_empresa};
+
+-- usuarioeModel ====================================================================================================================================================================
+
+CREATE VIEW vw_dados_usuario AS SELECT * FROM dados_funcionario d;
+
+SELECT * FROM vw_dados_usuario WHERE email = ${email} AND senha = ${senha};
+    
+
+
+CREATE VIEW vw_funcionario_empresa AS SELECT * FROM unidades_acesso d;
+
+SELECT * FROM vw_funcionario_empresa WHERE fk_empresa = ${fkEmpresa} AND fk_funcionario = ${id_funcionario};
+
+
+
+CREATE VIEW vw_unidades AS
+    SELECT r.id, r.fk_unidade 
+        FROM empresa e
+        JOIN unidade AS u
+            ON u.fk_empresa = e.id
+        JOIN refrigerador AS r
+            ON r.fk_unidade = u.id;
+
+SELECT * FROM vw_unidades WHERE id = ${fkEmpresa} ORDER BY fk_unidade;
+
+
+
+CREATE VIEW vw_empresa_unidade AS
+    SELECT u.id AS 'unidadeId', 
+            e.id AS 'empresaId',
+            e.codigo_ativacao
+            FROM unidade u 
+            JOIN empresa e 
+                ON u.fk_empresa = e.id;
+
+ 
+SELECT * FROM vw_empresa_unidade WHERE codigo_ativacao = '${codigo_ativacao}';

@@ -81,7 +81,7 @@ header {
     color: #f8f9fa; */
 
     text-decoration: underline;
-    transform: scale(1.25);
+    transform: translateY(-0.2rem);
     /* font-size: 1.25rem; */
 }
 
@@ -739,6 +739,8 @@ td {
     border-style: solid;
     border-color: #ff0000;
     color: white;
+
+    cursor: pointer;
 }
 
 #ipt_email_empresa {
