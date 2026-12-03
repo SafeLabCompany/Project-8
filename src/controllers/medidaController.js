@@ -137,7 +137,6 @@ function buscarDadosTabela(req, res){
     });
 }
 
-
 module.exports = {
     buscarMedidasEmTempoReal,
     buscarUltimasMedidas,

@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="style/style.css" />
     <link rel="stylesheet" href="style/refri.css" />
     <link rel="stylesheet" href="style/alertas.css" />
+    <link rel="stylesheet" href="style/dashboard.css">
     <title>Safelab | Dashboard</title>
     <link
       rel="icon"
@@ -120,12 +121,12 @@
         <div id="area-dashboard">
           <div id="header-dashboard">
             <div id="button-vizualizacao">
-              <button id="botao_alternar" onclick="alternar_vizualizacao()">
+              <button id="botao_alternar" class="btn-style" onclick="alternar_vizualizacao()">
                 <span>Visualização em Tabela</span>
               </button>
             </div>
             <div>
-              <select name="" id="slc_unidade" onchange="atualizarRefrigeradores(slc_unidade.value)">
+              <select class="btn-style" id="slc_unidade" onchange="atualizarRefrigeradores(slc_unidade.value)">
               </select>
             </div>
             <div>
@@ -236,11 +237,21 @@
             document.getElementById('dados_tabela').innerHTML = "";
             
             for(let i = 0; i <= resposta.length-1; i++){
-            document.getElementById('dados_tabela').innerHTML += `
+              let badge = ''
+              let span = ''
+              if (resposta[i].temperatura > 8 || resposta[i].temperatura < 2) {
+                badge='--critical'
+                span = 'critical'
+              } else if(resposta[i].temperatura == null) {
+                badge = '--desligado'
+                span = 'critical'
+              }
+
+              document.getElementById('dados_tabela').innerHTML += `
             <tr>
                     <td scope="row">Refrigerador ${resposta[i].nome}</td>
-                    <td scope="row"><span class="low">${resposta[i].temperatura}</span></td>
-                    <td scope="row"><span class="badge">${resposta[i].status}</span></td>
+                    <td scope="row"><span class="low ${span}">${resposta[i].temperatura}</span></td>
+                    <td scope="row"><span class="badge ${badge}">${resposta[i].status}</span></td>
                     <td scope="row">${resposta[i].Hora}</td>
             </tr>
             `

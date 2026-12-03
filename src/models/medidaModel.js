@@ -78,11 +78,19 @@ function buscarAlertasUnidades(fkUnidade){
 
 }
 
+
+function buscarDadosTabela(idUnidade){
+    var instrucaoSql = `select * from vw_dados_tabela where id = ${idUnidade};`
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     buscarMedidasEmTempoReal,
     buscarRefrigerador,
     buscarPermanencia,
     buscarAlertas,
     buscarAlertasUnidades,
-    buscarUltimasMedidas
+    buscarUltimasMedidas,
+    buscarDadosTabela
 }
