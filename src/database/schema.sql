@@ -163,3 +163,19 @@ CREATE OR REPLACE VIEW vw_dados_tabela AS SELECT
                         JOIN sensor AS s2
                             ON s2.id = mt2.fk_sensor
                         WHERE s2.fk_refrigerador = r.id);
+
+CREATE OR REPLACE VIEW kpi_refrigeradores_1 AS
+  SELECT r.id, r.fk_unidade, r.nome, m.temperatura,
+        TIMESTAMPDIFF(MINUTE, m.dt_hora, NOW()) AS minutos_atras,
+        CASE
+            WHEN (SELECT x.temperatura
+                  FROM medida_temperatura x
+                  WHERE x.fk_sensor = m.fk_sensor
+                  ORDER BY x.dt_hora DESC
+                  LIMIT 1) NOT BETWEEN 2 AND 8
+            THEN 'Pendente'
+            ELSE 'Resolvido'
+        END AS status
+  FROM medida_temperatura m
+  JOIN sensor s ON s.id = m.fk_sensor
+  JOIN refrigerador r ON r.id = s.fk_refrigerador;
