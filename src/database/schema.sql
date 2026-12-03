@@ -179,3 +179,39 @@ CREATE OR REPLACE VIEW kpi_refrigeradores_1 AS
   FROM medida_temperatura m
   JOIN sensor s ON s.id = m.fk_sensor
   JOIN refrigerador r ON r.id = s.fk_refrigerador;
+
+  SELECT r.fk_unidade, MIN(m.dt_hora) AS inicio,
+	TIMESTAMPDIFF(MINUTE, MIN(m.dt_hora), NOW()) AS minutos
+FROM medida_temperatura m
+JOIN sensor s ON s.id = m.fk_sensor
+JOIN refrigerador r ON r.id = s.fk_refrigerador
+WHERE r.fk_unidade = 1
+ AND m.temperatura NOT BETWEEN 2 AND 8
+ AND m.dt_hora > (
+	SELECT COALESCE(MAX(y.dt_hora), '1000-01-01')
+	FROM medida_temperatura y
+	WHERE y.fk_sensor = m.fk_sensor
+	AND y.temperatura BETWEEN 2 AND 8);
+
+CREATE OR REPLACE VIEW vw_alerta_temperatura AS
+SELECT 
+    r.fk_unidade,
+    MIN(m.dt_hora) AS inicio,
+    TIMESTAMPDIFF(
+        MINUTE,
+        MIN(m.dt_hora),
+        NOW()
+    ) AS minutos
+FROM medida_temperatura m
+JOIN sensor s 
+    ON s.id = m.fk_sensor
+JOIN refrigerador r 
+    ON r.id = s.fk_refrigerador
+WHERE m.temperatura NOT BETWEEN 2 AND 8
+  AND m.dt_hora > (
+      SELECT COALESCE(MAX(y.dt_hora), '1000-01-01')
+      FROM medida_temperatura y
+      WHERE y.fk_sensor = m.fk_sensor
+        AND y.temperatura BETWEEN 2 AND 8
+  )
+GROUP BY r.fk_unidade;

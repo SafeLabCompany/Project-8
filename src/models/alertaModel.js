@@ -11,6 +11,29 @@ function buscarKPISelect(fkUnidade) {
   return database.executar(instrucaoSql)
 }
 
+function buscarUnidadeSelect(fkUnidade) {
+  var instrucaoSql = `
+    SELECT
+      SUM(status = 'ALERTA') AS em_risco,	
+      SUM(status = 'OK' AND (temperatura < 3 OR temperatura > 7)) AS em_atencao,
+      SUM(status = 'OK' AND temperatura BETWEEN 3 AND 7) AS ideais
+  FROM vw_dados_tabela WHERE id = ${fkUnidade};
+  `
+  console.log("Executando a instrução SQL: \n" + instrucaoSql);
+  return database.executar(instrucaoSql)
+}
+
+function buscarUnidadeTempo(fkUnidade) {
+  var instrucaoSql = `
+    SELECT * FROM vw_alerta_temperatura WHERE fk_unidade = ${fkUnidade};
+  `
+
+  console.log("Executando a instrução SQL: \n" + instrucaoSql);
+  return database.executar(instrucaoSql)
+}
+
 module.exports = {
-  buscarKPISelect
+  buscarKPISelect,
+  buscarUnidadeSelect,
+  buscarUnidadeTempo
 }

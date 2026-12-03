@@ -99,10 +99,11 @@
             </a>
 
           </div>
+
           <div class="card kpi2">
-            <div style="font-weight: bold; color: rgb(64, 64, 64);">Estado da unidade:</div>
-            <div style="font-size: 1.8rem; font-weight: bold; color: rgb(64, 64, 64);">Atenção</div>
-            <div style="font-size: 0.9rem; color: rgb(64, 64, 64)">1 refrigerador em risco<br>0 em atenção - 5 ideais
+            <div style="font-weight: bold;">Estado da unidade:</div>
+            <div id="kpi_estado" style="font-size: 1.8rem; font-weight: bold;">Atenção</div>
+            <div id="kpi_qtd" style="font-size: 0.9rem;">1 refrigerador em risco<br>0 em atenção - 5 ideais
             </div>
 
             <a onclick="kpi2_popup.showModal(); bloquear_body()"
@@ -110,13 +111,14 @@
               <img src="../assets/dash/icone_i.png" alt="icone_informacao" width="30px">
             </a>
           </div>
+
           <div class="card kpi1">
             <div style="font-weight: bold;">Tempo em estado de atenção</div>
             <div>
-              <span style="font-size: 1.8rem; font-weight: bold;">0h 15min</span>
-              <span style="font-size: 0.8rem;">desde a primeira ocorrência</span>
+              <span id="timer_kpi" style="font-size: 1.8rem; font-weight: bold;">0h 15min</span>
+              <span id="timer_till" style="font-size: 0.8rem;">desde a primeira ocorrência</span>
             </div>
-            <div style="font-size: 0.9rem;">Início da ocorrência: 02/11/2026 às 16:46</div>
+            <div id="init" style="font-size: 0.9rem;">Início da ocorrência: 02/11/2026 às 16:46</div>
             <a onclick="kpi3_popup.showModal(); bloquear_body()"
               style="display: inline-block; align-self: flex-start; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">
               <img src="../assets/dash/icone_i_branco.png" alt="icone_informacao" width="30px">
@@ -311,7 +313,9 @@
       select_refrigerador.innerHTML += `<option value="${refrigeradores[select.value - 1][i]}">Refrigerador ${refrigeradores[select.value - 1][i]}</option>`
     }
 
-    plotKPI(select.value)
+    plotKPICritico(select.value)
+    plotKPIUnidade(select.value)
+    plotKPITempo(select.value)
     temperaturaAtual(select.value)
     obterDadosGrafico(select.value, select_refrigerador.value)
   }
@@ -606,7 +610,7 @@
     }
   }
 
-  function plotKPI(fkUnidade) {
+  function plotKPICritico(fkUnidade) {
     fetch(`/alertas/buscarKPI/${fkUnidade}`).then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`)
       res.json().then((ultimoAlerta) => {
@@ -633,7 +637,7 @@
         }
 
         if (ultimoAlerta[0].status == 'Resolvido') {
-          kpi[0].style.backgroundColor = 'green'
+          kpi[0].style.backgroundColor = '#00bf63'
         } else{
           kpi[0].style.backgroundColor = '#dc3545'
         }
@@ -641,6 +645,82 @@
         refAfetado.innerHTML = `
           No refrigerador ${ultimoAlerta[0].nome}<br><b>Status: ${ultimoAlerta[0].status}!</b>
         `
+      })
+    }).catch((error) => {
+      console.log('Erro no fetch')
+      console.error(error.message)
+    })
+  }
+
+  function plotKPIUnidade(fkUnidade) {
+    fetch(`/alertas/estadoUnidade/${fkUnidade}`).then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`)
+      res.json().then((dados) => {
+        const estadoAtual = dados[0]
+        const estado = document.getElementById('kpi_estado')
+        const kpi_qtd = document.getElementById('kpi_qtd')
+        const kpi = document.getElementsByClassName('kpi2')
+        const cores = [
+          '#00bf63',
+          '#ffc107',
+          '#dc3545'
+        ]
+
+        if (parseInt(estadoAtual.em_risco) != 0) {
+          kpi[0].style.backgroundColor = cores[2]
+          estado.innerHTML = 'Em risco!'
+        } else if (parseInt(estadoAtual.em_atencao) != 0) {
+          kpi[0].style.backgroundColor = cores[1]
+          kpi[0].style.color = '#404040'
+          estado.innerHTML = 'Atenção!'
+        } else {
+          estado.innerHTML = 'Estável'
+          kpi[0].style.backgroundColor = cores[0]
+          kpi[0].style.color = 'white'
+        }
+
+        kpi_qtd.innerHTML = `
+        ${estadoAtual.em_risco} refrigerador em risco<br>
+        ${estadoAtual.em_atencao} em atenção - ${estadoAtual.ideais} ideais
+        `
+
+      })
+    }).catch((error) => {
+      console.log('Erro no fetch')
+      console.error(error.message)
+    })
+  }
+
+  function plotKPITempo(fkUnidade) {
+    fetch(`/alertas/tempoUnidade/${fkUnidade}`).then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`)
+      res.json().then((dados) => {
+        const kpi = document.getElementsByClassName('kpi1')
+        const timer = document.getElementById('timer_kpi')
+        const till = document.getElementById('timer_till')
+        const init = document.getElementById('init')
+        let tempo = 'Nenhuma ocorrência em andamento'
+        
+        if (dados.state == 2) {
+          kpi[1].style.backgroundColor = '#00bf63'
+          timer.innerHTML = tempo
+          till.innerHTML = ''
+          init.innerHTML = '------------------'
+        } else {
+          tempo = dados[0].minutos
+          if(dados[0].minutos > 60){
+            const horas = dados[0].minutos/60
+            const minutos = dados[0].minutos%60
+            tempo = `${horas}H ${minutos}min`
+          }
+
+          kpi[1].style.backgroundColor = '#dc3545'
+          timer.innerHTML = tempo
+          till.innerHTML = 'Desde a primeira ocorrência'
+          init.innerHTML = `
+          Início da ocorrência: ${dados[0].inicio}
+          `
+        }
       })
     }).catch((error) => {
       console.log('Erro no fetch')
