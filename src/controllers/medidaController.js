@@ -3,10 +3,12 @@ var medidaModel = require("../models/medidaModel");
 function buscarPermanencia(req, res) {
 
     var sensor = req.body.idSensor;
+    var sensor = req.body.idSensor;
     var unidade = req.body.idUnidade;
     console.log(`Recuperando medidas em tempo real`);
 
-    medidaModel.buscarPermanencia(sensor,unidade).then(function (resultado) {
+    medidaModel.buscarPermanencia(sensor, unidade).then(function (resultado) {
+
         if (resultado.length > 0) {
             res.json(resultado)
         } else {
@@ -60,9 +62,30 @@ function buscarAlertas(req, res) {
 }
 
 function buscarAlertasUnidade(req, res) {
+function buscarAlertasUnidade(req, res) {
     var unidade = req.body.idUnidade;
+
+    medidaModel.buscarAlertasUnidades(unidade).then(function (resultado) {
     medidaModel.buscarAlertasUnidades(unidade).then(function(resultado){
         if (resultado.length > 0) {
+            res.json(resultado);
+        } else {
+            res.json(resultado = []);
+        }
+    }).catch(function (erro) {
+        console.log(erro);
+        res.status(500).json(erro.sqlMessage);
+    });
+
+}
+
+
+
+module.exports = {
+    buscarPermanencia,
+    buscarAlertas,
+    buscarAlertasUnidade,
+    buscarMedidasEmTempoReal
       res.json(resultado);
     } else {
       res.json(resultado = []);

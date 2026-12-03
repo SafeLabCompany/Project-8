@@ -1,11 +1,26 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style/style.css" />
-  <link rel="stylesheet" href="style/administracao.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+
+</body>
+
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style/style.css">
+  <link rel="stylesheet" href="style/administracao.css">
   <title>Safelab | Dashboard</title>
   <link rel="icon" type="image/png" href="../assets/institucional/safelab_recortada.svg" />
 </head>
@@ -15,58 +30,61 @@
     <div id="main-dash">
       <div id="user-area">
         <div id="user-img">
-          <img src="../assets/dash/userIcon.svg">
+          <img src="../assets/dash/userIcon.svg" />
         </div>
+
         <div class="button-user">
           <div class="btn-title">Monitoramento</div>
+
           <div class="btn-href">
             <a href="dashboard.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/casa.svg" alt="Casa">
+              <img class="btn-img" src="../assets/dash/user-area/casa.svg" alt="Casa" />
               <h2>Home</h2>
             </a>
           </div>
 
           <div class="btn-href">
             <a href="alertas.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/alerta.svg" alt="Alerta">
+              <img class="btn-img" src="../assets/dash/user-area/alerta.svg" alt="Alerta" />
               <h2>Alertas</h2>
             </a>
           </div>
 
           <div class="btn-href">
             <a href="refrigeradores.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/complexo.svg" alt="Undiades">
+              <img class="btn-img" src="../assets/dash/user-area/complexo.svg" alt="Unidades" />
               <h2>Visão da unidade</h2>
             </a>
           </div>
 
           <div class="btn-href">
             <a href="diagnostico.html" class="btn-row">
-              <img class="btn-img" style="margin-top: 0.5rem;" src="../assets/dash/user-area/refrigerador.svg"
-                alt="Refrigeradores">
+              <img class="btn-img" style="margin-top: 0.5rem" src="../assets/dash/user-area/refrigerador.svg"
+                alt="Refrigeradores" />
               <h2>Diagnóstico do refrigerador</h2>
             </a>
           </div>
 
           <div class="btn-title">Configurações & Cadastros</div>
+
           <div class="btn-href-active">
             <a href="config.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/config1.svg" alt="Casa">
+              <img class="btn-img" src="../assets/dash/user-area/config1.svg" alt="Configurações" />
               <h2>Configurações</h2>
             </a>
           </div>
 
           <div class="btn-href">
             <a href="unidades.html" class="btn-row">
-              <img class="btn-img" src="../assets/dash/user-area/hospital.svg" alt="Casa">
+              <img class="btn-img" src="../assets/dash/user-area/hospital.svg" alt="Unidades" />
               <h2>Unidades</h2>
             </a>
           </div>
 
           <div id="user-logout" class="btn-href">
-            <a href="../index.html">
+            <a onclick="limparSessao()">
               <h2>Logout</h2>
-              <img class="btn-img" src="../assets/dash/user-area/log-out.svg" alt="">
+              <img class="btn-img" src="../assets/dash/user-area/log-out.svg" alt="" />
             </a>
           </div>
         </div>
@@ -83,6 +101,7 @@
             <span class="navegacao-config-item">
               <a href="config.html">Conta pessoal</a>
             </span>
+
             <span class="navegacao-config-item-selecionado">
               Administração de Usuários
             </span>
@@ -90,50 +109,56 @@
 
           <div id="campos-input">
             <div id="ipt_inputs">
+
               <div class="campo-object">
-                <span>Informe o e-mail do usuário desejado:</span>
+                <span>Informe o cpf do usuário desejado:</span>
+
                 <div class="area-editar">
-                  <input type="text" id="ipt_email_user_config" class="ipt-suporte" />
-                  <div id="botoes-config-user">
-                    <button id="botao-salvar">Verificar Usuário</button>
+                  <input type="text" id="ipt_cpf_user_config" class="ipt-suporte" />
+
+                  <select id="slc_unidade">
+
+                  </select>
+
+                  <div id="botoes-verificar">
+                    <button id="botao-salvar" onclick="verificar()">
+                      Verificar Usuário
+                    </button>
                   </div>
                 </div>
               </div>
-              <div class="campo-object">
-                <span>Nome Completo:</span>
-                <div class="area-editar">
-                  <input type="text" id="ipt_nome_config" class="ipt-suporte" />
-                  <div id="img-lapis">
-                    <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
-                  </div>
-                </div>
-              </div>
+              
+              <div id="exibir"></div>
 
-              <div class="campo-object">
-                <span>E-mail:</span>
-                <div class="area-editar">
-                  <input type="text" id="ipt_email_config" class="ipt-suporte" />
-                  <div id="img-lapis">
-                    <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
-                  </div>
-                </div>
-              </div>
+              <div class="container-esquerdo">
+                <strong>Permissões</strong>
 
-              <div class="campo-object">
-                <label for="ipt_senha_config">Senha:</label>
-                <div class="area-editar">
-                  <input type="text" id="ipt_senha_config" class="ipt-suporte " onkeyup="Validar()" />
-                  <div id="img-lapis-senha-admin">
-                    <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
-                  </div>
-                </div>
-                <br>
-                <div id="Mensagem_forca_senha"></div><br>
+                <div class="opcoes-permissao">
+                  <label>
+                    <input type="radio" name="nivelPermissao" value="1" onchange="descreverPermissao()" />
+                    1
+                  </label>
 
-                <div id="botoes-config-user">
-                  <button id="botao-salvar">Salvar Alterações</button>
-                  <button id="botao-descartar">Descartar Alterações</button>
+                  <label>
+                    <input type="radio" name="nivelPermissao" value="2" onchange="descreverPermissao()" />
+                    2
+                  </label>
+
+                  <label>
+                    <input type="radio" name="nivelPermissao" value="3" onchange="descreverPermissao()" />
+                    3
+                  </label>
                 </div>
+
+                <div id="descricao-permissao">
+                  Selecione um nível de permissão para visualizar sua descrição.
+                </div>
+
+                <button onclick="salvarAdm()" id="botao-salvar">
+                  Salvar alterações
+                </button>
+
+
 
               </div>
             </div>
@@ -145,7 +170,8 @@
     <footer class="footer">
       <div class="footer-top">
         <div class="footer-marca">
-          <img class="footer-logo" src="../assets/institucional/safelab_recortada.svg" alt="logo">
+          <img class="footer-logo" src="../assets/institucional/safelab_recortada.svg" alt="logo" />
+
           <div class="footer-body">
             <span class="footer-bodyLight">Safe</span>
             <span class="footer-booterBold">Lab</span>
@@ -168,83 +194,123 @@
       </dialog>
 
       <div>
-        <hr class="footer-divider">
-        <span class="footer-copyright"> © SafeLab - 2026 - Todos os direitos reservados.</span>
+        <hr class="footer-divider" />
+        <span class="footer-copyright">
+          © SafeLab - 2026 - Todos os direitos reservados.
+        </span>
       </div>
 
       <script data-jsd-embedded data-key="bd591ff5-22ca-4553-ae22-7d6d8abd0e10"
         data-base-url="https://jsd-widget.atlassian.com"
         src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
-
     </footer>
   </div>
 
+  <script src="../sessao.js"></script>
   <script>
-    function Validar() {
-      let senha = ipt_senha_config.value
-      let numeros = '0123456789';
-      let letrasMin = 'abcdefghijklmnopqrstuvwxyz'
-      let letrasMai = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-      let caracterEspecial = '!@#$%&*_-.,/'
+    let conteudo = ''
+    let lista_niveis = JSON.parse(sessionStorage.acessos_unidades)
 
-      let criterioNumero = 0;
-      let criterioMai = 0;
-      let criterioEspe = 0;
-      let criterioTotal = 0;
-      let criterioMin = 0;
-
-      for (let i = 0; i < senha.length; i++) {
-        if (numeros.includes(senha[i])) {
-          criterioNumero++
-        }
-        if (letrasMai.includes(senha[i])) {
-          criterioMai++
-        }
-        if (letrasMin.includes(senha[i])) {
-          criterioMin++
-        }
-        if (caracterEspecial.includes(senha[i])) {
-          criterioEspe++
-        }
-      }
-
-
-
-      let forca = ""
-      if (criterioEspe > 0) {
-        criterioTotal++
-      }
-      if (criterioMai > 0) {
-        criterioTotal++
-      }
-      if (criterioMin > 0) {
-        criterioTotal++
-      }
-      if (criterioNumero > 0) {
-        criterioTotal++
-      }
-      if (senha.length >= 8) {
-        criterioTotal++
-      }
-
-      if (criterioTotal == 2) {
-        forca = "fraca"
-      }
-      else if (criterioTotal == 3) {
-        forca = "Média"
-      }
-      else if (criterioTotal == 4) {
-        forca = "forte"
-      }
-      else if (criterioTotal >= 5) {
-        forca = "muito Forte"
-      }
-      if (senha.length < 8) {
-        Mensagem_forca_senha.innerHTML = `A senha precisa ter no minimo 8 caracteres`
-      } else {
-        Mensagem_forca_senha.innerHTML = `Força da senha: ${forca}`
+    for (let i = 0; i < lista_niveis.length; i++) {
+      if (lista_niveis[i].nivel == 3) {
+        conteudo += `<option value="${lista_niveis[i].idUnidade}">Unidade ${lista_niveis[i].idUnidade}</option>`
       }
     }
+
+    slc_unidade.innerHTML = conteudo
+
+    function descreverPermissao() {
+      let nivelSelecionado = document.querySelector(
+        'input[name="nivelPermissao"]:checked'
+      );
+
+      let descricao = document.getElementById("descricao-permissao");
+
+      if (nivelSelecionado == null) {
+        return;
+      }
+
+      if (nivelSelecionado.value == "1") {
+        descricao.innerHTML =
+          "O usuário não possui permissão para visualizar o dashboard, acessar suas configurações pessoais ou acessar a área de administração de usuários.";
+      }
+      else if (nivelSelecionado.value == "2") {
+        descricao.innerHTML =
+          "O usuário possui permissão para visualizar o dashboard e alterar sua própria senha, mas não pode acessar ou realizar alterações na área de administração de usuários.";
+      }
+      else if (nivelSelecionado.value == "3") {
+        descricao.innerHTML =
+          "O usuário possui acesso a todos os dashboards, pode gerenciar suas próprias configurações e realizar alterações nas configurações de outros usuários.";
+      }
+    }
+
+    let id = 0
+
+    function verificar() {
+
+      let cpff = ipt_cpf_user_config.value;
+
+      fetch("/usuarios/verificar", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          Cpff: cpff
+        })
+      })
+        .then(function (response) {
+          if (response.status == 200) {
+            response.json().then(function (resposta) {
+              console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+              exibir.innerHTML = "Usuário encontrado com sucesso!";
+
+              id = resposta[0].id
+            });
+          } else {
+            console.error("Nenhum dado encontrado ou erro na API");
+          }
+        })
+        .catch(function (error) {
+          console.error(
+            `Erro na obtenção dos dados: ${error.message}`
+          );
+        });
+    }
+
+    function salvarAdm() {
+
+      let permissao = document.querySelector('input[name="nivelPermissao"]:checked').value;
+
+      fetch("/usuarios/salvarAdm", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          idUsuario: id,
+          Permissao: permissao,
+          Unidade: Number(slc_unidade.value)
+        })
+      })
+        .then(function (resposta) {
+          if (resposta.ok) {
+            console.log(resposta);
+
+            resposta.json().then(json => {
+              console.log(json);
+              console.log(JSON.stringify(json));
+            });
+          } else {
+            console.log("Houve um erro ao tentar modificar os dados do usuário");
+
+            resposta.text().then(texto => {
+              console.error(texto);
+            });
+          }
+        });
+    }
+
   </script>
 </body>
 

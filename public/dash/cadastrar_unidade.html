@@ -93,18 +93,14 @@
               </a>
             </div>
 
-            <div id="user-logout" class="btn-href">
-              <a href="../institucional/index.html" style="display: flex">
-                <h2>Logout</h2>
-                <img
-                  class="btn-img"
-                  src="../assets/dash/user-area/log-out.svg"
-                  alt=""
-                />
-              </a>
-            </div>
+          <div id="user-logout" class="btn-href">
+            <a onclick="limparSessao()" style="display: flex;">
+              <h2>Logout</h2>
+              <img class="btn-img" src="../assets/dash/user-area/log-out.svg" alt="">
+            </a>
           </div>
         </div>
+      </div>
 
         <section class="cadastrar_unidade">
           <div class="Area_Cadastro_Total">
@@ -139,7 +135,12 @@
       </div>
     </div>
   </body>
-  <script>
+
+<script data-jsd-embedded data-key="bd591ff5-22ca-4553-ae22-7d6d8abd0e10"
+        data-base-url="https://jsd-widget.atlassian.com"
+        src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
+<script src="../sessao.js"></script>  
+<script>
     function alteracoes() {
         let uunidadeNova = nome_unidade.value;
         let novo_cepp = cep.value;

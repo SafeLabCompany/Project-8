@@ -11,4 +11,17 @@ router.post("/autenticar", function (req, res) {
     usuarioController.autenticar(req, res);
 });
 
+router.post("/salvar", function(req, res) {
+    usuarioController.salvar(req, res)
+})
+
+
+router.post("/verificar", function(req, res){
+    usuarioController.verificar(req, res)
+})
+
+router.post("/salvarAdm", function(req, res){
+    usuarioController.salvarAdm(req, res)
+})
+
 module.exports = router;

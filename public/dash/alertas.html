@@ -64,7 +64,7 @@
           </div>
 
           <div id="user-logout" class="btn-href">
-            <a href="../index.html" style="display: flex;">
+            <a onclick="limparSessao()" style="display: flex;">
               <h2>Logout</h2>
               <img class="btn-img" src="../assets/dash/user-area/log-out.svg" alt="">
             </a>
@@ -170,6 +170,7 @@
     ultimosAlertas()
   </script>
 </body>
+<script src="../sessao.js"></script>
 <script>
   let lista_refrigeradores = sessionStorage.refrigeradores;
   lista_refrigeradores = JSON.parse(lista_refrigeradores)

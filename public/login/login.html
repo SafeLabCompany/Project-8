@@ -167,14 +167,15 @@
                     if (resposta.ok) {
                         console.log(resposta);
 
-                        resposta.json().then(json => {
-                            console.log(json);
-                            console.log(JSON.stringify(json));
-                            sessionStorage.user_name = json.nome;
-                            sessionStorage.user_email = json.email;
-                            sessionStorage.user_id = json.id;
-                            sessionStorage.empresa_id = json.unidades[0].fk_empresa;
-
+          resposta.json().then(json => {
+            console.log(json);
+            console.log(JSON.stringify(json));
+            sessionStorage.user_name = json.nome;
+            sessionStorage.user_email = json.email;
+            sessionStorage.user_id = json.id;
+            sessionStorage.id_funcionario = json.id_funcionario;
+            sessionStorage.empresa_id = json.unidades[0].fk_empresa;
+            
 
                             var listaNiveis = [];
                             var listaUnidades = [];
@@ -211,7 +212,17 @@
                             sessionStorage.refrigeradores = JSON.stringify(listaRefrigeradores);
                             sessionStorage.unidades = JSON.stringify(listaUnidades);
 
+                            let acessosUnidades = [];
 
+                            for (let i = 0; i < json.unidades.length; i++) {
+                                acessosUnidades.push({
+                                    idUnidade: json.unidades[i].fk_unidade,
+                                    nivel: json.unidades[i].nivel
+                                });
+                            }
+
+                            sessionStorage.acessos_unidades = JSON.stringify(acessosUnidades);
+                            sessionStorage.unidade_ativa = json.unidades[0].fk_unidade;
                             setTimeout(function () {
                                 window.location = "../dash/dashboard.html"
                             }, 1000)

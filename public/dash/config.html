@@ -64,7 +64,7 @@
           </div>
 
           <div id="user-logout" class="btn-href">
-            <a href="../index.html" style="display: flex;">
+            <a onclick="limparSessao()" style="display: flex;">
               <h2>Logout</h2>
               <img class="btn-img" src="../assets/dash/user-area/log-out.svg" alt="">
             </a>
@@ -79,10 +79,8 @@
             <span id="texto-config">Configurações de usuários</span>
           </div>
 
-          <div class="navegacao-config">
+          <div id="nav_config" class="navegacao-config">
             <span class="navegacao-config-item-selecionado">Conta Pessoal</span>
-            <!-- <span class="navegacao-config-item"><a href="administracao.html">Administração de
-                Usuários</a></span> -->
           </div>
 
           <div id="campos-input">
@@ -106,31 +104,39 @@
                 </div>
               </div>
 
+               <div class="campo-object">
+                Senha Antiga:
+                <div class="area-editar">
+                  <input type="text" id="ipt_senhaAntiga_config" class="ipt-suporte" />
+                  <div id="img-lapis">
+                    <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
+                  </div>
+                </div>
+              </div>
+
               <div class="campo-object">
-                <label for="ipt_senha_config">Senha: <br> Necessário caractere especial - letra maiúscula - número -
-                  mínimo 8 caracter </label>
+                 <label for="ipt_senha_config">Nova Senha: <br> Necessário caractere especial - letra maiúscula - número - mínimo 8 caracter </label>
                 <div class="area-editar">
                   <input type="text" id="ipt_senha_config" class="ipt-suporte" onkeyup="Validar()" maxlength="100" />
                   <div id="img-lapis-senha">
                     <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
                   </div>
                   <div id="botoes-config">
-                    <button id="botao-salvar">Salvar Alterações</button>
-                    <button id="botao-descartar">Descartar Alterações</button><br>
+                    <button id="botao-salvar" onclick="salvar()">Salvar Alterações</button>
+                    <button id="botao-descartar" onclick="descartar()">Descartar Alterações</button><br>
                   </div>
 
                 </div>
-                <br>
-                <div id="Mensagem_forca_senha"></div> <br>
-                <div class="campo-object">
-                  Confirmar Senha:
-                  <div class="area-editar">
-                    <input type="text" id="ipt_email_config" class="ipt-suporte" maxlength="100" />
-                    <div id="img-lapis">
-                      <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
-                    </div>
+                  <br><div id="Mensagem_forca_senha"></div> <br>
+                    <div class="campo-object">
+                Confirmar Senha:
+                <div class="area-editar">
+                  <input type="text" id="ipt_confirmar_config" class="ipt-suporte" maxlength="58" />
+                  <div id="img-lapis">
+                    <a><img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" width="30px" /></a>
                   </div>
                 </div>
+              </div>
               </div>
 
             </div>
@@ -142,9 +148,16 @@
 
   <script data-jsd-embedded data-key="bd591ff5-22ca-4553-ae22-7d6d8abd0e10"
     data-base-url="https://jsd-widget.atlassian.com" src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
-
+<script src="../sessao.js"></script>
   <script>
     let ValidarCadastro = 0;
+
+    if(sessionStorage.nivel_id.includes(3)){
+      nav_config.innerHTML += `
+      <span class="navegacao-config-item"><a href="administracao.html">Administração de
+      Usuários</a></span>
+      `
+    }
 
     function Validar() {
 
@@ -232,8 +245,58 @@
     }
 
 
+  function salvar(req, res){
 
-  </script>
+    let idFuncionario = sessionStorage.user_id;
+    let senhaAntiga = ipt_senhaAntiga_config.value;
+    let nomeCompleto = ipt_nome_config.value;
+    let email = ipt_email_config.value;
+    let senha = ipt_senha_config.value;
+    let confimarSenha = ipt_confirmar_config.value;
+
+    fetch("/usuarios/salvar",{
+      method: "POST",
+      headers:  {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            idUsuario: idFuncionario,
+            NomeCompleto: nomeCompleto,
+            EmailAlterado: email,
+            SenhaAntigaAlterado: senhaAntiga,
+            SenhaAlterado: senha,
+            ConfirmarAlterado: confimarSenha
+          })
+        }).then(function (resposta) {
+          if (resposta.ok) {
+            console.log(resposta);
+
+            resposta.json().then(json => {
+              console.log(json);
+              console.log(JSON.stringify(json));
+            })
+          }
+          else {
+            console.log("Houve um erro ao tentar modificar sua senha");
+            resposta.text().then(texto => {
+              console.error(texto);
+            });
+          }
+        })
+      }
+   
+  function descartar(){
+
+  ipt_nome_config.value = ""
+  ipt_email.config.value = ""
+  ipt_senha_config.value = "";
+  ipt_confirmar_config.value = "";
+  Mensagem_forca_senha.innerHTML = "";
+  ValidarCadastro = 0;
+  }
+  
+    </script>
+    
 
 
 </body>
