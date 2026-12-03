@@ -1,17 +1,20 @@
 var database = require("../database/config");
 
-function cadastrar (titulo, cep, numero_endereco, fk_empresa) {
-console.log("ACESSEI O UNIDADE MODEL:", titulo, cep, numero_endereco, fk_empresa);
-
-var instrucaoSql = `
-INSERT INTO unidade (titulo, cep, numero_endereco, fk_empresa) VALUES 
-('${titulo}', '${cep}',${numero_endereco}, ${fk_empresa});
-`;
-
-console.log("Executando a instrução SQL: \n" + instrucaoSql);
-return database.executar(instrucaoSql);
+function cadastrar (id, titulo, cep, numero_endereco, fk_empresa) {
+  console.log("ACESSEI O UNIDADE MODEL:", titulo, cep, numero_endereco, fk_empresa);
+  var instrucaoSql = `
+  INSERT INTO unidade (id, titulo, cep, numero_endereco, fk_empresa) VALUES 
+  (${id+1},'${titulo}', '${cep}',${numero_endereco}, ${fk_empresa});
+  `;
+  console.log("Executando a instrução SQL: \n" + instrucaoSql);
+  return database.executar(instrucaoSql);
 }
 
+function buscarUni() {
+  var instrucaoSql = ` SELECT id FROM unidade ORDER BY id DESC;`;
+  console.log("Executando a instrução SQL: \n" + instrucaoSql);
+  return database.executar(instrucaoSql);
+}
 
 function buscarRefri(fk_empresa) {
     console.log("ACESSEI O UNIDADE MODEL:", fk_empresa);
@@ -24,5 +27,6 @@ function buscarRefri(fk_empresa) {
 
 module.exports = {
   cadastrar,
-  buscarRefri
+  buscarRefri,
+  buscarUni
 };

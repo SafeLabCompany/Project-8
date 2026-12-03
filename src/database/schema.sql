@@ -1,6 +1,11 @@
 CREATE DATABASE safelab;
 USE safelab;
 
+SELECT * FROM funcionario;
+SELECT * FROM vw_dados_usuario WHERE email = 'carlos.lima@biovida.com' AND senha = 'senha123';
+SELECT * FROM vw_refrigerador_unidade;
+
+
 -- Tabela da Empresa
 CREATE TABLE empresa (
 id INT PRIMARY KEY AUTO_INCREMENT,
@@ -114,8 +119,6 @@ ON r.fk_unidade = u.id
 JOIN empresa AS e
 ON u.fk_empresa = e.id;
 
-SELECT * FROM dados_funcionario AS d WHERE d.email = '${email}' AND d.senha = '${senha}';
-
 -- usuárioModel
 CREATE VIEW unidades_acesso AS
 SELECT u.fk_empresa, r.* FROM empresa AS e
@@ -183,6 +186,7 @@ CREATE OR REPLACE VIEW kpi_refrigeradores_1 AS
   JOIN sensor s ON s.id = m.fk_sensor
   JOIN refrigerador r ON r.id = s.fk_refrigerador;
 
+CREATE OR REPLACE VIEW vw_alerta_temperatura as
   SELECT r.fk_unidade, MIN(m.dt_hora) AS inicio,
 	TIMESTAMPDIFF(MINUTE, MIN(m.dt_hora), NOW()) AS minutos
 FROM medida_temperatura m
@@ -267,8 +271,10 @@ SELECT * FROM vw_captura_horario
 
 
 -- COLUNA REFRIGERADOR ESTAVA COMO REFRIGERADORES... TA CERTO ISSO?
-CREATE VIEW vw_refrigerador_unidade AS
-    SELECT id, fk_unidade FROM refrigerador; 
+CREATE OR REPLACE VIEW vw_refrigerador_unidade AS
+    SELECT 
+		r.id, r.fk_unidade, u.fk_empresa, u.titulo
+    FROM refrigerador r JOIN unidade u ON r.fk_unidade = u.id; 
 
 SELECT * FROM vw_refrigerador_unidade 
     WHERE fk_unidade = ${fkUnidade};
@@ -343,33 +349,11 @@ CREATE VIEW vw_refrigerador_alerta AS
 
 SELECT * FROM vw_refrigerador_alerta WHERE fk_unidade = ${fkUnidade};
 
--- unidadeModel =====================================================================================================================================================================
-
-CREATE VIEW vw_refrigerador_unidade AS
-    SELECT u.id,
-            u.titulo,
-            COUNT(r.id) AS 'qtd_refrigeradores',
-            u.fk_unidade
-            FROM unidade u
-                LEFT JOIN refrigerador r
-                    ON r.fk_unidade = u.id
-                        GROUP BY u.id, u.titulo;
-
-SELECT * FROM vw_refrigerador_unidade WHERE fk_empresa = ${fk_empresa};
-
 -- usuarioeModel ====================================================================================================================================================================
 
 CREATE VIEW vw_dados_usuario AS SELECT * FROM dados_funcionario d;
 
-SELECT * FROM vw_dados_usuario WHERE email = ${email} AND senha = ${senha};
-    
-
-
 CREATE VIEW vw_funcionario_empresa AS SELECT * FROM unidades_acesso d;
-
-SELECT * FROM vw_funcionario_empresa WHERE fk_empresa = ${fkEmpresa} AND fk_funcionario = ${id_funcionario};
-
-
 
 CREATE VIEW vw_unidades AS
     SELECT r.id, r.fk_unidade 
@@ -378,10 +362,6 @@ CREATE VIEW vw_unidades AS
             ON u.fk_empresa = e.id
         JOIN refrigerador AS r
             ON r.fk_unidade = u.id;
-
-SELECT * FROM vw_unidades WHERE id = ${fkEmpresa} ORDER BY fk_unidade;
-
-
 
 CREATE VIEW vw_empresa_unidade AS
     SELECT u.id AS 'unidadeId', 

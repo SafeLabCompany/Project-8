@@ -1,7 +1,6 @@
 var unidadeModel = require("../models/unidadeModel");
 
 function cadastrar(req, res) {
-    console.log(req.body);
     var titulo = req.body.nova_unidade;
     var cep = req.body.novo_cep;
     var numero_endereco = req.body.novo_numero;
@@ -16,25 +15,24 @@ function cadastrar(req, res) {
     } else if (fk_empresa == undefined) {
         res.status(400).send("Empresa não identificada!");
     } else {
-        unidadeModel.cadastrar(titulo, cep, numero_endereco, fk_empresa)
-            .then(function (resultado) {
-                if(resultado.length > 0){
-                    res.status(201).json(resultado);
-                    console.log("Chegou no controller")
-                    console.log("Unidade cadastrada com sucesso!");
-                } else{
-                    res.status(204).send("Nenhum resultado encontrado")
-                }
-            }).catch(function (erro) {
-                console.log(erro);
-                console.log("Erro ao cadastrar unidade:", erro.sqlMessage);
+        unidadeModel.buscarUni().then((dados) => {
+          const id = dados[0].id
+          unidadeModel.cadastrar(id, titulo, cep, numero_endereco, fk_empresa)
+              .then(function (resultado) {
+                  if(resultado.length > 0){
+                      res.status(201).json(resultado);
+                      console.log("Chegou no controller")
+                      console.log("Unidade cadastrada com sucesso!");
+                  } else{
+                      res.status(204).send("Nenhum resultado encontrado")
+                  }
+              }).catch(function (erro) {
+                  console.log(erro);
+                  console.log("Erro ao cadastrar unidade:", erro.sqlMessage);
 
-                res.status(500).json(erro.sqlMessage);
-            });
-
-
-            
-
+                  res.status(500).json(erro.sqlMessage);
+              })
+        } )
     }
 }
         function buscarRefri(req, res){

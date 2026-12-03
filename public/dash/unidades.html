@@ -93,40 +93,35 @@
   </div>
 </body>
 <script>
-      function BuscandoRefrigeradores(){
+  function BuscandoRefrigeradores(){
+    fetch(`/unidade/buscarRefri/${sessionStorage.empresa_id}`)
+    .then(function(resposta){
+        if(resposta.ok){
+            resposta.json().then(function(dados){
+                console.log(dados)
 
-        fetch(`/unidade/buscarRefri/${sessionStorage.empresa_id}`)
-        .then(function(resposta){
-          if(resposta.ok){
-            resposta.json().then(function (dados){
-              console.log(dados)
+                const area = document.getElementById("unidades-id")
+                const botao = document.getElementById("cadastro-id")
 
-              const area = document.getElementById("unidades-id")
-              const botao = document.getElementById("cadastro-id")
+                for(let i = 0; i < dados.length; i++){
+                  let unidade = dados[i]
 
-              dados.forEach(function(unidade){
-                let bloco = document.createElement("div")
-                bloco.className = "unidade"
-                bloco.id = "unidade" + unidade.id
-
-                let titulo = document.createElement("p")
-                titulo.innerHTML = unidade.titulo
-
-                let qtd = document.createElement("p")
-                qtd.innerHTML = unidade.qtd_refrigeradores + (unidade.qtd_refrigeradores == 1 ? " Refrigerador" : " Refrigeradores")
-
-                bloco.appendChild(titulo)
-                bloco.appendChild(qtd)
-                area.insertBefore(bloco, botao)
-              })
+                  area.innerHTML += `
+                      <div class="unidade" id="unidade${unidade.id}">
+                          <p>${unidade.titulo}</p>
+                          <p>${unidade.qtd_refrigeradores} ${unidade.qtd_refrigeradores == 1 ? "Refrigerador" : "Refrigeradores"}</p>
+                      </div>
+                  `
+              }
             })
-          }else{
+        }else{
             console.log("Erro ao buscar as unidades: " + resposta.status)
-          }
-        }).catch(function(erro){
-          console.error("Erro ao conectar com o servidor:", erro)
-        })
-      }
+        }
+    })
+    .catch(function(erro){
+        console.error("Erro ao conectar com o servidor:", erro)
+    })
+}
 
       BuscandoRefrigeradores()
 </script>
