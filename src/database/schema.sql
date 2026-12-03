@@ -1,6 +1,11 @@
 CREATE DATABASE safelab;
 USE safelab;
 
+SELECT * FROM funcionario;
+SELECT * FROM vw_dados_usuario WHERE email = 'carlos.lima@biovida.com' AND senha = 'senha123';
+SELECT * FROM vw_refrigerador_unidade;
+
+
 -- Tabela da Empresa
 CREATE TABLE empresa (
 id INT PRIMARY KEY AUTO_INCREMENT,
@@ -102,6 +107,9 @@ fk_historico_refrigerador INT NOT NULL,
 CONSTRAINT ConstFkHist_sensorHist_refrigerador FOREIGN KEY (fk_historico_refrigerador) REFERENCES historico_status_refrigerador(id)
 );
 
+-- Views -------------------------------------------------------------------------------------------------------------------------------------
+
+-- usuárioModel
 CREATE VIEW dados_funcionario AS
 SELECT DISTINCT e.id, f.id AS id_funcionario, f.nome, f.email, f.senha FROM funcionario AS f
 JOIN registro_funcionario AS r
@@ -111,8 +119,7 @@ ON r.fk_unidade = u.id
 JOIN empresa AS e
 ON u.fk_empresa = e.id;
 
-SELECT * FROM dados_funcionario AS d WHERE d.email = '${email}' AND d.senha = '${senha}';
-
+-- usuárioModel
 CREATE VIEW unidades_acesso AS
 SELECT u.fk_empresa, r.* FROM empresa AS e
 RIGHT JOIN unidade AS u
@@ -122,7 +129,7 @@ ON u.id = r.fk_unidade
 LEFT JOIN funcionario AS f
 ON r.fk_funcionario = f.id;
 
-
+-- medidaModel
 CREATE VIEW vw_ultimos_registros AS 
 SELECT mt.temperatura, mt.dt_hora
 FROM medida_temperatura AS mt
@@ -132,7 +139,6 @@ JOIN refrigerador AS r
 ON s.fk_refrigerador = r.id
 JOIN unidade AS u
 ON r.fk_unidade = u.id;
-
 
 CREATE OR REPLACE VIEW vw_ultimos_registros AS 
 SELECT mt.temperatura AS temperatura, mt.dt_hora AS momento, DATE_FORMAT(mt.dt_hora,'%H:%i:%s') as momento_grafico, u.id AS id_unidade,
@@ -163,3 +169,207 @@ CREATE OR REPLACE VIEW vw_dados_tabela AS SELECT
                         JOIN sensor AS s2
                             ON s2.id = mt2.fk_sensor
                         WHERE s2.fk_refrigerador = r.id);
+
+CREATE OR REPLACE VIEW kpi_refrigeradores_1 AS
+  SELECT r.id, r.fk_unidade, r.nome, m.temperatura,
+        TIMESTAMPDIFF(MINUTE, m.dt_hora, NOW()) AS minutos_atras,
+        CASE
+            WHEN (SELECT x.temperatura
+                  FROM medida_temperatura x
+                  WHERE x.fk_sensor = m.fk_sensor
+                  ORDER BY x.dt_hora DESC
+                  LIMIT 1) NOT BETWEEN 2 AND 8
+            THEN 'Pendente'
+            ELSE 'Resolvido'
+        END AS status
+  FROM medida_temperatura m
+  JOIN sensor s ON s.id = m.fk_sensor
+  JOIN refrigerador r ON r.id = s.fk_refrigerador;
+
+CREATE OR REPLACE VIEW vw_alerta_temperatura as
+  SELECT r.fk_unidade, MIN(m.dt_hora) AS inicio,
+	TIMESTAMPDIFF(MINUTE, MIN(m.dt_hora), NOW()) AS minutos
+FROM medida_temperatura m
+JOIN sensor s ON s.id = m.fk_sensor
+JOIN refrigerador r ON r.id = s.fk_refrigerador
+WHERE r.fk_unidade = 1
+ AND m.temperatura NOT BETWEEN 2 AND 8
+ AND m.dt_hora > (
+	SELECT COALESCE(MAX(y.dt_hora), '1000-01-01')
+	FROM medida_temperatura y
+	WHERE y.fk_sensor = m.fk_sensor
+	AND y.temperatura BETWEEN 2 AND 8);
+
+CREATE OR REPLACE VIEW vw_alerta_temperatura AS
+SELECT 
+    r.fk_unidade,
+    MIN(m.dt_hora) AS inicio,
+    TIMESTAMPDIFF(
+        MINUTE,
+        MIN(m.dt_hora),
+        NOW()
+    ) AS minutos
+FROM medida_temperatura m
+JOIN sensor s 
+    ON s.id = m.fk_sensor
+JOIN refrigerador r 
+    ON r.id = s.fk_refrigerador
+WHERE m.temperatura NOT BETWEEN 2 AND 8
+  AND m.dt_hora > (
+      SELECT COALESCE(MAX(y.dt_hora), '1000-01-01')
+      FROM medida_temperatura y
+      WHERE y.fk_sensor = m.fk_sensor
+        AND y.temperatura BETWEEN 2 AND 8
+  )
+GROUP BY r.fk_unidade;
+
+
+
+CREATE OR REPLACE VIEW vw_ultimos_alertas AS
+SELECT r.id, r.fk_unidade, r.nome, m.temperatura,
+    TIMESTAMPDIFF(
+        MINUTE,
+        m.dt_hora,
+        NOW()
+    ) AS minutos_atras,
+
+    CASE
+        WHEN m.temperatura NOT BETWEEN 2 AND 8
+            THEN 'Pendente'
+        ELSE 'Resolvido'
+    END AS status
+
+FROM medida_temperatura m
+JOIN sensor s
+    ON s.id = m.fk_sensor
+JOIN refrigerador r
+    ON r.id = s.fk_refrigerador
+WHERE m.id = (
+    SELECT x.id
+    FROM medida_temperatura x
+    WHERE x.fk_sensor = m.fk_sensor
+    ORDER BY x.dt_hora DESC, x.id DESC
+    LIMIT 1
+);
+
+
+
+-- medidaModel ======================================================================================================================================================================
+CREATE VIEW vw_captura_horario AS
+	SELECT m.temperatura, TIME(m.dt_hora) AS Horario, m.fk_sensor, r.fk_unidade
+		FROM refrigerador AS r
+		    JOIN sensor AS s
+			    ON s.fk_refrigerador = r.id
+		    JOIN medida_temperatura AS m
+			    ON m.fk_sensor = s.id;
+
+SELECT * FROM vw_captura_horario 
+    WHERE fk_sensor = ${fkSensor}
+        AND fk_unidade = ${fkUnidade}
+			ORDER BY Horario DESC LIMIT 7;
+
+
+
+-- COLUNA REFRIGERADOR ESTAVA COMO REFRIGERADORES... TA CERTO ISSO?
+CREATE OR REPLACE VIEW vw_refrigerador_unidade AS
+    SELECT 
+		r.id, r.fk_unidade, u.fk_empresa, u.titulo
+    FROM refrigerador r JOIN unidade u ON r.fk_unidade = u.id; 
+
+SELECT * FROM vw_refrigerador_unidade 
+    WHERE fk_unidade = ${fkUnidade};
+
+
+
+CREATE VIEW vw_temperatura_alerta AS
+	SELECT MAX(m.temperatura) AS MAX, 
+		MIN(m.temperatura) AS MIN, 
+		COUNT(CASE WHEN m.temperatura > 8 OR m.temperatura < 2 THEN 1 END) AS fora, 
+        COUNT(CASE WHEN m.temperatura <= 8 AND m.temperatura >=2 THEN 1 END) AS dentro,
+        r.fk_unidade,
+        m.fk_sensor
+        FROM refrigerador AS r
+		    JOIN sensor AS s
+			    ON s.fk_refrigerador = r.id
+		    JOIN medida_temperatura AS m
+			    ON m.fk_sensor = s.id
+                    WHERE (DAY(m.dt_hora) = DAY(NOW()) 
+                    AND MONTH(m.dt_hora) = MONTH(NOW())
+                    AND YEAR(m.dt_hora) = YEAR(NOW()))
+					    GROUP BY r.fk_unidade, m.fk_sensor;
+
+SELECT * FROM vw_temperatura_alerta
+	WHERE fk_sensor = ${fkSensor}
+        AND fk_unidade = ${fkUnidade};
+
+
+
+CREATE VIEW vw_alertas AS
+	SELECT a.tipo_alerta AS 'Alerta', 
+		m.temperatura AS 'Temperatura', 
+        TIME(m.dt_hora) AS 'Hora',
+        DAY(m.dt_hora) AS 'Dia', 
+        MONTH(m.dt_hora) AS 'Mês', 
+        YEAR(m.dt_hora) AS 'Ano',
+        fk_sensor,
+        fk_unidade
+	    FROM alerta a  
+            JOIN medida_temperatura m 
+	        	ON a.fk_medida = m.id 
+            JOIN sensor s 
+                ON m.fk_sensor = s.id
+            JOIN refrigerador r
+                ON s.fk_refrigerador = r.id
+                    WHERE (DAY(m.dt_hora) = DAY(now()) 
+                    AND MONTH(m.dt_hora) = MONTH(now()) 
+                    AND  YEAR(m.dt_hora) = YEAR(now()));
+
+SELECT * FROM vw_alertas
+	WHERE fk_sensor = ${fkSensor} AND fk_unidade = ${fkUnidade};
+
+
+
+CREATE VIEW vw_refrigerador_alerta AS
+	SELECT r.nome AS 'Refrigerador',
+		a.tipo_alerta AS 'Alerta',
+		m.temperatura As 'Temperatura',
+		TIME(m.dt_hora) AS 'Hora',
+		DAY(m.dt_hora) AS 'Dia',
+		MONTH(m.dt_hora) AS 'Mês',
+		YEAR(m.dt_hora) AS 'Ano',
+        r.fk_unidade
+		FROM alerta a 
+			JOIN medida_temperatura m 
+				ON a.fk_medida = m.id
+			JOIN sensor s 
+				ON m.fk_sensor = s.id
+			JOIN refrigerador r
+				ON s.fk_refrigerador = r.id
+					ORDER BY m.dt_hora DESC;
+
+SELECT * FROM vw_refrigerador_alerta WHERE fk_unidade = ${fkUnidade};
+
+-- usuarioeModel ====================================================================================================================================================================
+
+CREATE VIEW vw_dados_usuario AS SELECT * FROM dados_funcionario d;
+
+CREATE VIEW vw_funcionario_empresa AS SELECT * FROM unidades_acesso d;
+
+CREATE VIEW vw_unidades AS
+    SELECT r.id, r.fk_unidade 
+        FROM empresa e
+        JOIN unidade AS u
+            ON u.fk_empresa = e.id
+        JOIN refrigerador AS r
+            ON r.fk_unidade = u.id;
+
+CREATE VIEW vw_empresa_unidade AS
+    SELECT u.id AS 'unidadeId', 
+            e.id AS 'empresaId',
+            e.codigo_ativacao
+            FROM unidade u 
+            JOIN empresa e 
+                ON u.fk_empresa = e.id;
+
+ 
+SELECT * FROM vw_empresa_unidade WHERE codigo_ativacao = '${codigo_ativacao}';
