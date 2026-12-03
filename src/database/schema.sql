@@ -167,6 +167,89 @@ CREATE OR REPLACE VIEW vw_dados_tabela AS SELECT
                             ON s2.id = mt2.fk_sensor
                         WHERE s2.fk_refrigerador = r.id);
 
+CREATE OR REPLACE VIEW kpi_refrigeradores_1 AS
+  SELECT r.id, r.fk_unidade, r.nome, m.temperatura,
+        TIMESTAMPDIFF(MINUTE, m.dt_hora, NOW()) AS minutos_atras,
+        CASE
+            WHEN (SELECT x.temperatura
+                  FROM medida_temperatura x
+                  WHERE x.fk_sensor = m.fk_sensor
+                  ORDER BY x.dt_hora DESC
+                  LIMIT 1) NOT BETWEEN 2 AND 8
+            THEN 'Pendente'
+            ELSE 'Resolvido'
+        END AS status
+  FROM medida_temperatura m
+  JOIN sensor s ON s.id = m.fk_sensor
+  JOIN refrigerador r ON r.id = s.fk_refrigerador;
+
+  SELECT r.fk_unidade, MIN(m.dt_hora) AS inicio,
+	TIMESTAMPDIFF(MINUTE, MIN(m.dt_hora), NOW()) AS minutos
+FROM medida_temperatura m
+JOIN sensor s ON s.id = m.fk_sensor
+JOIN refrigerador r ON r.id = s.fk_refrigerador
+WHERE r.fk_unidade = 1
+ AND m.temperatura NOT BETWEEN 2 AND 8
+ AND m.dt_hora > (
+	SELECT COALESCE(MAX(y.dt_hora), '1000-01-01')
+	FROM medida_temperatura y
+	WHERE y.fk_sensor = m.fk_sensor
+	AND y.temperatura BETWEEN 2 AND 8);
+
+CREATE OR REPLACE VIEW vw_alerta_temperatura AS
+SELECT 
+    r.fk_unidade,
+    MIN(m.dt_hora) AS inicio,
+    TIMESTAMPDIFF(
+        MINUTE,
+        MIN(m.dt_hora),
+        NOW()
+    ) AS minutos
+FROM medida_temperatura m
+JOIN sensor s 
+    ON s.id = m.fk_sensor
+JOIN refrigerador r 
+    ON r.id = s.fk_refrigerador
+WHERE m.temperatura NOT BETWEEN 2 AND 8
+  AND m.dt_hora > (
+      SELECT COALESCE(MAX(y.dt_hora), '1000-01-01')
+      FROM medida_temperatura y
+      WHERE y.fk_sensor = m.fk_sensor
+        AND y.temperatura BETWEEN 2 AND 8
+  )
+GROUP BY r.fk_unidade;
+
+
+
+CREATE OR REPLACE VIEW vw_ultimos_alertas AS
+SELECT r.id, r.fk_unidade, r.nome, m.temperatura,
+    TIMESTAMPDIFF(
+        MINUTE,
+        m.dt_hora,
+        NOW()
+    ) AS minutos_atras,
+
+    CASE
+        WHEN m.temperatura NOT BETWEEN 2 AND 8
+            THEN 'Pendente'
+        ELSE 'Resolvido'
+    END AS status
+
+FROM medida_temperatura m
+JOIN sensor s
+    ON s.id = m.fk_sensor
+JOIN refrigerador r
+    ON r.id = s.fk_refrigerador
+WHERE m.id = (
+    SELECT x.id
+    FROM medida_temperatura x
+    WHERE x.fk_sensor = m.fk_sensor
+    ORDER BY x.dt_hora DESC, x.id DESC
+    LIMIT 1
+);
+
+
+
 -- medidaModel ======================================================================================================================================================================
 CREATE VIEW vw_captura_horario AS
 	SELECT m.temperatura, TIME(m.dt_hora) AS Horario, m.fk_sensor, r.fk_unidade

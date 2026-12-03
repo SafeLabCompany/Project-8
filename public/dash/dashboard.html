@@ -201,7 +201,6 @@
     let tabela = false;
     let grafico = true;
     let proximaAtualizacao;
-    let unidades = []
 
     function gerarItem(idUnidade){
       fetch(`/medidas/tabela/${idUnidade}`).then(function(response){
@@ -239,6 +238,8 @@
     }
 
     function obterDados(idUnidade, idRefrigerador) {
+      idUnidade = 1;
+      idRefrigerador = 1;
       fetch(`/medidas/ultima/tempo-real/${idUnidade}/${idRefrigerador}`)
         .then(function (response) {
           if (response.ok) {
@@ -274,7 +275,7 @@
         document.getElementById('botao_alternar').innerHTML = `<span>Alternar para visualização em tabela</span>`
       }
     }
-  
+
     function adicionarUnidades() {
       let qtd_unidades = [];
       qtd_unidades.push(sessionStorage.unidades);
@@ -288,30 +289,30 @@
       }
       atualizarRefrigeradores(slc_unidade.value)
     }
+  
 
     function atualizarRefrigeradores(unidadeEscolhida) {
       let refrigeradores_unidade = [];
       refrigeradores_unidade.push(sessionStorage.refrigeradores);
       let refrigeradores = JSON.parse(refrigeradores_unidade);
-      let idUnidade = parseInt(unidadeEscolhida)
-      let numId = unidades.indexOf(idUnidade)
+      let idUnidade = unidadeEscolhida
 
       document.getElementById("div_exibir_grafico").innerHTML = "";
-      for (let i = 1; i <= refrigeradores[numId].length; i++) {
+      for (let i = 1; i <= refrigeradores[idUnidade - 1].length; i++) {
         
 
         document.getElementById("div_exibir_grafico").innerHTML +=
           `<div class="refrigerador">
         <div class='titulo-card'>
           <div style='margin-left: 6px;'>
-            Refrigerador - ${refrigeradores[numId][i-1]}
+            Refrigerador - ${i}
           </div>
           <div style='margin-right: 6px;'></div>
         </div>
-          <canvas class="refrigerador" id="refrigerador-${refrigeradores[numId][i-1]}"></canvas>
+          <canvas class="refrigerador" id="refrigerador-${refrigeradores[idUnidade-1][i-1]}"></canvas>
         </div>`;
 
-       obterDadosGrafico(idUnidade, refrigeradores[numId][i-1]);
+       obterDadosGrafico(idUnidade, refrigeradores[idUnidade-1][i-1]);
       }
     }
 
