@@ -59,11 +59,17 @@
                 <label>
                     <h3>Email:</h3>
                 </label>
-                <input class="LocalDeInsert" type="text" id="ipt_LoginEmail" style="text-align: center;">
-                <label>
-                    <h3>Senha:</h3>
-                </label>
-                <input class="LocalDeInsert" type="password" id="ipt_LoginSenha" style="text-align: center;">
+                <input class="LocalDeInsert" type="text" id="ipt_LoginEmail">
+                <div class="containerSenha">
+                    <label for="ipt_LoginSenha">
+                        <h3>Senha:</h3>
+                    </label>
+
+                    <a onclick="mudar_exibicao()">
+                        <img id="img_olho" src="../assets/cadastro/olho.png" alt="">
+                    </a>
+                </div>
+                <input class="LocalDeInsert" type="password" id="ipt_LoginSenha">
             </div>
             <div id="msg_erro"></div><br>
             <div>
@@ -97,11 +103,17 @@
             </div>
         </div>
 
-
         <dialog id="contato_popup">
-            <h2>Olá!</h2>
-            <p>Este é um pop-up simples.</p>
-            <button onclick="contato_popup.close()">Fechar</button>
+            <div id="header_popup">
+                <h2 id="texto_header_popup">Entre em contato conosco</h2>
+                <button id="botao_popup" onclick="contato_popup.close()">X</button>
+            </div>
+            <div id="div_popup">
+                Insira o seu e-mail:<p><input type="text" id="ipt_email_empresa"></p>
+                Assunto: <p><input type="text" id="ipt_assunto_popup"></p>
+                Texto: <p><input type="text" id="ipt_texto_popup"></p>
+                <button id="enviar_popup">Enviar e-mail</button>
+            </div>
         </dialog>
 
 
@@ -118,6 +130,16 @@
     </footer>
 
     <script>
+        function mudar_exibicao() {
+            if (ipt_LoginSenha.type == 'password') {
+                ipt_LoginSenha.type = 'text'
+                img_olho.src = '../assets/cadastro/olhofechado.png'
+            } else {
+                ipt_LoginSenha.type = 'password'
+                img_olho.src = '../assets/cadastro/olho.png'
+            }
+        }
+
         function EntrarLogin() {
             var ax_Email = ipt_LoginEmail.value;
             var ax_Senha = ipt_LoginSenha.value;
