@@ -143,7 +143,7 @@ function cadastrar(req, res) {
   )}
     }
 
-    function salvar(req, res){
+  function salvar(req, res){
   var nome = req.body.NomeCompleto;
   var email = req.body.EmailAlterado;
   var senha = req.body.SenhaAlterado;

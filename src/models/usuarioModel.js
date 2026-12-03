@@ -36,8 +36,8 @@ function cadastrar(nome, email, senha, cpf) {
 function correlacionar(fk_unidade, fk_funcionario) {
 console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function cadastrar(): ", fk_unidade,fk_funcionario);
 
-var instrucaoSql = `INSERT INTO registro_funcionario (fk_unidade, fk_funcionario) Values
-(${fk_unidade}, ${fk_funcionario})`
+var instrucaoSql = `INSERT INTO registro_funcionario (nivel, fk_unidade, fk_funcionario) Values
+(2, ${fk_unidade}, ${fk_funcionario})`
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
@@ -46,7 +46,7 @@ var instrucaoSql = `INSERT INTO registro_funcionario (fk_unidade, fk_funcionario
 function AtivarCodigo(codigo_ativacao) {
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function codig_ativacao(): ", codigo_ativacao);
 
-    var instrucaoSql = `SELECT * FROM vw_empresa_unidade WHERE codigo_ativacao = '${codigo_ativacao};`;
+    var instrucaoSql = `SELECT e.*, u.Id as unidadeId FROM empresa e JOIN unidade u ON e.id = u.fk_empresa WHERE e.codigo_ativacao = '${codigo_ativacao}' LIMIT 1;`;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);

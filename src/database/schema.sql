@@ -267,11 +267,6 @@ CREATE VIEW vw_captura_horario AS
 		    JOIN medida_temperatura AS m
 			    ON m.fk_sensor = s.id;
 
-SELECT * FROM vw_captura_horario 
-    WHERE fk_sensor = ${fkSensor}
-        AND fk_unidade = ${fkUnidade}
-			ORDER BY Horario DESC LIMIT 7;
-
 
 
 -- COLUNA REFRIGERADOR ESTAVA COMO REFRIGERADORES... TA CERTO ISSO?

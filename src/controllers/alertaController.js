@@ -2,7 +2,7 @@ var alertaModel = require("../models/alertaModel");
 
 function buscarKPI(req, res) {
   const idUnidade = req.params.idUnidade
-  alertaModel.buscarKPISelect(idUnidade).then((resultados)=>{
+  alertaModel.buscarKPISelect(idUnidade).then( (resultados) => {
     if (!resultados || resultados.length == 0) {
         return res.status(404).json({ message: "Nenhum dado retornado" });
       }
