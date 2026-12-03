@@ -121,12 +121,13 @@ function cadastrar(req, res) {
   function verificar(req, res){
 
     let CPFF = req.body.Cpff;
+    let UNIDADE = req.body.unidades;
 
     if(CPFF == undefined){
       res.status(400).send("CPF não encontrado");
     }else {
       usuarioModel
-      .verificar(CPFF)
+      .verificar(CPFF, UNIDADE)
       .then(function (resultado) {
         if (resultado.length == 1) {
            res.json(resultado)
@@ -180,32 +181,24 @@ function cadastrar(req, res) {
   }
   )}
   }
+
   function salvarAdm(req, res){
-  var nome = req.body.NomeCompleto;
-  var email = req.body.EmailAlterado;
-  var senhanova = req.body.SenhaAlterado;
-  var senhaAntiga = req.body.senhaAntigaAlterado;
-  var cpf = req.body.Cpf;
+
+  var UNIDADE = req.body.Unidade;
+  var id = req.body.idUsuario;
   var permissao = req.body.Permissao;
 
-
   // Faça as validações dos valores
-  if (nome == undefined) {
+  if (UNIDADE == undefined) {
     res.status(400).send("Seu nome está undefined!");
-  } else if (email == undefined) {
-    res.status(400).send("Seu email está undefined!");
-  } else if (senhanova == undefined) {
-    res.status(400).send("Sua senha está undefined!");
-  } else if(senhanova == senhaAntiga) {
-    res.status(400).send("A senha já foi utilizada")
-  } else if(cpf == undefined){
-    res.status(400).send("Cpf inválido")
+  } else if (id == undefined) {
+    res.status(400).send("Seu idUsuario está undefined!");
   } else if (permissao == undefined) {
-  res.status(400).send("Permissão não informada!");
+    res.status(400).send("Sua senha está undefined!");
   } else {
 
     usuarioModel
-      .salvarAdm(cpf, senhanova, permissao)
+      .salvarAdm(id, permissao, UNIDADE)
       .then(function (resultado) {
         if (resultado.length == 1) {
            res.json(resultado)

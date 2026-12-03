@@ -71,7 +71,7 @@
           </div>
 
           <div id="user-logout" class="btn-href">
-            <a href="../index.html" style="display: flex;">
+            <a onclick="limparSessao()" style="display: flex;">
               <h2>Logout</h2>
               <img class="btn-img" src="../assets/dash/user-area/log-out.svg" alt="">
             </a>
@@ -91,10 +91,8 @@
             <span id="texto-config">Configurações de usuários</span>
           </div>
 
-          <div class="navegacao-config">
+          <div id="nav_config" class="navegacao-config">
             <span class="navegacao-config-item-selecionado">Conta Pessoal</span>
-             <span class="navegacao-config-item"><a href="administracao.html">Administração de
-                Usuários</a></span>
           </div>
 
           <div id="campos-input">
@@ -162,9 +160,16 @@
 
   <script data-jsd-embedded data-key="bd591ff5-22ca-4553-ae22-7d6d8abd0e10"
     data-base-url="https://jsd-widget.atlassian.com" src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
-
+<script src="../sessao.js"></script>
   <script>
     let ValidarCadastro = 0;
+
+    if(sessionStorage.nivel_id.includes(3)){
+      nav_config.innerHTML += `
+      <span class="navegacao-config-item"><a href="administracao.html">Administração de
+      Usuários</a></span>
+      `
+    }
 
     function Validar() {
 

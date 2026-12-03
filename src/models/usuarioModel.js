@@ -11,11 +11,11 @@ function autenticar(email, senha) {
 
 function autenticarUnidadesAcesso(fkEmpresa, id_funcionario) {
     console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function entrar(): ", fkEmpresa)
-    var instrucaoSql = `SELECT * FROM unidades_acesso AS d WHERE d.fk_empresa = ${fkEmpresa} AND d.fk_funcionario = ${id_funcionario};`
+    var instrucaoSql = `SELECT * FROM unidades_acesso AS d WHERE d.fk_empresa = ${fkEmpresa} AND d.fk_funcionario = ${id_funcionario} AND nivel > 1;`
     return database.executar(instrucaoSql);
 }
 
-function autenticarRefrigeradoresUnidades(fkEmpresa) {
+function autenticarRefrigeradoresUnidades(fkEmpresa, idFuncionario) {
     var instrucaoSql = `SELECT
 	r.id,
     r.fk_unidade
@@ -75,22 +75,19 @@ function salvar(idFuncionario, senha) {
 
 function verificar(CPFF){
      var instrucaoSql = `
-        SELECT cpf FROM funcionario
+        SELECT id FROM funcionario
         WHERE cpf = '${CPFF}';
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
-function salvarAdm(cpf, senha, permissao){
+function salvarAdm(idUsuario, permissao, unidade){
    var instrucaoSql = `
-        UPDATE funcionario AS f
-        JOIN registro_funcionario AS r
-            ON r.fk_funcionario = f.id
-        SET 
-            f.senha = '${senha}',
-            r.nivel = ${permissao}
-        WHERE f.cpf = '${cpf}';
+        UPDATE registro_funcionario
+        SET
+            nivel = ${permissao}
+        WHERE fk_funcionario = ${idUsuario} AND fk_unidade = ${unidade};
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);

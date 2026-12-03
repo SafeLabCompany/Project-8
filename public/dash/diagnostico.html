@@ -72,7 +72,7 @@
           </div>
 
           <div id="user-logout" class="btn-href">
-            <a href="../index.html" style="display: flex;">
+            <a onclick="limparSessao()" style="display: flex;">
               <h2>Logout</h2>
               <img class="btn-img" src="../assets/dash/user-area/log-out.svg" alt="">
             </a>
@@ -157,6 +157,7 @@
   </div>
 
 </body>
+<script src="../sessao.js"></script>
 <script>
 
   let listaTemperatura = []
@@ -187,7 +188,7 @@ console.log(lista_refrigeradores)
   let conteudo1 = ''
 
   for (let a = 0; a < lista_unidades.length; a++) {
-    conteudo1 += `<option value="${lista_unidades[a]}">Unidades ${a + 1}</option>`
+    conteudo1 += `<option value="${lista_unidades[a]}">Unidades ${lista_unidades[a]}</option>`
     // conteudo += `<option value="${lista_unidades[a]}">Refrigerador ${a+1}</option>`
 
     let conteudo = ''
