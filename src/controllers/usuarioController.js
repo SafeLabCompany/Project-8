@@ -21,7 +21,7 @@ function autenticar(req, res) {
           var idFuncionario = resultadoAutenticar[0].id_funcionario;
           usuarioModel.autenticarUnidadesAcesso(fkEmpresa, idFuncionario)
             .then(function (resultadoUnidades) {
-              usuarioModel.autenticarRefrigeradoresUnidades(fkEmpresa)
+              usuarioModel.autenticarRefrigeradoresUnidades(fkEmpresa, idFuncionario)
                 .then(function (resultadoRefrigeradores) {
                   res.json({
                     email: resultadoAutenticar[0].email,

@@ -16,12 +16,19 @@ function autenticarUnidadesAcesso(fkEmpresa, id_funcionario) {
 }
 
 function autenticarRefrigeradoresUnidades(fkEmpresa) {
-    var instrucaoSql = `SELECT r.id, r.fk_unidade FROM empresa AS e
-                        JOIN unidade AS u
-                        ON u.fk_empresa = e.id
-                        JOIN refrigerador AS r
-                        ON r.fk_unidade = u.id
-                        WHERE e.id = ${fkEmpresa} ORDER BY r.fk_unidade;`
+    var instrucaoSql = `SELECT
+	r.id,
+    r.fk_unidade
+FROM unidade u
+INNER JOIN empresa e
+    ON u.fk_empresa = e.id
+INNER JOIN registro_funcionario rf
+    ON rf.fk_unidade = u.id
+INNER JOIN refrigerador r
+    ON r.fk_unidade = u.id
+WHERE e.id = ${fkEmpresa}
+  AND rf.fk_funcionario = ${idFuncionario}
+  AND rf.nivel > 1;`
     return database.executar(instrucaoSql);
 }
 
