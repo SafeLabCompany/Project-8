@@ -20,10 +20,15 @@ function buscarPermanencia(req, res) {
 }
 
 function buscarMedidasEmTempoReal(req, res) {
-    var sensor = req.body.idSensor;
-    var unidade = req.body.idUnidade;
+
+    var refrigerador = req.params.idRefrigerador;
+    console.log('Id do refrigerador no controller')
+    console.log(refrigerador)
+    var unidade = req.params.idUnidade;
     console.log(`Recuperando medidas em tempo real`);
-    medidaModel.buscarMedidasEmTempoReal(sensor, unidade).then(function (resultado) {
+
+    medidaModel.buscarMedidasEmTempoReal(refrigerador, unidade).then(function (resultado) {
+    
         if (resultado.length > 0) {
             res.json(resultado)
         } else {
@@ -38,11 +43,12 @@ function buscarMedidasEmTempoReal(req, res) {
 
 function buscarAlertas(req, res) {
     var sensor = req.body.idSensor;
+    var sensor = req.body.idSensor;
     var unidade = req.body.idUnidade;
     console.log(`Recuperando medidas em tempo real`);
-
-    medidaModel.buscarAlertas(sensor, unidade).then(function (resultado) {
+    medidaModel.buscarAlertas(sensor,unidade).then(function (resultado){
         if (resultado.length > 0) {
+            res.json(resultado)
             res.json(resultado)
         } else {
             res.status(204).send("Nenhum resultado encontrado!")
@@ -56,23 +62,45 @@ function buscarAlertas(req, res) {
 
 function buscarAlertasUnidade(req, res) {
     var unidade = req.body.idUnidade;
-    medidaModel.buscarAlertasUnidades(unidade).then(function (resultado) {
+    medidaModel.buscarAlertasUnidades(unidade).then(function(resultado){
         if (resultado.length > 0) {
-            res.json(resultado);
+      res.json(resultado);
+    } else {
+      res.json(resultado = []);
+    }
+  }).catch(function (erro) {
+    console.log(erro);
+    res.status(500).json(erro.sqlMessage);
+  });
+}
+
+function buscarUltimaMedida(req, res) {
+    const limite_linhas = 1;
+
+    var idRefrigerador = req.params.idRefrigerador;
+    var idUnidade = req.params.idUnidade;
+
+    console.log(`Recuperando as ultimas ${limite_linhas} medidas`);
+
+    medidaModel.buscarUltimasMedidas(idUnidade, idRefrigerador, limite_linhas).then(function (resultado) {
+        if (resultado.length > 0) {
+            res.status(200).json(resultado);
         } else {
-            res.json(resultado = []);
+            res.status(204).send("Nenhum resultado encontrado!")
         }
     }).catch(function (erro) {
         console.log(erro);
+        console.log("Houve um erro ao buscar as ultimas medidas.", erro.sqlMessage);
         res.status(500).json(erro.sqlMessage);
     });
 }
 
+function buscarUltimasMedidas(req, res) {
 
-function buscarUltimaMedida(req, res) {
-    const limite_linhas = 1;
-    var idRefrigerador = req.params.idUnidade;
-    var idUnidade = req.params.idRefrigerador;
+    const limite_linhas = 7;
+
+    var idRefrigerador = req.params.idRefrigerador;
+    var idUnidade = req.params.idUnidade;
 
     console.log(`Recuperando as ultimas ${limite_linhas} medidas`);
 
@@ -142,14 +170,12 @@ function buscarUltimasMedidas(req, res) {
     });
 }
 
-
 module.exports = {
+    buscarMedidasEmTempoReal,
+    buscarUltimasMedidas,
+    buscarDadosTabela,
+    buscarAlertasUnidade,
     buscarPermanencia,
     buscarAlertas,
-    buscarAlertasUnidade,
-    buscarMedidasEmTempoReal,
-    buscarUltimaMedida,
-    buscarDadosTabela,
-    buscarTemperaturaUnidade,
-    buscarUltimasMedidas
+    buscarUltimaMedida
 }
