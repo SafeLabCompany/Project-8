@@ -11,6 +11,14 @@ function buscarTemperatura(fkUnidade) {
   return database.executar(instrucaoSql)
 }
 
+function buscarUltimasMedidas(idUnidade, idRefrigerador, limite_linhas) {
+
+    var instrucaoSql = `select * from vw_ultimos_registros WHERE id_unidade = ${idUnidade} AND id_refrigerador = ${idRefrigerador} ORDER BY momento DESC LIMIT ${limite_linhas};`
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 function buscarMedidasEmTempoReal(fkSensor, fkUnidade) {
 
     var instrucaoSql = `SELECT m.temperatura, TIME(m.dt_hora) as Horario FROM refrigerador AS r
@@ -88,5 +96,6 @@ module.exports = {
     buscarPermanencia,
     buscarAlertas,
     buscarAlertasUnidades,
-    buscarTemperatura
+    buscarTemperatura,
+    buscarUltimasMedidas
 }

@@ -7,6 +7,10 @@ router.get("/ultimas/:idUnidade/:idRefrigerador", function (req, res) {
     medidaController.buscarUltimasMedidas(req, res);
 });
 
+router.get("/ultima/:idUnidade/:idRefrigerador", function (req, res) {
+    medidaController.buscarUltimaMedida(req, res);
+});
+
 router.post("/tempo-real", function ( req, res) {
     medidaController.buscarMedidasEmTempoReal( req,res);
 })

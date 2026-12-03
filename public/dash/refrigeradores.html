@@ -298,13 +298,11 @@
     }
 
     for(let i = 0; i <= refrigeradores[select.value - 1].length -1; i++){
-      alert(refrigeradores[select.value -1])
-      alert(refrigeradores[select.value - 1][0])
-      alert(refrigeradores[select.value - 1][1])
       select_refrigerador.innerHTML += `<option value="${refrigeradores[select.value - 1][i]}">Refrigerador ${refrigeradores[select.value - 1][i]}</option>`
     }
 
     temperaturaAtual(select.value)
+    obterDadosGrafico(select.value, select_refrigerador.value)
   }
 
   function temperaturaAtual(idUnidade) {
@@ -327,22 +325,161 @@
               indices_refrigeradores.push(indice_refrigerador);
             }
 
-            plotarGrafico(temperaturas_refrigeradores, idUnidade)
+            plotarGraficoBarras(temperaturas_refrigeradores, idUnidade)
           })
         }
       })
     
   }
 
-    function plotarGrafico(resposta, idUnidade) {
+  
+
+  function obterDadosGrafico(idUnidade, idRefrigerador) {
+      
+
+      fetch(`/medidas/ultimas/${idUnidade}/${idRefrigerador}`, { cache: "no-store" })
+        .then(function (response) {
+          if (response.status == 200) {
+            response.json().then(function (resposta) {
+              console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+              
+
+              plotarGraficoLinha(resposta, idUnidade, idRefrigerador);
+            });
+          } else {
+            console.error("Nenhum dado encontrado ou erro na API");
+          }
+        })
+        .catch(function (error) {
+          console.error(
+            `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
+          );
+        });
+    }
+
+  function plotarGraficoLinha(resposta, idUnidade, refrigerador) {
 
       // Criando estrutura para plotar gráfico - labels
       let labels = [];
       let valoresTemperatura = [];
 
-      
-
       // Criando estrutura para plotar gráfico - dados
+    
+      // Inserindo valores recebidos em estrutura para plotar o gráfico
+      for (i = 0; i < resposta.length; i++) {
+        var registro = resposta[i];
+        labels.push(registro.momento_grafico);
+        valoresTemperatura.push(registro.temperatura);
+      }
+
+      let dados = {
+        labels: labels,
+        datasets: [
+          {
+            label: "temperatura",
+            borderColor: "#558acb",
+            backgroundColor: "cyan",
+            borderWidth: 2,
+            data: valoresTemperatura,
+          },
+          {
+            label: "Limite mínimo (2°C)",
+            borderColor: "red",
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            data: [
+              2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+            ],
+          },
+          {
+            label: "Limite máximo (8°C)",
+            borderColor: "red",
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            data: [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+          },
+        ],
+      };
+
+      console.log("----------------------------------------------");
+      console.log(labels);
+      console.log(dados.datasets);
+      console.log("----------------------------------------------");
+
+      // Criando estrutura para plotar gráfico - config
+      const config = {
+        type: "line",
+        data: dados,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+        },
+      };
+
+      console.log(`${JSON.stringify(dados.labels.length - 1)}`)
+      console.log(`${JSON.stringify([dados.labels[dados.labels.length - 1]])}`)
+
+      // Adicionando gráfico criado em div na tela
+      let historico_temp = new Chart(
+        document.getElementById(`historico-temp`),
+        config,
+      );
+
+      setTimeout(() => atualizarGraficoLinha(idUnidade, refrigerador, dados, historico_temp), 2000);
+
+    }
+
+    function atualizarGraficoLinha(idUnidade, idRefrigerador, dados, historico_temp) {
+      fetch(`/medidas/ultima/${idUnidade}/${idRefrigerador}`, { cache: "no-store" })
+        .then(function (response) {
+          if (response.ok) {
+            response.json().then(function (novoRegistro) {
+              console.log(`Dados atuais do gráfico:`);
+              console.log(`${novoRegistro[0].momento_grafico}`);
+
+              if (
+                novoRegistro[0].momento_grafico ==
+                dados.labels[(dados.labels).length - 1]
+              ) {
+                
+              } else {
+                dados.labels.shift();
+                dados.labels.push(novoRegistro[0].momento_grafico);
+
+                dados.datasets[0].data.shift();
+                dados.datasets[0].data.push(novoRegistro[0].temperatura);
+
+                historico_temp.update();
+              }
+
+              proximaAtualizacao = setTimeout(
+                () => atualizarGraficoLinha(idUnidade, idRefrigerador, dados, historico_temp),
+                2000,
+              );
+            });
+          } else {
+            console.error("Nenhum dado encontrado ou erro na API");
+            proximaAtualizacao = setTimeout(
+              () => atualizarGraficoLinha(idUnidade, idRefrigerador, dados, historico_temp),
+              2000,
+            );
+          }
+        })
+        .catch(function (error) {
+          console.error(
+            `Erro na obtenção dos dados p/ gráfico: ${error.message}`,
+          );
+        });
+    }
+
+
+    function plotarGraficoBarras(resposta, idUnidade) {
+
+      // Criando estrutura para plotar gráfico - labels
+      let labels = [];
+      let valoresTemperatura = [];
     
       // Inserindo valores recebidos em estrutura para plotar o gráfico
       for (i = 0; i < resposta.length; i++) {
@@ -399,10 +536,10 @@
     },
   );
 
-  setTimeout(() => atualizarGrafico(idUnidade, labels, valoresTemperatura, media_refrigeradores), 2000);
+  setTimeout(() => atualizarGraficoBarra(idUnidade, labels, valoresTemperatura, media_refrigeradores), 2000);
     }
     
-    function atualizarGrafico(idUnidade, idRefrigeradores, dados, myChart) {
+    function atualizarGraficoBarra(idUnidade, idRefrigeradores, dados, myChart) {
       for(let i = 0; i <= idRefrigeradores -1; dados, myChart){
 
       
@@ -451,73 +588,7 @@
     }
 
 
-  var historico_temp = new Chart(
-    document.getElementById("historico-temp").getContext("2d"),
-    {
-      type: "line",
-      data: {
-        labels: ["00:01", "00:02", "00:03", "00:04", "00:05", "00:06"],
-        datasets: [
-          {
-            label: "temperatura",
-            borderColor: "#558acb",
-            backgroundColor: "#558acb",
-            borderWidth: 2,
-            data: [4, 5, 4, 3, 5, 6],
-          },
-          {
-            label: "Limite mínimo (2°C)",
-            borderColor: "red",
-            borderWidth: 2,
-            borderDash: [5, 5],
-            pointRadius: 0,
-            data: [2, 2, 2, 2, 2, 2],
-          },
-          {
-            label: "Limite máximo (8°C)",
-            borderColor: "red",
-            borderWidth: 2,
-            borderDash: [5, 5],
-            pointRadius: 0,
-            data: [8, 8, 8, 8, 8, 8],
-          },
-        ],
-      },
-      options: {
-        plugins: {
-          legend: {
-            position: "bottom",
-            align: "center",
-          },
-        },
-        scales: {
-          x: {
-            title: {
-              display: true,
-              text: "Horario",
-            },
-          },
-          y: {
-            min: 0,
-            max: 10,
-            title: {
-              display: true,
-              text: "Temperatura(°C)",
-            },
-          },
-        },
-      },
-      y: {
-        min: 0,
-        max: 10,
-        title: {
-          display: true,
-          text: 'Temperatura (°C)'
-        }
-      }
-    },
-  );
-
+  
  
 </script>
 
