@@ -13,8 +13,12 @@ function autenticarUnidadesAcesso(fkEmpresa, id_funcionario) {
     return database.executar(instrucaoSql);
 }
 
-function autenticarRefrigeradoresUnidades(fkEmpresa) {
-    var instrucaoSql = `SELECT * FROM vw_refrigerador_unidade WHERE id = ${fkEmpresa} ORDER BY fk_unidade;`
+function autenticarRefrigeradoresUnidades(fkEmpresa, idFuncionario) {
+    var instrucaoSql = `SELECT * FROM refrigerador_Unidade 
+    WHERE empresaId = ${fkEmpresa}
+        AND fk_funcionario = ${idFuncionario}
+        AND nivel > 1;
+;`
     return database.executar(instrucaoSql);
 }
 

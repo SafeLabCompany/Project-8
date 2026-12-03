@@ -4,7 +4,11 @@ USE safelab;
 SELECT * FROM funcionario;
 SELECT * FROM vw_dados_usuario WHERE email = 'carlos.lima@biovida.com' AND senha = 'senha123';
 SELECT * FROM vw_refrigerador_unidade;
+SELECT * FROM registro_funcionario;
 
+UPDATE FROM registro_funcionario SET nivel
+
+SELECT * FROM vw_refrigerador_unidade WHERE id = 1 ORDER BY id;
 
 -- Tabela da Empresa
 CREATE TABLE empresa (
@@ -272,9 +276,42 @@ SELECT * FROM vw_captura_horario
 
 -- COLUNA REFRIGERADOR ESTAVA COMO REFRIGERADORES... TA CERTO ISSO?
 CREATE OR REPLACE VIEW vw_refrigerador_unidade AS
-    SELECT 
-		r.id, r.fk_unidade, u.fk_empresa, u.titulo
-    FROM refrigerador r JOIN unidade u ON r.fk_unidade = u.id; 
+SELECT
+    u.id,
+    u.fk_empresa,
+    u.titulo,
+    COUNT(r.id) AS qtd_refrigeradores
+FROM unidade u
+LEFT JOIN refrigerador r
+    ON r.fk_unidade = u.id
+GROUP BY
+    u.id,
+    u.fk_empresa,
+    u.titulo;
+    
+CREATE OR REPLACE VIEW vw_refrigerador AS
+SELECT
+    u.id,
+    u.fk_empresa,
+    u.titulo,
+    COUNT(r.id) AS qtd_refrigeradores
+FROM unidade u
+LEFT JOIN refrigerador r
+    ON r.fk_unidade = u.id
+GROUP BY
+    u.id,
+    u.fk_empresa,
+    u.titulo;
+
+CREATE OR REPLACE VIEW vw_refrigerador AS 
+	SELECT r.id, r.fk_unidade FROM empresa AS e
+		JOIN unidade AS u
+		ON u.fk_empresa = e.id
+		JOIN refrigerador AS r
+		ON r.fk_unidade = u.id
+		ORDER BY r.fk_unidade;
+
+SELECT * from vw_refrigerador_unidade;
 
 SELECT * FROM vw_refrigerador_unidade 
     WHERE fk_unidade = ${fkUnidade};

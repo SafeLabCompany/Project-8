@@ -210,7 +210,7 @@
             console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
 
             document.getElementById('dados_tabela').innerHTML = "";
-            
+
             for(let i = 0; i <= resposta.length-1; i++){
               let badge = ''
               let span = ''
@@ -231,34 +231,9 @@
             </tr>
             `
             }
-            
-            
           })
         }
       })
-    }
-
-    function obterDados(idUnidade, idRefrigerador) {
-      idUnidade = 1;
-      idRefrigerador = 1;
-      fetch(`/medidas/ultima/tempo-real/${idUnidade}/${idRefrigerador}`)
-        .then(function (response) {
-          if (response.ok) {
-            response.json().then(function (resposta) {
-              console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-              return Math.random() * 6 + 2
-            });
-          } else {
-            console.error(
-              `Nenhum dado encontrado para o id ${idUnidade} ou erro na API`,
-            );
-          }
-        })
-        .catch(function (error) {
-          console.error(
-            `Erro na obtenção dos dados do refrigerador p/ gráfico: ${error.message}`,
-          );
-        });
     }
 
     function alternar_vizualizacao() {
@@ -290,30 +265,31 @@
       }
       atualizarRefrigeradores(slc_unidade.value)
     }
-  
 
-    function atualizarRefrigeradores(unidadeEscolhida) {
+
+     function atualizarRefrigeradores(unidadeEscolhida) {
       let refrigeradores_unidade = [];
       refrigeradores_unidade.push(sessionStorage.refrigeradores);
       let refrigeradores = JSON.parse(refrigeradores_unidade);
-      let idUnidade = unidadeEscolhida
+      let idUnidade = parseInt(unidadeEscolhida)
+      let numId = unidades.indexOf(idUnidade)
 
       document.getElementById("div_exibir_grafico").innerHTML = "";
-      for (let i = 1; i <= refrigeradores[idUnidade - 1].length; i++) {
-        
+      for (let i = 1; i <= refrigeradores[numId].length; i++) {
+
 
         document.getElementById("div_exibir_grafico").innerHTML +=
           `<div class="refrigerador">
         <div class='titulo-card'>
           <div style='margin-left: 6px;'>
-            Refrigerador - ${i}
+            Refrigerador - ${refrigeradores[numId][i-1]}
           </div>
           <div style='margin-right: 6px;'></div>
         </div>
-          <canvas class="refrigerador" id="refrigerador-${refrigeradores[idUnidade-1][i-1]}"></canvas>
+          <canvas class="refrigerador" id="refrigerador-${refrigeradores[numId][i-1]}"></canvas>
         </div>`;
 
-       obterDadosGrafico(idUnidade, refrigeradores[idUnidade-1][i-1]);
+       obterDadosGrafico(idUnidade, refrigeradores[numId][i-1]);
       }
     }
 

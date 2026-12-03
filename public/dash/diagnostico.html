@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
-<body onload="verificarSelect(),verificarUnidade()">
+<body onload="verificarSelect(slc_unidades.value),verificarUnidade()">
   <div id="page-container">
     <div id="main-dash">
       <div id="user-area">
@@ -213,7 +213,7 @@ console.log(lista_refrigeradores)
   const span = document.getElementById('refrigeradorSuperior')
 
   let unidade_selecionada = 0
-
+  
   function verificarUnidade() {
     let unidade_selecionada = slc_unidades.value
 
@@ -228,13 +228,9 @@ console.log(lista_refrigeradores)
   }
 
   function obterDadosGrafico(Sensor, Unidade) {
-    fetch(`/medidas/tempo-real`, {
-      method: "POST",
+    fetch(`/medidas/tempo-real/${Unidade}/${Sensor}`, {
+      method: "GET",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        idUnidade: Unidade,
-        idSensor: Sensor
-      })
     })
       .then(function (resposta) {
         if (resposta.ok) {
