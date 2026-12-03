@@ -96,14 +96,14 @@
           <label for="ipt_CadastroNome">
             <h3>Nome:</h3>
           </label>
-          <input type="text" class="LocalDeInsert" id="ipt_CadastroNome">
+          <input type="text" class="LocalDeInsert" id="ipt_CadastroNome" maxlength="50">
         </div>
 
         <div id="email_ocultavel">
           <label for="ipt_CadastroEmail">
             <h3>Email:</h3>
           </label>
-          <input type="text" class="LocalDeInsert" id="ipt_CadastroEmail">
+          <input type="text" class="LocalDeInsert" id="ipt_CadastroEmail" maxlength="60">
         </div>
 
         <div id="cpf_ocultavel">
@@ -126,7 +126,7 @@
               </a>
             </div>
             <input type="password" class="LocalDeInsert" id="ipt_CadastroSenha" minlength="8" required
-              oninput="Validar()">
+              oninput="Validar()" maxlength="100">
           </div>
 
           <div class="Oculto" id="confirma_senha_ocultavel">
@@ -134,7 +134,7 @@
               <h3>Confirmar Senha:</h3>
             </label>
             <input type="password" class="LocalDeInsert" id="ipt_CadastroConfirmarSenha" required
-              oninput="ValidarConfirma()">
+              oninput="ValidarConfirma()" maxlength="100">
           </div>
 
           <p id="RequisitosDeSenha" class="Oculto">
