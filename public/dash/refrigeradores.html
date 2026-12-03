@@ -19,7 +19,7 @@
           <img src="../assets/dash/userIcon.svg" />
         </div>
         <div class="button-user">
-          <div class="btn-title">Fernanda</div>
+          <div class="btn-title">Monitoramento</div>
           <div class="btn-href">
             <a href="dashboard.html" class="btn-row">
               <img class="btn-img" src="../assets/dash/user-area/casa.svg" alt="Casa" />
@@ -138,7 +138,7 @@
             <div class="dash-grafico">
               <div class="dash-title">
                 <span>Histórico de Temperaturas do Refrigerador</span>
-                <select id="dash-select">
+                <select id="dash_select" onchange="obterDadosGrafico(slc_unidades.value, dash_select.value)">
                 </select>
               </div>
               <canvas id="historico-temp" style="max-height: 280px;"></canvas>
@@ -148,7 +148,9 @@
           <div id="container-direito">
             <select
               id="slc_unidades"
-              style="width: 100%; padding: 10px; background-color: #558acb; color: white; border: none; border-radius: 10px; font-size: 1.5rem; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+              style="width: 100%; padding: 10px; background-color: #558acb; color: white; border: none; border-radius: 10px; font-size: 1.5rem; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center;"
+              onchange="escopoFuncionario()"
+              >
             </select>
 
             <div class="dash-alertas">
@@ -288,13 +290,23 @@
     let indice_refrigerador = 0;
     qtd_refrigeradores.push(sessionStorage.refrigeradores);
     let refrigeradores = JSON.parse(qtd_refrigeradores);
+    var media_refrigeradores = null;
+    let historico_temp = null;
 
   function escopoFuncionario(){
+    
+
     let select = document.getElementById('slc_unidades')
-    let select_refrigerador = document.getElementById('dash-select')
+    let select_refrigerador = document.getElementById('dash_select')
+
+
+    select_refrigerador.innerHTML = "";
+
+    if(select.options.length == 0){
     for (let i = 0; i < unidades.length; i++) {
       select.innerHTML += `<option value="${unidades[i]}">Unidade ${unidades[i]}</option>`
       
+    }
     }
 
     for(let i = 0; i <= refrigeradores[select.value - 1].length -1; i++){
@@ -311,7 +323,11 @@
         if(resultado.ok){
           resultado.json().then(function(resposta){
             console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-            
+
+            temperaturas_refrigeradores = [];
+            horario_refrigeradores = [];
+            indices_refrigeradores = [];
+                      
             let idRefrigeradores = refrigeradores[idUnidade - 1]
             for(let i = 0; i <= idRefrigeradores.length -1; i++){
               for(let j = 0; j <= resposta.length -1; j++){
@@ -324,6 +340,8 @@
               }
               indices_refrigeradores.push(indice_refrigerador);
             }
+
+            
 
             plotarGraficoBarras(temperaturas_refrigeradores, idUnidade)
           })
@@ -359,11 +377,12 @@
 
   function plotarGraficoLinha(resposta, idUnidade, refrigerador) {
 
+    
+
       // Criando estrutura para plotar gráfico - labels
       let labels = [];
       let valoresTemperatura = [];
 
-      // Criando estrutura para plotar gráfico - dados
     
       // Inserindo valores recebidos em estrutura para plotar o gráfico
       for (i = 0; i < resposta.length; i++) {
@@ -422,7 +441,12 @@
       console.log(`${JSON.stringify([dados.labels[dados.labels.length - 1]])}`)
 
       // Adicionando gráfico criado em div na tela
-      let historico_temp = new Chart(
+
+      if(historico_temp){
+        historico_temp.destroy();
+      }
+
+      historico_temp = new Chart(
         document.getElementById(`historico-temp`),
         config,
       );
@@ -477,6 +501,9 @@
 
     function plotarGraficoBarras(resposta, idUnidade) {
 
+      
+      
+
       // Criando estrutura para plotar gráfico - labels
       let labels = [];
       let valoresTemperatura = [];
@@ -490,9 +517,11 @@
 
       
 
-      
+      if(media_refrigeradores){
+        media_refrigeradores.destroy();
+      }
 
-       var media_refrigeradores = new Chart(
+       media_refrigeradores = new Chart(
     document.getElementById("media_refrigeradores").getContext("2d"),
     {
       type: "bar",
