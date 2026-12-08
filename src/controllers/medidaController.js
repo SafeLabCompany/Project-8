@@ -28,8 +28,10 @@ function buscarMedidasEmTempoReal(req, res) {
     console.log(`Recuperando medidas em tempo real`);
 
     medidaModel.buscarMedidasEmTempoReal(refrigerador, unidade).then(function (resultado) {
-    
         if (resultado.length > 0) {
+            for (let i = 0; i < resultado.length; i++) {
+              resultado[i].Horario = resultado[i].Horario.slice(5)
+            }
             res.status(200).json(resultado)
         } else {
             res.status(200).json([])

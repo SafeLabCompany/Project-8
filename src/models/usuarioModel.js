@@ -8,17 +8,15 @@ function autenticar(email, senha) {
 }
 
 function autenticarUnidadesAcesso(fkEmpresa, id_funcionario) {
-    console.log("ACESSEI O USUARIO MODEL \n \n\t\t >> Se aqui der erro de 'Error: connect ECONNREFUSED',\n \t\t >> verifique suas credenciais de acesso ao banco\n \t\t >> e se o servidor de seu BD está rodando corretamente. \n\n function entrar(): ", fkEmpresa)
     var instrucaoSql = `SELECT * FROM vw_funcionario_empresa WHERE fk_empresa = ${fkEmpresa} AND fk_funcionario = ${id_funcionario};`
     return database.executar(instrucaoSql);
 }
 
 function autenticarRefrigeradoresUnidades(fkEmpresa, idFuncionario) {
-    var instrucaoSql = `SELECT * FROM refrigerador_Unidade 
-    WHERE empresaId = ${fkEmpresa}
+    var instrucaoSql = `SELECT * FROM refrigerador_unidade 
+    WHERE fk_Empresa = ${fkEmpresa}
         AND fk_funcionario = ${idFuncionario}
-        AND nivel > 1;
-;`
+        AND nivel > 1;`
     return database.executar(instrucaoSql);
 }
 

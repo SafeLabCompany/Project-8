@@ -59,12 +59,12 @@ function buscarAlertasUnidades(fkUnidade){
 }
 
 function buscarUltimosAlertas(fkUnidade, limite_linhas){
-        var instrucaoSql = `SELECT *
-                            FROM vw_ultimos_alertas
-                            WHERE fk_unidade = ${fkUnidade}
-                            ORDER BY status = 'Pendente' DESC, minutos_atras ASC
-                            LIMIT ${limite_linhas};
-                        `
+        var instrucaoSql = `
+        SELECT nome, temperatura, DATE_FORMAT(dt_hora, '%d/%m/%Y %H:%i:%s') AS data_hora
+        FROM vw_ultimos_alertas
+        WHERE fk_unidade = ${fkUnidade}
+        ORDER BY dt_hora DESC, id_alerta DESC
+        LIMIT ${limite_linhas};`
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);                        
 }
