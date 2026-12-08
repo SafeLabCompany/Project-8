@@ -13,6 +13,10 @@ html:has(:target) {
     scroll-behavior: smooth;
 }
 
+input{
+    padding-left: 10px;
+}
+
 * {
     color: #1c1c1c;
 }
@@ -42,8 +46,7 @@ header {
     flex-direction: row;
 
     min-height: 4rem;
-    /* background-color: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(10px); */
+
     background-color: #f8f9fa;
 }
 
@@ -69,16 +72,9 @@ header {
 }
 
 .link_header:hover {
-    /* background-color: #2b3b92;
-    border-color: #2b3b92;
-    border-style: solid;
-    border-width: 0.5rem;
-    border-radius: 2rem;
-    color: #f8f9fa; */
 
     text-decoration: underline;
-    transform: scale(1.25);
-    /* font-size: 1.25rem; */
+    transform: translateY(-0.2rem);
 }
 
 .menu_navegacao {
@@ -130,7 +126,6 @@ header {
         .DivLogin {
             display: flex;
             flex-direction: column;
-            align-items: left;
             padding-bottom: 2rem;
         }
 
@@ -200,7 +195,6 @@ header {
             justify-content: start;
             align-items: center;
             flex-direction: column;
-            text-align: center;
 
             h2 {
                 font-size: 2rem;
@@ -217,4 +211,110 @@ header {
         }
 
     }
+}
+
+.containerSenha {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    align-items: flex-end;
+
+    label{
+        height: fit-content;
+    }
+
+    a{
+        display: flex;
+        cursor: pointer;
+
+        img {
+            height: 1.5rem;
+        }
+    }
+}
+
+#contato_popup {
+    width: 50rem;
+    border-radius: 1rem;
+    border-color: #2b3b92;
+    border-width: 0.5rem;
+    padding: 0;
+}
+
+#botao_popup {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin-right: 1rem;
+    width: 2rem;
+    height: 2rem;
+    font-size: x-large;
+    background-color: #ff0000;
+    border-style: solid;
+    border-color: #ff0000;
+    color: white;
+
+    cursor: pointer;
+}
+
+#ipt_email_empresa {
+    width: 20rem;
+    height: 2rem;
+    border-color: #2b3b92;
+    border-style: solid;
+    border-width: 0.2rem;
+    border-radius: 0.5rem;
+}
+
+#ipt_assunto_popup {
+    width: 30rem;
+    height: 2rem;
+    border-color: #2b3b92;
+    border-style: solid;
+    border-width: 0.2rem;
+    border-radius: 0.5rem;
+}
+
+#ipt_texto_popup {
+    width: 40rem;
+    height: 9rem;
+    border-color: #2b3b92;
+    border-style: solid;
+    border-width: 0.2rem;
+    border-radius: 0.5rem;
+}
+
+#header_popup {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 50rem;
+    height: 6rem;
+    background-color: #2b3b92;
+}
+
+#texto_header_popup {
+    display: flex;
+    justify-content: center;
+    margin-left: 1rem;
+    color: white;
+}
+#div_popup{
+    margin-left: 5rem;
+    padding-top: 1rem;
+    align-self: center;
+}
+#enviar_popup{
+    display: flex;
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+    font-size: large;
+    border-radius: 0.5rem;
+    background-color: #2b3b92;
+    border-style: solid;
+    border-color: #2b3b92;
+    color: white;
 }

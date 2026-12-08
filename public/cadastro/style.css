@@ -13,6 +13,10 @@ html:has(:target) {
     scroll-behavior: smooth;
 }
 
+input {
+    padding-left: 10px;
+}
+
 * {
     color: #1c1c1c;
 }
@@ -32,14 +36,10 @@ header {
     position: sticky;
     top: 0;
     z-index: 1000;
-
     display: flex;
     justify-content: space-between;
     flex-direction: row;
-
     min-height: 4rem;
-    /* background-color: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(10px); */
     background-color: #f8f9fa;
 }
 
@@ -51,30 +51,20 @@ header {
 .texto_logo {
     display: flex;
     align-items: center;
-
     font-family: 'Montserrat';
     font-size: 2rem;
 }
 
 .link_header {
     display: inline-block;
-
     cursor: pointer;
     text-decoration: none;
     transition: all 0.3s ease;
 }
 
 .link_header:hover {
-    /* background-color: #2b3b92;
-    border-color: #2b3b92;
-    border-style: solid;
-    border-width: 0.5rem;
-    border-radius: 2rem;
-    color: #f8f9fa; */
-
     text-decoration: underline;
-    transform: scale(1.25);
-    /* font-size: 1.25rem; */
+    transform: translateY(-0.2rem);
 }
 
 .menu_navegacao {
@@ -93,8 +83,6 @@ header {
     display: flex;
     height: 41rem;
     width: 100%;
-
-
 
     .CadImagem {
         flex: 1;
@@ -115,70 +103,108 @@ header {
         height: auto;
     }
 
-
-    .AreaDoCad {
+    .DivCad {
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        width: 20rem;
         align-items: center;
         height: 100%;
-
-        .DivCad {
-            display: flex;
-            flex-direction: column;
-            align-items: left;
-            padding-bottom: .2rem;
-        }
-
-        h2 {
-            font-size: 2rem;
-            margin-bottom: 0.2rem;
-        }
-
-        h3 {
-            margin-bottom: 0.1rem;
-        }
-
-        .ButtonCad {
-            text-align: center;
-            width: 11rem;
-            font-size: 1.2rem;
-            border-radius: 5rem;
-            height: 3rem;
-            background-color: #2b3b92;
-            border-style: solid;
-            color: #f8f9fa;
-             margin-top: 10px;
-        }
-
-        .ButtonFazerLogin {
-            text-align: center;
-
-            font-size: 1rem;
-            border-radius: 5rem;
-            text-decoration: none;
-            background-color: #2b3b92;
-            border-width: .8rem;
-            border-color: #2b3b92;
-            border-style: solid;
-            color: #f8f9fa;
-            
-        }
-
-        .LocalDeInsert {
-            border-radius: 1rem;
-            height: 2rem;
-            width: 15rem;
-            border-style: solid;
-            
-        }
-
+        width: 20rem;
+        padding-bottom: .2rem;
 
     }
 
+    .DivSenha {
+        flex-direction: column;
+    }
 
+    .DivCadastroCima {
+        flex-direction: row;
 
+    }
+
+    #RequisitosDeSenha {
+        align-items: left;
+    }
+
+    #DivBotaoVoltar {
+        align-items: left;
+        width: 20rem;
+    }
+
+    #CampoDeSenha {
+        margin-top: 2.5rem;
+    }
+
+    #DivBotaoDeCadastro {
+        margin-top: 3rem;
+    }
+
+    #BotaoVoltar {
+        background: none;
+        border: none;
+        gap: .3rem;
+        margin-left: 1.5rem;
+    }
+
+    .BotaoVoltar {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .Oculto {
+        display: none
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        margin-bottom: 0.1rem;
+    }
+
+    .ButtonCad {
+        text-align: center;
+        width: 11rem;
+        font-size: 1.2rem;
+        border-radius: 5rem;
+        height: 3rem;
+        background-color: #2b3b92;
+        border-style: solid;
+        color: #f8f9fa;
+        margin-top: 10px;
+    }
+
+    .ButtonFazerLogin {
+        text-align: center;
+
+        font-size: 1rem;
+        border-radius: 5rem;
+        text-decoration: none;
+        background-color: #2b3b92;
+        border-width: .8rem;
+        border-color: #2b3b92;
+        border-style: solid;
+        color: #f8f9fa;
+
+    }
+
+    .LocalDeInsert {
+        border-radius: 1rem;
+        height: 2rem;
+        width: 15rem;
+        border-style: solid;
+
+    }
+
+    .senhaNegada {
+        border-color: red;
+    }
+
+    .senhaAceita {
+        border-color: green;
+    }
 }
 
 
@@ -216,6 +242,205 @@ header {
 
 
         }
-
     }
+}
+
+.container-etapas {
+    display: flex;
+    width: 100%;
+    height: 2rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-passos {
+    width: 100%;
+    height: 2rem;
+    display: flex;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#etapas {
+    width: 50%;
+    border-bottom: 4px solid #2b3b92;
+    font-size: 1.2rem;
+    font-weight: 800;
+
+}
+
+.containerSenha {
+    width: 92%;
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    align-items: flex-end;
+
+    label {
+        height: fit-content;
+    }
+
+    a {
+        display: flex;
+        cursor: pointer;
+
+        img {
+            height: 1.5rem;
+        }
+    }
+}
+
+.container_codigo {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    align-items: flex-end;
+
+    label {
+        height: fit-content;
+        margin-bottom: 0.2rem;
+    }
+
+    a {
+        display: flex;
+        cursor: pointer;
+        margin-bottom: 0.2rem;
+
+        img {
+            height: 1.5rem;
+        }
+    }
+}
+
+#codigo_popup {
+    width: 40rem;
+    height: 20rem;
+    border-radius: 1rem;
+    border-color: #2b3b92;
+    border-width: 0.5rem;
+    padding: 0;
+
+    #div_popup{
+        margin: 0;
+
+        width: 40rem;
+        height: 13rem;
+
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        align-items: center;
+
+
+        div{
+            width: 95%;
+            font-size: 1.25rem;
+        }
+
+        .container_texto{
+            margin: 1rem;
+            text-align: justify;
+        }
+
+        .container_contato{
+            margin: 1rem;
+            a{
+                text-decoration: underline;
+                label{
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+}
+
+#contato_popup {
+    width: 50rem;
+    border-radius: 1rem;
+    border-color: #2b3b92;
+    border-width: 0.5rem;
+    padding: 0;
+}
+
+#botao_popup {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin-right: 1rem;
+    width: 2rem;
+    height: 2rem;
+    font-size: x-large;
+    background-color: #ff0000;
+    border-style: solid;
+    border-color: #ff0000;
+    color: white;
+
+    cursor: pointer;
+}
+
+#ipt_email_empresa {
+    width: 20rem;
+    height: 2rem;
+    border-color: #2b3b92;
+    border-style: solid;
+    border-width: 0.2rem;
+    border-radius: 0.5rem;
+}
+
+#ipt_assunto_popup {
+    width: 30rem;
+    height: 2rem;
+    border-color: #2b3b92;
+    border-style: solid;
+    border-width: 0.2rem;
+    border-radius: 0.5rem;
+}
+
+#ipt_texto_popup {
+    width: 40rem;
+    height: 9rem;
+    border-color: #2b3b92;
+    border-style: solid;
+    border-width: 0.2rem;
+    border-radius: 0.5rem;
+}
+
+#header_popup {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 6rem;
+    background-color: #2b3b92;
+}
+
+#texto_header_popup {
+    display: flex;
+    justify-content: center;
+    margin-left: 1rem;
+    color: white;
+}
+
+#div_popup {
+    margin-left: 5rem;
+    padding-top: 1rem;
+    align-self: center;
+}
+
+#enviar_popup {
+    display: flex;
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+    font-size: large;
+    border-radius: 0.5rem;
+    background-color: #2b3b92;
+    border-style: solid;
+    border-color: #2b3b92;
+    color: white;
 }

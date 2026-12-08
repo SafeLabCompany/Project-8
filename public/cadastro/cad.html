@@ -28,9 +28,9 @@
     <div class="section_header">
       <nav class="menu_navegacao">
         <div style="word-spacing: 1rem;">
-          <a style="color: #2b3b92;" href="../institucional/index.html#home" class="link_header">Inicio</a>
-          <a style="color: #2b3b92;" href="../institucional/index.html#about" class="link_header">Sobre</a>
-          <a style="color: #2b3b92;" href="../institucional/index.html#simulator" class="link_header">Simulador</a>
+          <a style="color: #2b3b92;" href="../index.html#home" class="link_header">Início</a>
+          <a style="color: #2b3b92;" href="../index.html#about" class="link_header">Sobre</a>
+          <a style="color: #2b3b92;" href="../index.html#simulator" class="link_header">Simulador</a>
         </div>
       </nav>
     </div>
@@ -49,54 +49,115 @@
   <!--  ----------  -->
 
   <section id="PaginaCad" class="PaginaCad">
+    <!-- Início Imagem Esquerda -->
     <div class="CadImagem">
-      <img class="Logotipo" src="../assets/cadastro/ImagemCentralCadastro.png" alt="">
+      <img class="Logotipo" src="../assets/cadastro/ImagemCentralCadastro.png" alt="Logo Safelab">
     </div>
-    <div class="AreaDoCad">
+    <!-- Fim Imagem Esquerda -->
 
-      <div class="DivCad" style="margin-top: 2rem;">
-        <h2>Faça seu cadastro:</h2>
+    <!-- Início Campos de Cadastro -->
+    <div class="DivCad">
+      <div class="TituloCad">
+        <h2>Faça Seu Cadastro:</h2>
       </div>
 
-      <div class="DivCad">
-        <label for="ipt_CadastroCodEmpresa">
-          <h3>Código de Empresa:</h3> 
-        </label>
-        <input class="LocalDeInsert" type="text" id="ipt_CadastroCodEmpresa">
-
-        <label for="ipt_CadastroNome">
-          <h3>Nome:</h3> 
-        </label>
-        <input class="LocalDeInsert" type="text" id="ipt_CadastroNome">
-
-        <label for="ipt_CadastroEmail">
-          <h3>Email:</h3> 
-        </label>
-        <input class="LocalDeInsert" type="text" id="ipt_CadastroEmail">
-
-        <label for="ipt_CadastroCpf">
-          <h3>Cpf:</h3> 
-        </label>
-        <input class="LocalDeInsert" type="text" id="ipt_CadastroCpf">
-        
-        <label for="ipt_CadastroSenha">
-          <h3>Senha:</h3>
-        </label>
-        <input class="LocalDeInsert" type="password" id="ipt_CadastroSenha" minlength="8" required oninput="Validar()">
-        <br><div id="Mensagem_forca_senha"></div>
-
-        <label for="ipt_CadastroConfirmarSenha">
-          <h3>Confirmar Senha:</h3> 
-        </label>
-        <input class="LocalDeInsert" type="password" id="ipt_CadastroConfirmarSenha" minlength="8" required>
-
+      <!--início Botão de Retorno-->
+      <div id="DivBotaoVoltar">
+        <button onclick="Retornar()" id="BotaoVoltar" class="Oculto BotaoVoltar"><img
+            src="../assets/cadastro/BotaoVoltar.svg" alt="Botao de Retorno">
+          <b>Voltar</b>
+        </button>
+        <div class="container-passos">
+          <div class="container-etapas" id="etapas">
+            <div id="step" class="etapas-text">
+              <p id="step-frase">Passo 1/2</p>
+            </div>
+          </div>
+        </div>
       </div>
+      <!--início Botão de Retorno-->
 
-      <div>
-        <button class="ButtonCad" onclick="Cadastrar()">Cadastrar</button>
+      <!--Início Inputs-->
+      <div class="DivInputs">
+        <div id="codEmpresa_ocultavel">
+          <div class="container_codigo">
+            <label for="ipt_CadastroCodEmpresa">
+              <h3>Código de Empresa:</h3>
+            </label>
+
+            <a onclick="codigo_popup.showModal()">
+              <img src="../assets/dash/icone_i.png" alt="">
+            </a>
+          </div>
+          <input type="text" class="LocalDeInsert" id="ipt_CadastroCodEmpresa">
+        </div>
+
+        <div id="nome_ocultavel">
+          <label for="ipt_CadastroNome">
+            <h3>Nome:</h3>
+          </label>
+          <input type="text" class="LocalDeInsert" id="ipt_CadastroNome" maxlength="50">
+        </div>
+
+        <div id="email_ocultavel">
+          <label for="ipt_CadastroEmail">
+            <h3>Email:</h3>
+          </label>
+          <input type="text" class="LocalDeInsert" id="ipt_CadastroEmail" maxlength="60">
+        </div>
+
+        <div id="cpf_ocultavel">
+          <label for="ipt_CadastroCpf">
+            <h3>CPF:</h3>
+          </label>
+          <input type="text" inputmode="numeric" class="LocalDeInsert" oninput="validar_cpf()" id="ipt_CadastroCpf"
+            maxlength="14" placeholder="000.000.000-00" required>
+        </div>
+
+        <div id="CampoDeSenha">
+          <div class="Oculto" id="senha_ocultavel">
+            <div class="containerSenha">
+              <label for="ipt_CadastroSenha">
+                <h3>Senha:</h3>
+              </label>
+
+              <a onclick="mudar_exibicao()">
+                <img id="img_olho" src="../assets/cadastro/olho.png" alt="">
+              </a>
+            </div>
+            <input type="password" class="LocalDeInsert" id="ipt_CadastroSenha" minlength="8" required
+              oninput="Validar()" maxlength="100">
+          </div>
+
+          <div class="Oculto" id="confirma_senha_ocultavel">
+            <label for="ipt_CadastroConfirmarSenha">
+              <h3>Confirmar Senha:</h3>
+            </label>
+            <input type="password" class="LocalDeInsert" id="ipt_CadastroConfirmarSenha" required
+              oninput="ValidarConfirma()" maxlength="100">
+          </div>
+
+          <p id="RequisitosDeSenha" class="Oculto">
+            <b>Sua senha deve conter pelo menos:</b> <br>
+            <br>
+            - Uma letra maiúscula; <br>
+            - Uma letra minúscula; <br>
+            - Um dígito numérico; <br>
+            - Um caractere especial; <br>
+          </p>
+        </div>
       </div>
+      <!--Fim Inputs-->
 
+      <!--Inicio Botões-->
+      <div id="DivBotaoDeCadastro">
+        <div id="botaoOculta"><button class="ButtonCad" onclick="Ocultar()">Avançar</button></div>
+
+        <div class="Oculto" id="botaoCadastra"><button class="ButtonCad" onclick="Cadastrar()">Cadastrar</button></div>
+      </div>
+      <!--Fim Botões-->
     </div>
+    <!-- Fim Campos de Cadastro -->
   </section>
 
   <!-- -------- -->
@@ -122,7 +183,7 @@
       <div style="display: flex; align-items: center;">
         <nav>
           <div style="word-spacing: 1rem;">
-            <a href="../institucional/index.html#home"
+            <a href="../index.html#home"
               style="display: inline-block; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">Início</a>
             <a onclick="contato_popup.showModal()"
               style="display: inline-block; cursor: pointer; text-decoration: none; transition: all 0.3s ease;">Contato</a>
@@ -136,9 +197,36 @@
     <!-- ------ -->
 
     <dialog id="contato_popup">
-      <h2>Olá!</h2>
-      <p>Este é um pop-up simples.</p>
-      <button onclick="contato_popup.close()">Fechar</button>
+      <div id="header_popup">
+        <h2 id="texto_header_popup">Entre em contato conosco</h2>
+        <button id="botao_popup" onclick="contato_popup.close()">X</button>
+      </div>
+      <div id="div_popup">
+        Insira o seu e-mail:<p><input type="text" id="ipt_email_empresa"></p>
+        Assunto: <p><input type="text" id="ipt_assunto_popup"></p>
+        Texto: <p><input type="text" id="ipt_texto_popup"></p>
+        <button id="enviar_popup">Enviar e-mail</button>
+      </div>
+    </dialog>
+
+    <dialog id="codigo_popup">
+      <div id="header_popup">
+        <h2 id="texto_header_popup">Informações Código de Empresa</h2>
+        <button id="botao_popup" onclick="codigo_popup.close()">X</button>
+      </div>
+
+      <div id="div_popup">
+        <div class="container_texto">
+          <label>O código de empresa é um código informado por nós para o contratante do serviço. Caso não seja
+            enviado entre em contato conosco ou com o contratante.</label>
+        </div>
+
+        <div class="container_contato">
+          <a onclick="codigo_popup.close(); contato_popup.showModal()">
+            <label>Entre em contato!</label>
+          </a>
+        </div>
+      </div>
     </dialog>
 
     <!-- -------------- -->
@@ -151,8 +239,10 @@
       <span style="margin-top: 1.5rem; display: flex; justify-content: center;"> © SafeLab - 2026 - Todos os
         direitos reservados.</span>
     </div>
-  </footer>
 
+    <script data-jsd-embedded data-key="bd591ff5-22ca-4553-ae22-7d6d8abd0e10"
+      data-base-url="https://jsd-widget.atlassian.com" src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
+  </footer>
   <!-- ------------ -->
   <!--  Fim Footer  -->
   <!-- ------------ -->
@@ -160,96 +250,151 @@
   <script>
     let ValidarCadastro = 0;
 
-       function Validar(){
-       
-    let senha = ipt_CadastroSenha.value
-    let numeros = '0123456789';
-    let letrasMin = 'abcdefghijklmnopqrstuvwxyz'
-    let letrasMai = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-    let caracterEspecial = '!@#$%&*_-.,/'
-     let criterioNumero= 0;
-     let criterioMai = 0;
-     let criterioEspe = 0;
-     let criterioMin = 0;
-     let criterioTotal = 0;
+    function mudar_exibicao() {
+      if (ipt_CadastroSenha.type == 'password') {
+        ipt_CadastroSenha.type = 'text'
+        ipt_CadastroConfirmarSenha.type = 'text'
+        img_olho.src = '../assets/cadastro/olhofechado.png'
+      } else {
+        ipt_CadastroSenha.type = 'password'
+        ipt_CadastroConfirmarSenha.type = 'password'
+        img_olho.src = '../assets/cadastro/olho.png'
+      }
+    }
+
+    function validar_cpf() {
+      let textoDigitado = ipt_CadastroCpf.value.replace(/\D/g, "")
+      let valorFormatado = ""
+
+      if (textoDigitado.length === 11) {
+        valorFormatado = textoDigitado.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4")
+      } else {
+        valorFormatado = textoDigitado
+      }
+
+      ipt_CadastroCpf.value = valorFormatado
+    }
+
+    function Validar() {
+      let senha = ipt_CadastroSenha.value
+
+      let numeros = '0123456789';
+      let letrasMin = 'abcdefghijklmnopqrstuvwxyz'
+      let letrasMai = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+      let caracterEspecial = '!@#$%&*_-.,/'
+      let criterioNumero = 0;
+      let criterioMai = 0;
+      let criterioEspe = 0;
+      let criterioMin = 0;
+      let criterioTotal = 0;
 
       if (senha.length == 0) {
-    ValidarCadastro = 0;
-    Mensagem_forca_senha.innerHTML = "";
-    return;
-}
-
-      for(let i =0; i < senha.length; i++ ){
-        if(numeros.includes(senha[i])){
+        ValidarCadastro = 0;
+        return;
+      }
+      for (i = 0; i < senha.length; i++) {
+        if (numeros.includes(senha[i])) {
           criterioNumero++
-         
+
         }
-        if(letrasMai.includes(senha[i])){
+        if (letrasMai.includes(senha[i])) {
           criterioMai++
-          
+
         }
-        if(letrasMin.includes(senha[i])){
+        if (letrasMin.includes(senha[i])) {
           criterioMin++
-          
+
         }
-        if(caracterEspecial.includes(senha[i])){
+        if (caracterEspecial.includes(senha[i])) {
           criterioEspe++
-          
+
         }
       }
-
-     
 
       let forca = ""
-      if(criterioEspe > 0){
+      if (criterioEspe > 0) {
         criterioTotal++
       }
-      if(criterioMai > 0){
-         criterioTotal++
-      }
-      if(criterioMin > 0){
+      if (criterioMai > 0) {
         criterioTotal++
       }
-       if(criterioNumero > 0){
+      if (criterioMin > 0) {
         criterioTotal++
-       }
-      if(senha.length >= 8){
-         criterioTotal++
       }
-     
-        if(criterioTotal == 2 ){
-          ValidarCadastro = 1;
-           Mensagem_forca_senha.innerHTML = `Força da senha: Fraca`
-           Mensagem_forca_senha.style.color = "red"
-          }
-        else if(criterioTotal == 3){
-          ValidarCadastro = 2;
-            Mensagem_forca_senha.innerHTML = `Força da senha: Média`
-           Mensagem_forca_senha.style.color = "black"
-           }
-        else if(criterioTotal == 4){
-          ValidarCadastro = 3;
-             Mensagem_forca_senha.innerHTML = `Força da senha: Forte`
-           Mensagem_forca_senha.style.color = "green"
-        } 
-        else if(criterioTotal >= 5 ) {
-          ValidarCadastro = 4;
-             Mensagem_forca_senha.innerHTML = `Força da senha: Muito Forte`
-           Mensagem_forca_senha.style.color = "green"
-      } 
-        if(senha.length < 8){
-          Mensagem_forca_senha.innerHTML = `minimo 8 caracteres`
-           Mensagem_forca_senha.style.color = "red"
-         } 
+      if (criterioNumero > 0) {
+        criterioTotal++
+      }
+      if (senha.length >= 8) {
+        criterioTotal++
+      }
 
-        
-  }
+      if (criterioTotal < 5) {
+        ipt_CadastroSenha.classList.remove('senhaAceita')
+        ipt_CadastroSenha.classList.add('senhaNegada')
+      }
+      else if (criterioTotal >= 5) {
+        ValidarCadastro = 4;
+        ipt_CadastroSenha.classList.remove('senhaNegada')
+        ipt_CadastroSenha.classList.add('senhaAceita')
+      }
+      if (senha.length < 8) {
+        ipt_CadastroSenha.classList.remove('senhaAceita')
+        ipt_CadastroSenha.classList.add('senhaNegada')
+      }
+    }
+    function ValidarConfirma() {
+      let confirma = ipt_CadastroConfirmarSenha.value;
+      let senha = ipt_CadastroSenha.value;
 
+      if (confirma != senha) {
+        ipt_CadastroConfirmarSenha.classList.remove('senhaAceita')
+        ipt_CadastroConfirmarSenha.classList.add('senhaNegada')
+      } else if (confirma == senha) {
+        ipt_CadastroConfirmarSenha.classList.remove('senhaNegada')
+        ipt_CadastroConfirmarSenha.classList.add('senhaAceita')
+      }
+    }
+    function Ocultar() {
+      document.getElementById(codEmpresa_ocultavel.classList.add('Oculto'))
+      document.getElementById(email_ocultavel.classList.add('Oculto'))
+      document.getElementById(nome_ocultavel.classList.add('Oculto'))
+      document.getElementById(cpf_ocultavel.classList.add('Oculto'))
+
+      document.getElementById(senha_ocultavel.classList.remove('Oculto'))
+      document.getElementById(confirma_senha_ocultavel.classList.remove('Oculto'))
+      document.getElementById(RequisitosDeSenha.classList.remove('Oculto'))
+
+      document.getElementById(botaoOculta.classList.add('Oculto'))
+      document.getElementById(botaoCadastra.classList.remove('Oculto'))
+
+      document.getElementById(BotaoVoltar.classList.remove('Oculto'))
+
+      document.getElementById("etapas").innerHTML = `Passo 2/2`
+
+    }
+
+    function Retornar() {
+      document.getElementById(codEmpresa_ocultavel.classList.remove('Oculto'))
+      document.getElementById(email_ocultavel.classList.remove('Oculto'))
+      document.getElementById(nome_ocultavel.classList.remove('Oculto'))
+      document.getElementById(cpf_ocultavel.classList.remove('Oculto'))
+
+      document.getElementById(senha_ocultavel.classList.add('Oculto'))
+      document.getElementById(confirma_senha_ocultavel.classList.add('Oculto'))
+
+      document.getElementById(botaoOculta.classList.remove('Oculto'))
+      document.getElementById(botaoCadastra.classList.add('Oculto'))
+      document.getElementById(BotaoVoltar.classList.add('Oculto'))
+
+      document.getElementById(RequisitosDeSenha.classList.add('Oculto'))
+
+      document.getElementById("etapas").innerHTML = `Passo 1/2`
+    }
 
     function Cadastrar() {
       let ax_Nome = ipt_CadastroNome.value;
       let ax_Email = ipt_CadastroEmail.value;
-      let ax_Cpf = ipt_CadastroCpf.value;
+      let ax_Cpf = ipt_CadastroCpf.value.replace(/\D/g, "");
       let ax_Senha = ipt_CadastroSenha.value;
       let ax_ConfirmaSenha = ipt_CadastroConfirmarSenha.value;
       let ax_CodEmpresa = ipt_CadastroCodEmpresa.value;
@@ -272,18 +417,48 @@
       }
       else if (ax_ConfirmaSenha == '') {
         alert('É necessário inserir a senha novamente para seguir com o cadastro')
-      } 
+      }
       else if (ax_ConfirmaSenha != ax_Senha) {
         alert('Senhas não condizentes')
       }
-      else if(ValidarCadastro <= 1){
+      else if (ValidarCadastro <= 1) {
         alert("Sua senha precisa ser no minimo média")
       }
+      else {
+        fetch('/usuarios/cadastrar', {
+          method: 'POST',
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            Nome: ax_Nome,
+            Email: ax_Email,
+            CPF: ax_Cpf,
+            Senha: ax_Senha,
+            codEmpresa: ax_CodEmpresa
+          })
+        }).then(function (resposta) {
+          if (resposta.ok) {
+            console.log(resposta);
+
+            resposta.json().then(json => {
+              console.log(json);
+              console.log(JSON.stringify(json));
+
+              setTimeout(function () {
+                window.location = "../login/login.html"
+              }, 1000)
+            })
+          }
+          else {
+            console.log("Houve um erro ao tentar realizar o login");
+            resposta.text().then(texto => {
+              console.error(texto);
+            });
+          }
+        })
+      }
     }
-
- 
-
-
   </script>
 
 </body>

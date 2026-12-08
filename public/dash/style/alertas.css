@@ -18,6 +18,8 @@
   font-size: xx-large;
   margin-top: 10px;
   width: 80vw;
+  max-height: 80vh;
+  overflow-y: auto;
 }
 
 #table table {
@@ -77,3 +79,9 @@
 .critical {
   color: #8b0015;
 }
+
+.select-diagnostico{
+  width: 10rem;
+  height: 3rem;
+}
+

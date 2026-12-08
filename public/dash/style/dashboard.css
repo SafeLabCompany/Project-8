@@ -42,7 +42,7 @@
 }
 
 .kpi2 {
-  background-color: #ffc107;
+  background-color: #ffc107d6;
 }
 
 #area-grafico{
@@ -120,4 +120,66 @@
 .text-alertas{
   font-weight: bolder;
   color: red;
+}
+
+.text-alertas-resolvido{
+  font-weight: bolder;
+}
+
+.kpi_popup{
+  background-color: #2b3b92;
+  border-color: #061157;
+  color: white;
+  border-radius: 7px;
+}
+
+.botao_pop_kpi_1{
+  background-color: red;
+  border: 1px solid;
+  border-color: #a9a9a9;
+  color: #a9a9a9;
+  margin-left: 40rem;
+}
+
+.botao_pop_kpi_2{
+  background-color: red;
+  border: 1px solid;
+  border-color: #a9a9a9;
+  color: #a9a9a9;
+  margin-left: 37rem;
+}
+
+.botao_pop_kpi_3{
+  background-color: red;
+  border: 1px solid;
+  border-color: #a9a9a9;
+  color: #a9a9a9;
+  margin-left: 45rem;
+}
+
+.btn-style{
+  background-color: #558acb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(85,138,203,0.25);
+  transition: background-color 150ms ease, transform 80ms ease, box-shadow 150ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-style:hover{
+  background-color: #3f76b0;
+  box-shadow: 0 4px 12px rgba(63,118,176,0.18);
+}
+.btn-style:active{
+  transform: translateY(1px);
+}
+.btn-style:focus{
+  outline: 3px solid rgba(85,138,203,0.18);
+  outline-offset: 2px;
 }
