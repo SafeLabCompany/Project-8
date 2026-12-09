@@ -280,45 +280,23 @@
         response.json().then(function(resposta){
           document.getElementById('lista-alertas').innerHTML = "";
           for(let i = 0; i <= resposta.length -1; i++){
-            if(resposta[i].status == "Resolvido"){
               document.getElementById("lista-alertas").innerHTML +=
             `<div class="container-alerta">
                 <div>
                   <img class="img-perigo" src="../assets/dash/alerta_vermelho-removebg-preview.png" alt="">
                 </div>
-
                 <div>
-                  <div>
-                    Temperatura de Risco!
-                  </div>
-                  <div>
-                    ${resposta[i].nome}
-                  </div>
-                  <div class="text-alertas-resolvido">
-                    ${resposta[i].status}
-                  </div>
-                </div>
-              </div>`
-            } else{
-              document.getElementById("lista-alertas").innerHTML +=
-            `<div class="container-alerta">
-                <div>
-                  <img class="img-perigo" src="../assets/dash/alerta_vermelho-removebg-preview.png" alt="">
-                </div>
-
-                <div>
-                  <div>
-                    Temperatura de Risco!
-                  </div>
                   <div>
                     ${resposta[i].nome}
                   </div>
                   <div class="text-alertas">
-                    ${resposta[i].status}
+                    Temperatura: ${resposta[i].temperatura}°C
+                  </div>
+                  <div class="text-alertas-horario">
+                    ${resposta[i].data_hora}
                   </div>
                 </div>
               </div>`
-            }
             
           }
 
