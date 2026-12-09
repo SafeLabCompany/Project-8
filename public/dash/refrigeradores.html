@@ -571,12 +571,22 @@
 
   function plotKPICritico(fkUnidade) {
     fetch(`/alertas/buscarKPI/${fkUnidade}`).then((res) => {
+
+      const tempo = document.getElementById('ultimoAlerta')
+      const refAfetado = document.getElementById('refAfetado')
+      const kpi = document.getElementsByClassName('kpi1')
+
+
+      if(res.status == 404){
+        tempo.innerHTML = 'Sem registros'
+        refAfetado.innerHTML = 'Nenhum alerta nesta unidade'
+        kpi[0].style.backgroundColor = '#a9a9a9'
+        return
+      }
+
       if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText}`)
       res.json().then((ultimoAlerta) => {
-        const tempo = document.getElementById('ultimoAlerta')
-        const refAfetado = document.getElementById('refAfetado')
-        const kpi = document.getElementsByClassName('kpi1')
-
+        
         let nTempo = ultimoAlerta[0].minutos_atras
 
         if (nTempo > 1440) {

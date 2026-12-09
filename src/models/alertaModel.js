@@ -1,13 +1,17 @@
 var database = require("../database/config");
 function buscarKPISelect(fkUnidade) {
   var instrucaoSql = ` 
-  SELECT id, nome, temperatura, minutos_atras, status
-    FROM kpi_refrigeradores_1
-  WHERE 
-    fk_unidade = ${fkUnidade} COLLATE utf8mb4_0900_ai_ci
-    AND (temperatura < 2 OR temperatura > 8)
-  ORDER BY status = ("Pendente" COLLATE utf8mb4_unicode_ci) DESC, 
-  minutos_atras DESC LIMIT 1;`;
+  select * from vw_ultimo_critico
+  where id_unidade = ${fkUnidade}
+  order by id desc
+  limit 1;`;
+  console.log("Executando a instrução SQL: \n" + instrucaoSql);
+  return database.executar(instrucaoSql)
+}
+
+function buscarKPISelectAtual(fkSensor){
+  var instrucaoSql = ` 
+  select * from medida_temperatura where fk_sensor = ${fkSensor} order by dt_hora desc limit 1;`;
   console.log("Executando a instrução SQL: \n" + instrucaoSql);
   return database.executar(instrucaoSql)
 }
@@ -35,6 +39,7 @@ function buscarUnidadeTempo(fkUnidade) {
 
 module.exports = {
   buscarKPISelect,
+  buscarKPISelectAtual,
   buscarUnidadeSelect,
   buscarUnidadeTempo
 }

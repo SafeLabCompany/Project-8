@@ -383,6 +383,20 @@ SELECT
   FROM vw_dados_tabela WHERE id = 1;
 
 
+CREATE OR REPLACE VIEW vw_ultimo_critico AS
+    SELECT
+    a.id,
+    r.nome,
+    mt.dt_hora,
+    s.id AS id_sensor,
+    r.fk_unidade AS id_unidade,
+    timestampdiff(minute, mt.dt_hora, now()) AS minutos_atras
+    FROM alerta a
+    JOIN medida_temperatura mt ON a.fk_medida = mt.id
+    JOIN sensor s ON mt.fk_sensor = s.id
+    JOIN refrigerador r ON s.fk_refrigerador = r.id;
+
+
 INSERT INTO empresa (cnpj, nome, codigo_ativacao, statuss) VALUES 
 ('12345678000199', 'BioTech Laboratórios', 'BIO2026', 1),
 ('98765432000188', 'FarmaVida Diagnósticos', 'FAR8899', 1),
