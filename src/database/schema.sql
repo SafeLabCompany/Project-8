@@ -233,7 +233,7 @@ JOIN refrigerador r
 
 CREATE OR REPLACE VIEW refrigerador_unidade AS
 SELECT
-    u.id,
+    r.id,
     u.fk_empresa,
     u.titulo,
     rf.fk_funcionario,
