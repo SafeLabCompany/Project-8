@@ -230,10 +230,18 @@ JOIN refrigerador r
     ON r.id = s.fk_refrigerador;
 
 -- medidaModel ======================================================================================================================================================================
+-- CREATE VIEW vw_captura_horario AS
+-- 	SELECT m.temperatura, TIME(m.dt_hora) AS Horario, m.fk_sensor, r.fk_unidade
+-- 		FROM refrigerador AS r
+-- 		    JOIN sensor AS s
+-- 			    ON s.fk_refrigerador = r.id
+-- 		    JOIN medida_temperatura AS m
+-- 			    ON m.fk_sensor = s.id;
 
 CREATE OR REPLACE VIEW refrigerador_unidade AS
 SELECT
     r.id,
+    u.id as fk_unidade,
     u.fk_empresa,
     u.titulo,
     rf.fk_funcionario,
@@ -359,6 +367,20 @@ CREATE OR REPLACE VIEW vw_captura_horario AS
         JOIN medida_temperatura AS m
             ON m.fk_sensor = s.id
     WHERE m.dt_hora >= NOW() - INTERVAL 24 HOUR;
+                
+SELECT id, nome, temperatura, minutos_atras, status
+    FROM kpi_refrigeradores_1
+  WHERE 
+    fk_unidade = 1
+    AND (temperatura < 2 OR temperatura > 8)
+  ORDER BY status = ("Pendente") DESC, 
+  minutos_atras DESC LIMIT 1;
+  
+SELECT
+      SUM(status = 'ALERTA') AS em_risco,	
+      SUM(status = 'OK' AND (temperatura < 3 OR temperatura > 7)) AS em_atencao,
+      SUM(status = 'OK' AND temperatura BETWEEN 3 AND 7) AS ideais
+  FROM vw_dados_tabela WHERE id = 1;
 
 
 INSERT INTO empresa (cnpj, nome, codigo_ativacao, statuss) VALUES 
@@ -378,7 +400,7 @@ INSERT INTO funcionario (cpf, nome, email, senha) VALUES
 
 INSERT INTO registro_funcionario (nivel, fk_funcionario, fk_unidade) VALUES 
 (2, 1, 1),
-(1, 1, 2),
+(3, 1, 2),
 (0, 2, 1),
 (2, 3, 3);
 
