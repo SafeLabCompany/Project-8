@@ -275,7 +275,9 @@
   }
 
    function obterUltimosAlertas(idUnidade){
+    document.getElementById('lista-alertas').innerHTML = "";
     fetch(`/medidas/listaUltimosAlertas/${idUnidade}`, { cache: "no-store"}).then(function(response){
+
       if(response.status == 200){
         response.json().then(function(resposta){
           document.getElementById('lista-alertas').innerHTML = "";
